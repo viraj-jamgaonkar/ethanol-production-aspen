@@ -1,0 +1,1918 @@
+MM "40.0" FLAVOR "NO" VERSION "40.0" DATETIME "Sat Aug  2 19:41:07 2025" 
+MACHINE "WIN-NT/VC"  ; 
+startlibrary
+version1
+NumLibs = 4
+Built-In
+ACM Built-In
+ACM Models
+Hybrid Models
+NumCats = 12
+Mixers/Splitters
+active
+Separators
+active
+Exchangers
+active
+Columns
+active
+Reactors
+active
+Pressure Changers
+active
+Manipulators
+active
+Solids
+active
+Solids Separators
+active
+Controllers
+active
+Batch Models
+active
+User Models
+active
+endlibrary
+; 
+6
+>VERSION 0
+MIXER
+Mixer
+Built-In
+MIXER
+>VERSION 0
+HEATER
+Heater
+Built-In
+HEATER
+>VERSION 0
+COOLER
+Heater
+Built-In
+HEATER
+>VERSION 0
+COLUMN
+RadFrac
+Built-In
+RADFRAC
+>VERSION 0
+REACTOR
+RStoic
+Built-In
+RSTOIC
+>VERSION 0
+FLASH
+Flash2
+Built-In
+FLASH2
+? SETUP MAIN ? \ "RUN-CLASS" RUN-CLASS = FLOWSHEET \ \ SIMULATE INTERACTIVE
+ = NO MOLEFLOW = MOLEFLOW \ ? SETUP GLOBAL ? \ "IN-UNITS" INSET = ENG \ ? 
+SETUP DIAGNOSTICS ? ? SETUP "SIM-OPTIONS" ? ; "ENG_MOLE" ; ? SETUP 
+"MODEL-OPTION" ? ; "ENG_MOLE" ; ? SETUP "UNITS-SET" METCBAR ? \ DESCRIPTION 
+DESCRIPTION = "User-defined units set" \ \ MMLOCAL \ \ UNITSET BASESET = MET 
+( 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 5 3 4 3 3 3 3 3 3 3 3 4 3 3 3 3 3 3 3 
+3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 5 3 3 
+3 3 3 3 5 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 7 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+) \ ? "DATA-SERVICE" ? ? DATABANKS ? \ DATABANKS \ ? COMPONENTS MAIN ? \ 
+COMPONENTS CID = ETHYLENE ANAME = C2H4 OUTNAME = ETHYLENE DBNAME1 = "ETHYLENE" 
+ANAME1 = "C2H4" /  CID = WATER ANAME = H2O OUTNAME = WATER DBNAME1 = "WATER" 
+ANAME1 = "H2O" /  CID = ETHANOL ANAME = C2H6O-2 OUTNAME = ETHANOL DBNAME1 = 
+"ETHANOL" ANAME1 = "C2H6O-2" \ ? COMPONENTS "ADA/PCS" "LE-PROP-DATA" ? ; 
+"ENG_MOLE" ; ? COMPONENTS "COMP-LIST" GLOBAL ? ? COMPONENTS "UNIFAC-GROUP" ? 
+? SOLVE ? \ "RUN-MODE" MODE = SIM \ ? "DYN-OPTIONS" ? ? "BIO-COMPS" ? ? 
+FLOWSHEET GLOBAL ? \ BLOCK BLKID = MIXER BLKTYPE = "MIXER" MDLTYPE = "Mixer" 
+IN = ( ETHYLENE M0-1 WATER M0-1 RECYCLE M0-1 ) OUT = ( FO M0-1 ) \ \ BLOCK 
+BLKID = HEATER BLKTYPE = "HEATER" MDLTYPE = "Heater" IN = ( FO M0-1 ) OUT = ( 
+HO M0-1 ) \ \ BLOCK BLKID = COOLER BLKTYPE = "HEATER" MDLTYPE = "Heater" 
+IN = ( RO M0-1 ) OUT = ( CO M0-1 ) \ \ BLOCK BLKID = COLUMN BLKTYPE = "RADFRAC" 
+MDLTYPE = "RadFrac" IN = ( FLO M0-1 ) OUT = ( BOTTOM M2-3 TOPP M1-2 ) \ \ 
+BLOCK BLKID = REACTOR BLKTYPE = "RSTOIC" MDLTYPE = "RStoic" IN = ( HO M0-1 ) 
+OUT = ( RO M0-1 ) \ \ BLOCK BLKID = FLASH BLKTYPE = "FLASH2" MDLTYPE = "Flash2" 
+IN = ( CO M0-1 ) OUT = ( FLO M1-2 RECYCLE M0-1 ) \ ? PROPERTIES MAIN ? \ 
+GPROPERTIES GBASEOPSET = NRTL GOPSETNAME = NRTL PARCON = -2 \ ? PROPERTIES 
+"OPTION-SETS" NRTL ? \ PARAM BASE = NRTL \ ? PROPERTIES "NC-PROPS" ? ? 
+PROPERTIES "MOLEC-STRUCT" ETHANOL ? ? PROPERTIES "MOLEC-STRUCT" ETHYLENE ? ? 
+PROPERTIES "MOLEC-STRUCT" WATER ? ? PROPERTIES PARAMETERS SUMMARY ? ? 
+PROPERTIES PARAMETERS BINARY SCALAR "MLQKIJ-1" ? ; "ENG_MOLE" ; \ PROP-LIST 
+PARAMNAME = MLQKIJ SETNO = 1 UNITROW = 0 \ ? PROPERTIES PARAMETERS BINARY 
+SCALAR "RKTKIJ-1" ? ; "ENG_MOLE" ; \ PROP-LIST PARAMNAME = RKTKIJ SETNO = 1 
+UNITROW = 0 \ ? PROPERTIES PARAMETERS BINARY "T-DEPENDENT" "ANDKIJ-1" ? ; 
+"ENG_MOLE" ; \ PROP-LIST PARAMNAME = ANDKIJ SETNO = 1 UNITROW = 0 TUNITROW = 
+22 TUNITLABEL = F NEL = 2 \ ? PROPERTIES PARAMETERS BINARY "T-DEPENDENT" 
+"ANDMIJ-1" ? ; "ENG_MOLE" ; \ PROP-LIST PARAMNAME = ANDMIJ SETNO = 1 UNITROW
+ = 0 TUNITROW = 22 TUNITLABEL = F NEL = 2 \ ? PROPERTIES PARAMETERS BINARY 
+"T-DEPENDENT" "HENRY-1" ? ; "ENG_MOLE" ; \ PROP-LIST PARAMNAME = HENRY SETNO
+ = 1 UNITROW = 20 UNITLABEL = psia TUNITROW = 22 TUNITLABEL = F BDBANK = ( 
+"APV140 BINARY" "APV140 HENRY-AP" ) NEL = 7 \ ? PROPERTIES PARAMETERS BINARY 
+"T-DEPENDENT" "MUKIJ-1" ? ; "ENG_MOLE" ; \ PROP-LIST PARAMNAME = MUKIJ SETNO
+ = 1 UNITROW = 0 TUNITROW = 22 TUNITLABEL = F NEL = 6 \ ? PROPERTIES 
+PARAMETERS BINARY "T-DEPENDENT" "MULIJ-1" ? ; "ENG_MOLE" ; \ PROP-LIST 
+PARAMNAME = MULIJ SETNO = 1 UNITROW = 0 TUNITROW = 22 TUNITLABEL = F NEL = 11 
+\ ? PROPERTIES PARAMETERS BINARY "T-DEPENDENT" "NRTL-1" ? ; "ENG_MOLE" ; \ 
+PROP-LIST PARAMNAME = NRTL SETNO = 1 UNITROW = 0 TUNITROW = 22 TUNITLABEL = F 
+BDBANK = ( "APV140 VLE-IG" "APV140 LLE-ASPEN" "APV140 VLE-LIT" ) NEL = 12 \ 
+\ BPVAL PARAMNAME2 = NRTL CID1 = WATER CID2 = ETHANOL UNITROW2 = 0 TUNITROW2
+ = 22 TUNITLABEL2 = F VAL1 = "APV140 VLE-IG" VAL2 = "APV140 VLE-IG" VAL3 = 
+"APV140 VLE-IG" VAL4 = "APV140 VLE-IG" VAL5 = "APV140 VLE-IG" VAL6 = 
+"APV140 VLE-IG" VAL7 = "APV140 VLE-IG" VAL8 = "APV140 VLE-IG" VAL9 = 
+"APV140 VLE-IG" VAL10 = "APV140 VLE-IG" VAL11 = "APV140 VLE-IG" VAL12 = 
+"APV140 VLE-IG" \ \ PARAM DEFTUNIT = F \ ? PROPERTIES "ATTR-COMPS" ? ? 
+POLYMERS ? ? "STREAM-CLASS" SUBSTREAMS ? \ DEF-SUBS-CLA SUBSTREAMS = MIXED 
+\ \ DEF-SUBS-CLA SUBSTREAMS = CISOLID \ \ DEF-SUBS-CLA SUBSTREAMS = NC \ \ 
+DEF-SUBS-CLA SUBSTREAMS = NCPSD \ \ DEF-SUBS-CLA SUBSTREAMS = CIPSD \ ? 
+"STREAM-CLASS" "STREAM-CLASS" ? \ DEFINITION SCLASS = CONVEN \ \ DEFINITION 
+SCLASS = MIXNC \ \ DEFINITION SCLASS = MIXCISLD \ \ DEFINITION SCLASS = 
+MIXNCPSD \ \ DEFINITION SCLASS = MIXCIPSD \ \ DEFINITION SCLASS = MIXCINC \ 
+\ DEFINITION SCLASS = MCINCPSD \ \ HEAT-DEFINE H-SCLASS = HEAT STREAM-ATTR = 
+HEAT \ \ HEAT-DEFINE H-SCLASS = LOAD STREAM-ATTR = LOAD \ ? "STREAM-CLASS" 
+"DEF-STREAMS" ? ? "STREAM-NAMES" ? ? "STREAM-GROUP" All ? \ DESCRIPTION 
+DESCRIPTION = "All streams" \ ? "STREAM-GROUP" Boundary ? \ DESCRIPTION 
+DESCRIPTION = "Boundary streams" \ ? "STREAM-GROUP" Charge ? \ DESCRIPTION 
+DESCRIPTION = "Charge streams" \ ? "STREAM-GROUP" Feeds ? \ DESCRIPTION 
+DESCRIPTION = "Feed streams" \ ? "STREAM-GROUP" Initial ? \ DESCRIPTION 
+DESCRIPTION = "Streams with user-specified values entered" \ ? "STREAM-GROUP" 
+Products ? \ DESCRIPTION DESCRIPTION = "Product streams" \ ? "STREAM-GROUP" 
+Tears ? \ DESCRIPTION DESCRIPTION = 
+"Tear streams manipulated by the convergence algorithms" \ ? STREAM MATERIAL 
+CO ? ; "ENG_MOLE" ; \ SUBSTREAM SSID = MIXED TEMP = 70. <22> <4> PRES = 1. 
+<20> <5> TOTAL = 0. <0> <0> \ ? STREAM MATERIAL ETHYLENE ? ; "ENG_MOLE" ; \ 
+SUBSTREAM SSID = MIXED TEMP = 25. <22> <4> PRES = 1. <20> <5> TOTFLOW = 30. 
+<-89> <3> TOTAL = 1. <-89> <0> JUNK = 1 \ \ MOLE-FLOW SSID1 = MIXED CID = 
+ETHYLENE FLOW = 1. <-89> <2> \ ? STREAM MATERIAL HO ? ; "ENG_MOLE" ; \ 
+SUBSTREAM SSID = MIXED TOTAL = 0. <0> <0> \ \ "SS-FLOWEMBED" SSXML = ( 
+"<tffString><GroupName>Default</GroupName><TemplateName>Full</TemplateN" 
+"ame><IsTemplateGroupDefaulted>false</IsTemplateGroupDefaulted><IsTempl" 
+"ateGlobalDefaulted>true</IsTemplateGlobalDefaulted><IncludesChildHiera" 
+"rchyStreams>false</IncludesChildHierarchyStreams><CommonShellSettings>" 
+"&lt;srcSettings$StreamIds=""HO""$TemplateName=""Full""&gt;&lt;TFFTable&gt;" 
+"&lt;GeneralOptions&gt;Description,SourceAndDestination,StreamClass,Max" 
+"imumErrorTolerance,CostFlow,PhaseLabel,ComponentAttributes,ParticleSiz" 
+"eDistributions,Temperature,Pressure,MolarVaporFraction,MolarLiquidFrac" 
+"tion,MolarSolidFraction,MolarEnthalpy,MolarEntropy,MolarDensity,MassVa" 
+"porFraction,MassLiquidFraction,MassSolidFraction,MassEnthalpy,MassEntr" 
+"opy,MassDensity,EnthalpyFlow,AverageMolecularWeight,BatchProperties&lt" 
+";/GeneralOptions&gt;&lt;ScopeOptions&gt;PhasesForMixedSubstream,TotalS" 
+"tream,Substreams,MoleFlows,MassFlows,MoleFractions,MassFractions,Volum" 
+"eFlows&lt;/ScopeOptions&gt;&lt;Properties&gt;&lt;Property$Type=""StateC" 
+"onditionProperty""$EngineName=""TEMP""$/&gt;&lt;Property$Type=""StateCondi" 
+"tionProperty""$EngineName=""PRES""$/&gt;&lt;Property$Type=""StateCondition" 
+"Property""$EngineName=""VFRAC""$/&gt;&lt;Property$Type=""StateConditionPro" 
+"perty""$EngineName=""LFRAC""$/&gt;&lt;Property$Type=""StateConditionProper" 
+"ty""$EngineName=""SFRAC""$/&gt;&lt;Property$Type=""StateConditionProperty""" 
+"$EngineName=""MASSVFRA""$/&gt;&lt;Property$Type=""StateConditionProperty""" 
+"$EngineName=""MASSLFRA""$/&gt;&lt;Property$Type=""StateConditionProperty""" 
+"$EngineName=""MASSSFRA""$/&gt;&lt;Property$Type=""StateConditionProperty""" 
+"$EngineName=""HMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$Engi" 
+"neName=""MASSHMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$Engin" 
+"eName=""SMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName" 
+"=""MASSSMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=" 
+"""RHOMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MA" 
+"SSRHOM""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""HF" 
+"LMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MWMX""" 
+"$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MOLEFLOW""" 
+"$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MOLEFRAC""" 
+"$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MASSFLOW""" 
+"$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MASSFRAC""" 
+"$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""VOLFLMX""$" 
+"/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""cmole_cycle""$/&gt;&" 
+"lt;Property$Type=""BatchProperty""$EngineName=""cmole_time""$/&gt;&lt;Prop" 
+"erty$Type=""BatchProperty""$EngineName=""cmass_cycle""$/&gt;&lt;Property$T" 
+"ype=""BatchProperty""$EngineName=""cmass_time""$/&gt;&lt;Property$Type=""Ba" 
+"tchProperty""$EngineName=""vol_cycle""$/&gt;&lt;Property$Type=""BatchPrope" 
+"rty""$EngineName=""vol_time""$/&gt;&lt;Property$Type=""BatchProperty""$Engi" 
+"neName=""enth_cycle""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=" 
+"""enth_time""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""cycle_t" 
+"ime""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""oper_time""$/&g" 
+"t;&lt;Property$Type=""BatchProperty""$EngineName=""ntrain""$/&gt;&lt;/Prop" 
+"erties&gt;&lt;/TFFTable&gt;&lt;/srcSettings&gt;</CommonShellSettings><" 
+"/tffString>" ) \ ? STREAM MATERIAL RO ? ; "ENG_MOLE" ; \ SUBSTREAM SSID = 
+MIXED TOTAL = 0. <0> <0> \ \ "SS-FLOWEMBED" SSXML = ( 
+"<tffString><GroupName>Default</GroupName><TemplateName>Full</TemplateN" 
+"ame><IsTemplateGroupDefaulted>false</IsTemplateGroupDefaulted><IsTempl" 
+"ateGlobalDefaulted>true</IsTemplateGlobalDefaulted><IncludesChildHiera" 
+"rchyStreams>false</IncludesChildHierarchyStreams><CommonShellSettings>" 
+"&lt;srcSettings$StreamIds=""9""$TemplateName=""Full""&gt;&lt;TFFTable&gt;&" 
+"lt;GeneralOptions&gt;Description,SourceAndDestination,StreamClass,Maxi" 
+"mumErrorTolerance,CostFlow,PhaseLabel,ComponentAttributes,ParticleSize" 
+"Distributions,Temperature,Pressure,MolarVaporFraction,MolarLiquidFract" 
+"ion,MolarSolidFraction,MolarEnthalpy,MolarEntropy,MolarDensity,MassVap" 
+"orFraction,MassLiquidFraction,MassSolidFraction,MassEnthalpy,MassEntro" 
+"py,MassDensity,EnthalpyFlow,AverageMolecularWeight,BatchProperties&lt;" 
+"/GeneralOptions&gt;&lt;ScopeOptions&gt;PhasesForMixedSubstream,TotalSt" 
+"ream,Substreams,MoleFlows,MassFlows,MoleFractions,MassFractions,Volume" 
+"Flows&lt;/ScopeOptions&gt;&lt;Properties&gt;&lt;Property$Type=""StateCo" 
+"nditionProperty""$EngineName=""TEMP""$/&gt;&lt;Property$Type=""StateCondit" 
+"ionProperty""$EngineName=""PRES""$/&gt;&lt;Property$Type=""StateConditionP" 
+"roperty""$EngineName=""VFRAC""$/&gt;&lt;Property$Type=""StateConditionProp" 
+"erty""$EngineName=""LFRAC""$/&gt;&lt;Property$Type=""StateConditionPropert" 
+"y""$EngineName=""SFRAC""$/&gt;&lt;Property$Type=""StateConditionProperty""$" 
+"EngineName=""MASSVFRA""$/&gt;&lt;Property$Type=""StateConditionProperty""$" 
+"EngineName=""MASSLFRA""$/&gt;&lt;Property$Type=""StateConditionProperty""$" 
+"EngineName=""MASSSFRA""$/&gt;&lt;Property$Type=""StateConditionProperty""$" 
+"EngineName=""HMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$Engin" 
+"eName=""MASSHMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$Engine" 
+"Name=""SMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=" 
+"""MASSSMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""" 
+"RHOMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MAS" 
+"SRHOM""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""HFL" 
+"MX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MWMX""$" 
+"/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MOLEFLOW""$" 
+"/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MOLEFRAC""$" 
+"/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MASSFLOW""$" 
+"/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MASSFRAC""$" 
+"/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""VOLFLMX""$/" 
+"&gt;&lt;Property$Type=""BatchProperty""$EngineName=""cmole_cycle""$/&gt;&l" 
+"t;Property$Type=""BatchProperty""$EngineName=""cmole_time""$/&gt;&lt;Prope" 
+"rty$Type=""BatchProperty""$EngineName=""cmass_cycle""$/&gt;&lt;Property$Ty" 
+"pe=""BatchProperty""$EngineName=""cmass_time""$/&gt;&lt;Property$Type=""Bat" 
+"chProperty""$EngineName=""vol_cycle""$/&gt;&lt;Property$Type=""BatchProper" 
+"ty""$EngineName=""vol_time""$/&gt;&lt;Property$Type=""BatchProperty""$Engin" 
+"eName=""enth_cycle""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""" 
+"enth_time""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""cycle_ti" 
+"me""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""oper_time""$/&gt" 
+";&lt;Property$Type=""BatchProperty""$EngineName=""ntrain""$/&gt;&lt;/Prope" 
+"rties&gt;&lt;/TFFTable&gt;&lt;/srcSettings&gt;</CommonShellSettings></" 
+"tffString>" ) \ ? STREAM MATERIAL TOPP ? ; "ENG_MOLE" ; \ SUBSTREAM SSID = 
+MIXED TOTAL = 0. <0> <0> \ \ "SS-FLOWEMBED" SSXML = ( 
+"<tffString><GroupName>Default</GroupName><TemplateName>Full</TemplateN" 
+"ame><IsTemplateGroupDefaulted>false</IsTemplateGroupDefaulted><IsTempl" 
+"ateGlobalDefaulted>true</IsTemplateGlobalDefaulted><IncludesChildHiera" 
+"rchyStreams>false</IncludesChildHierarchyStreams><CommonShellSettings>" 
+"&lt;srcSettings$StreamIds=""TOPP""$TemplateName=""Full""&gt;&lt;TFFTable&g" 
+"t;&lt;GeneralOptions&gt;Description,SourceAndDestination,StreamClass,M" 
+"aximumErrorTolerance,CostFlow,PhaseLabel,ComponentAttributes,ParticleS" 
+"izeDistributions,Temperature,Pressure,MolarVaporFraction,MolarLiquidFr" 
+"action,MolarSolidFraction,MolarEnthalpy,MolarEntropy,MolarDensity,Mass" 
+"VaporFraction,MassLiquidFraction,MassSolidFraction,MassEnthalpy,MassEn" 
+"tropy,MassDensity,EnthalpyFlow,AverageMolecularWeight,BatchProperties&" 
+"lt;/GeneralOptions&gt;&lt;ScopeOptions&gt;PhasesForMixedSubstream,Tota" 
+"lStream,Substreams,MoleFlows,MassFlows,MoleFractions,MassFractions,Vol" 
+"umeFlows&lt;/ScopeOptions&gt;&lt;Properties&gt;&lt;Property$Type=""Stat" 
+"eConditionProperty""$EngineName=""TEMP""$/&gt;&lt;Property$Type=""StateCon" 
+"ditionProperty""$EngineName=""PRES""$/&gt;&lt;Property$Type=""StateConditi" 
+"onProperty""$EngineName=""VFRAC""$/&gt;&lt;Property$Type=""StateConditionP" 
+"roperty""$EngineName=""LFRAC""$/&gt;&lt;Property$Type=""StateConditionProp" 
+"erty""$EngineName=""SFRAC""$/&gt;&lt;Property$Type=""StateConditionPropert" 
+"y""$EngineName=""MASSVFRA""$/&gt;&lt;Property$Type=""StateConditionPropert" 
+"y""$EngineName=""MASSLFRA""$/&gt;&lt;Property$Type=""StateConditionPropert" 
+"y""$EngineName=""MASSSFRA""$/&gt;&lt;Property$Type=""StateConditionPropert" 
+"y""$EngineName=""HMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$En" 
+"gineName=""MASSHMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$Eng" 
+"ineName=""SMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineNa" 
+"me=""MASSSMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineNam" 
+"e=""RHOMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""" 
+"MASSRHOM""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""" 
+"HFLMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MWM" 
+"X""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MOLEFLO" 
+"W""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MOLEFRA" 
+"C""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MASSFLO" 
+"W""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MASSFRA" 
+"C""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""VOLFLMX" 
+"""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""cmole_cycle""$/&gt" 
+";&lt;Property$Type=""BatchProperty""$EngineName=""cmole_time""$/&gt;&lt;Pr" 
+"operty$Type=""BatchProperty""$EngineName=""cmass_cycle""$/&gt;&lt;Property" 
+"$Type=""BatchProperty""$EngineName=""cmass_time""$/&gt;&lt;Property$Type=""" 
+"BatchProperty""$EngineName=""vol_cycle""$/&gt;&lt;Property$Type=""BatchPro" 
+"perty""$EngineName=""vol_time""$/&gt;&lt;Property$Type=""BatchProperty""$En" 
+"gineName=""enth_cycle""$/&gt;&lt;Property$Type=""BatchProperty""$EngineNam" 
+"e=""enth_time""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""cycle" 
+"_time""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""oper_time""$/" 
+"&gt;&lt;Property$Type=""BatchProperty""$EngineName=""ntrain""$/&gt;&lt;/Pr" 
+"operties&gt;&lt;/TFFTable&gt;&lt;/srcSettings&gt;</CommonShellSettings" 
+"></tffString>" ) \ ? STREAM MATERIAL WATER ? ; "ENG_MOLE" ; \ SUBSTREAM SSID
+ = MIXED TEMP = 25. <22> <4> PRES = 1. <20> <5> TOTFLOW = 70. <-89> <3> TOTAL
+ = 1. <-89> <0> JUNK = 1 \ \ MOLE-FLOW SSID1 = MIXED CID = WATER FLOW = 1. 
+<-89> <2> \ ? "EO-VARS" ? \ "SS-FLOWEMBED" SSXML = ( 
+"<tffString><GroupName>All</GroupName><TemplateName>Full</TemplateName>" 
+"<IsTemplateGroupDefaulted>false</IsTemplateGroupDefaulted><IsTemplateG" 
+"lobalDefaulted>true</IsTemplateGlobalDefaulted><IncludesChildHierarchy" 
+"Streams>false</IncludesChildHierarchyStreams><CommonShellSettings>&lt;" 
+"srcSettings$StreamIds=""BOTTOM,CO,ETHYLENE,FLO,FO,HO,RECYCLE,RO,TOPP,WA" 
+"TER""$TemplateName=""Full""&gt;&lt;TFFTable&gt;&lt;GeneralOptions&gt;Desc" 
+"ription,SourceAndDestination,StreamClass,MaximumErrorTolerance,CostFlo" 
+"w,PhaseLabel,ComponentAttributes,ParticleSizeDistributions,Temperature" 
+",Pressure,MolarVaporFraction,MolarLiquidFraction,MolarSolidFraction,Mo" 
+"larEnthalpy,MolarEntropy,MolarDensity,MassVaporFraction,MassLiquidFrac" 
+"tion,MassSolidFraction,MassEnthalpy,MassEntropy,MassDensity,EnthalpyFl" 
+"ow,AverageMolecularWeight,BatchProperties&lt;/GeneralOptions&gt;&lt;Sc" 
+"opeOptions&gt;PhasesForMixedSubstream,TotalStream,Substreams,MoleFlows" 
+",MassFlows,MoleFractions,MassFractions,VolumeFlows&lt;/ScopeOptions&gt" 
+";&lt;Properties&gt;&lt;Property$Type=""StateConditionProperty""$EngineNa" 
+"me=""TEMP""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""" 
+"PRES""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""VFRA" 
+"C""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""LFRAC""$" 
+"/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""SFRAC""$/&g" 
+"t;&lt;Property$Type=""StateConditionProperty""$EngineName=""MASSVFRA""$/&g" 
+"t;&lt;Property$Type=""StateConditionProperty""$EngineName=""MASSLFRA""$/&g" 
+"t;&lt;Property$Type=""StateConditionProperty""$EngineName=""MASSSFRA""$/&g" 
+"t;&lt;Property$Type=""StateConditionProperty""$EngineName=""HMX""$/&gt;&lt" 
+";Property$Type=""StateConditionProperty""$EngineName=""MASSHMX""$/&gt;&lt;" 
+"Property$Type=""StateConditionProperty""$EngineName=""SMX""$/&gt;&lt;Prope" 
+"rty$Type=""StateConditionProperty""$EngineName=""MASSSMX""$/&gt;&lt;Proper" 
+"ty$Type=""StateConditionProperty""$EngineName=""RHOMX""$/&gt;&lt;Property$" 
+"Type=""StateConditionProperty""$EngineName=""MASSRHOM""$/&gt;&lt;Property$" 
+"Type=""StateConditionProperty""$EngineName=""HFLMX""$/&gt;&lt;Property$Typ" 
+"e=""StateConditionProperty""$EngineName=""MWMX""$/&gt;&lt;Property$Type=""S" 
+"tateConditionProperty""$EngineName=""MOLEFLOW""$/&gt;&lt;Property$Type=""S" 
+"tateConditionProperty""$EngineName=""MOLEFRAC""$/&gt;&lt;Property$Type=""S" 
+"tateConditionProperty""$EngineName=""MASSFLOW""$/&gt;&lt;Property$Type=""S" 
+"tateConditionProperty""$EngineName=""MASSFRAC""$/&gt;&lt;Property$Type=""S" 
+"tateConditionProperty""$EngineName=""VOLFLMX""$/&gt;&lt;Property$Type=""Ba" 
+"tchProperty""$EngineName=""cmole_cycle""$/&gt;&lt;Property$Type=""BatchPro" 
+"perty""$EngineName=""cmole_time""$/&gt;&lt;Property$Type=""BatchProperty""$" 
+"EngineName=""cmass_cycle""$/&gt;&lt;Property$Type=""BatchProperty""$Engine" 
+"Name=""cmass_time""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""v" 
+"ol_cycle""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""vol_time""" 
+"$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""enth_cycle""$/&gt;&" 
+"lt;Property$Type=""BatchProperty""$EngineName=""enth_time""$/&gt;&lt;Prope" 
+"rty$Type=""BatchProperty""$EngineName=""cycle_time""$/&gt;&lt;Property$Typ" 
+"e=""BatchProperty""$EngineName=""oper_time""$/&gt;&lt;Property$Type=""Batch" 
+"Property""$EngineName=""ntrain""$/&gt;&lt;/Properties&gt;&lt;/TFFTable&gt" 
+";&lt;/srcSettings&gt;</CommonShellSettings></tffString>" ) \ ? BLOCK MIXER 
+MIXER ? ; "ENG_MOLE" ; ; TRIANGLE ; \ PARAM VISITED = 1 \ ? BLOCK HEATER 
+COOLER ? ; "ENG_MOLE" ; ; HEATER ; \ PARAM TEMP = 70. <22> <4> PRES = 1. <20> 
+<5> \ \ "SS-FLOWEMBED" SSXML = ( 
+"<tffString><GroupName>Boundary</GroupName><TemplateName>Full</Template" 
+"Name><IsTemplateGroupDefaulted>false</IsTemplateGroupDefaulted><IsTemp" 
+"lateGlobalDefaulted>true</IsTemplateGlobalDefaulted><IncludesChildHier" 
+"archyStreams>false</IncludesChildHierarchyStreams><CommonShellSettings" 
+">&lt;srcSettings$StreamIds=""9,10""$TemplateName=""Full""&gt;&lt;TFFTable&" 
+"gt;&lt;GeneralOptions&gt;Description,SourceAndDestination,StreamClass," 
+"MaximumErrorTolerance,CostFlow,PhaseLabel,ComponentAttributes,Particle" 
+"SizeDistributions,Temperature,Pressure,MolarVaporFraction,MolarLiquidF" 
+"raction,MolarSolidFraction,MolarEnthalpy,MolarEntropy,MolarDensity,Mas" 
+"sVaporFraction,MassLiquidFraction,MassSolidFraction,MassEnthalpy,MassE" 
+"ntropy,MassDensity,EnthalpyFlow,AverageMolecularWeight,BatchProperties" 
+"&lt;/GeneralOptions&gt;&lt;ScopeOptions&gt;PhasesForMixedSubstream,Tot" 
+"alStream,Substreams,MoleFlows,MassFlows,MoleFractions,MassFractions,Vo" 
+"lumeFlows&lt;/ScopeOptions&gt;&lt;Properties&gt;&lt;Property$Type=""Sta" 
+"teConditionProperty""$EngineName=""TEMP""$/&gt;&lt;Property$Type=""StateCo" 
+"nditionProperty""$EngineName=""PRES""$/&gt;&lt;Property$Type=""StateCondit" 
+"ionProperty""$EngineName=""VFRAC""$/&gt;&lt;Property$Type=""StateCondition" 
+"Property""$EngineName=""LFRAC""$/&gt;&lt;Property$Type=""StateConditionPro" 
+"perty""$EngineName=""SFRAC""$/&gt;&lt;Property$Type=""StateConditionProper" 
+"ty""$EngineName=""MASSVFRA""$/&gt;&lt;Property$Type=""StateConditionProper" 
+"ty""$EngineName=""MASSLFRA""$/&gt;&lt;Property$Type=""StateConditionProper" 
+"ty""$EngineName=""MASSSFRA""$/&gt;&lt;Property$Type=""StateConditionProper" 
+"ty""$EngineName=""HMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$E" 
+"ngineName=""MASSHMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$En" 
+"gineName=""SMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineN" 
+"ame=""MASSSMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineNa" 
+"me=""RHOMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=" 
+"""MASSRHOM""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=" 
+"""HFLMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MW" 
+"MX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MOLEFL" 
+"OW""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MOLEFR" 
+"AC""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MASSFL" 
+"OW""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""MASSFR" 
+"AC""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineName=""VOLFLM" 
+"X""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""cmole_cycle""$/&g" 
+"t;&lt;Property$Type=""BatchProperty""$EngineName=""cmole_time""$/&gt;&lt;P" 
+"roperty$Type=""BatchProperty""$EngineName=""cmass_cycle""$/&gt;&lt;Propert" 
+"y$Type=""BatchProperty""$EngineName=""cmass_time""$/&gt;&lt;Property$Type=" 
+"""BatchProperty""$EngineName=""vol_cycle""$/&gt;&lt;Property$Type=""BatchPr" 
+"operty""$EngineName=""vol_time""$/&gt;&lt;Property$Type=""BatchProperty""$E" 
+"ngineName=""enth_cycle""$/&gt;&lt;Property$Type=""BatchProperty""$EngineNa" 
+"me=""enth_time""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""cycl" 
+"e_time""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""oper_time""$" 
+"/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""ntrain""$/&gt;&lt;/P" 
+"roperties&gt;&lt;/TFFTable&gt;&lt;/srcSettings&gt;</CommonShellSetting" 
+"s></tffString>" ) \ ? BLOCK HEATER HEATER ? ; "ENG_MOLE" ; ; HEATER ; \ 
+PARAM TEMP = 150. <22> <4> PRES = 1. <20> <5> \ ? BLOCK FLASH2 FLASH ? ; 
+"ENG_MOLE" ; ; "V-DRUM1" ; \ PARAM TEMP = 70. <22> <4> PRES = 1. <20> <5> \ 
+\ FRAC SUBSTREAM = MIXED \ ? BLOCK RADFRAC COLUMN ? ; "ENG_MOLE" ; ; FRACT1 ; 
+\ PARAM NSTAGE = 10 HYDRAUL = NO VIEW-PRES = "TOP/BOTTOM" OPT-SUBCOOL = TEMP 
+NSTAGEMAX = 11 \ \ PARAM2 STATIC-DP = YES \ \ "COL-CONFIG" CONDENSER = TOTAL 
+CA-CONFIG = "INT-1" \ \ "RATESEP-ENAB" CALC-MODE = EQUILIBRIUM \ \ FEEDS 
+FEED-SID = FLO FEED-STAGE = 6 \ \ PRODUCTS PROD-STREAM = BOTTOM PROD-STAGE = 
+10 PROD-PHASE = L P-S = N /  PROD-STREAM = TOPP PROD-STAGE = 1 PROD-PHASE = L 
+P-S = N \ \ "P-SPEC2" PRES1 = 1. <20> <5> \ \ "COL-SPECS" BASIS-RDV = 0.0 <0> 
+<0> D-BASIS = MOLE BASIS-D = 35. <-89> <3> BASIS-RR = 3. <-1> <0> \ \ 
+"SC-REFLUX" SC-OPTION = "REFLUX-AND-DISTILLATE" \ \ "KLL-VECS" \ \ REPORT 
+HYDRAULIC = NOHYDRAULIC \ \ "TRSZ-VECS" \ \ "SS-FLOWEMBED" SSXML = ( 
+"<tffString><GroupName>Boundary</GroupName><TemplateName>Full</Template" 
+"Name><IsTemplateGroupDefaulted>false</IsTemplateGroupDefaulted><IsTemp" 
+"lateGlobalDefaulted>true</IsTemplateGlobalDefaulted><IncludesChildHier" 
+"archyStreams>false</IncludesChildHierarchyStreams><CommonShellSettings" 
+">&lt;srcSettings$StreamIds=""CO,BOTTOM,TOPP""$TemplateName=""Full""&gt;&lt" 
+";TFFTable&gt;&lt;GeneralOptions&gt;Description,SourceAndDestination,St" 
+"reamClass,MaximumErrorTolerance,CostFlow,PhaseLabel,ComponentAttribute" 
+"s,ParticleSizeDistributions,Temperature,Pressure,MolarVaporFraction,Mo" 
+"larLiquidFraction,MolarSolidFraction,MolarEnthalpy,MolarEntropy,MolarD" 
+"ensity,MassVaporFraction,MassLiquidFraction,MassSolidFraction,MassEnth" 
+"alpy,MassEntropy,MassDensity,EnthalpyFlow,AverageMolecularWeight,Batch" 
+"Properties&lt;/GeneralOptions&gt;&lt;ScopeOptions&gt;PhasesForMixedSub" 
+"stream,TotalStream,Substreams,MoleFlows,MassFlows,MoleFractions,MassFr" 
+"actions,VolumeFlows&lt;/ScopeOptions&gt;&lt;Properties&gt;&lt;Property" 
+"$Type=""StateConditionProperty""$EngineName=""TEMP""$/&gt;&lt;Property$Typ" 
+"e=""StateConditionProperty""$EngineName=""PRES""$/&gt;&lt;Property$Type=""S" 
+"tateConditionProperty""$EngineName=""VFRAC""$/&gt;&lt;Property$Type=""Stat" 
+"eConditionProperty""$EngineName=""LFRAC""$/&gt;&lt;Property$Type=""StateCo" 
+"nditionProperty""$EngineName=""SFRAC""$/&gt;&lt;Property$Type=""StateCondi" 
+"tionProperty""$EngineName=""MASSVFRA""$/&gt;&lt;Property$Type=""StateCondi" 
+"tionProperty""$EngineName=""MASSLFRA""$/&gt;&lt;Property$Type=""StateCondi" 
+"tionProperty""$EngineName=""MASSSFRA""$/&gt;&lt;Property$Type=""StateCondi" 
+"tionProperty""$EngineName=""HMX""$/&gt;&lt;Property$Type=""StateConditionP" 
+"roperty""$EngineName=""MASSHMX""$/&gt;&lt;Property$Type=""StateConditionPr" 
+"operty""$EngineName=""SMX""$/&gt;&lt;Property$Type=""StateConditionPropert" 
+"y""$EngineName=""MASSSMX""$/&gt;&lt;Property$Type=""StateConditionProperty" 
+"""$EngineName=""RHOMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$E" 
+"ngineName=""MASSRHOM""$/&gt;&lt;Property$Type=""StateConditionProperty""$E" 
+"ngineName=""HFLMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$Engi" 
+"neName=""MWMX""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineNa" 
+"me=""MOLEFLOW""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineNa" 
+"me=""MOLEFRAC""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineNa" 
+"me=""MASSFLOW""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineNa" 
+"me=""MASSFRAC""$/&gt;&lt;Property$Type=""StateConditionProperty""$EngineNa" 
+"me=""VOLFLMX""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""cmole_" 
+"cycle""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""cmole_time""$" 
+"/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""cmass_cycle""$/&gt;&" 
+"lt;Property$Type=""BatchProperty""$EngineName=""cmass_time""$/&gt;&lt;Prop" 
+"erty$Type=""BatchProperty""$EngineName=""vol_cycle""$/&gt;&lt;Property$Typ" 
+"e=""BatchProperty""$EngineName=""vol_time""$/&gt;&lt;Property$Type=""BatchP" 
+"roperty""$EngineName=""enth_cycle""$/&gt;&lt;Property$Type=""BatchProperty" 
+"""$EngineName=""enth_time""$/&gt;&lt;Property$Type=""BatchProperty""$Engine" 
+"Name=""cycle_time""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""o" 
+"per_time""$/&gt;&lt;Property$Type=""BatchProperty""$EngineName=""ntrain""$/" 
+"&gt;&lt;/Properties&gt;&lt;/TFFTable&gt;&lt;/srcSettings&gt;</CommonSh" 
+"ellSettings></tffString>" ) \ \ "PCKSR-VECS" \ ? BLOCK RSTOIC REACTOR ? ; 
+"ENG_MOLE" ; ; ICON1 ; \ PARAM TEMP = 150. <22> <4> PRES = 1. <20> <5> \ \ 
+STOIC REACNO = 1 STOIC-CID = ETHYLENE STOIC-SSID = MIXED COEF = -1. <0> <0> 
+\ \ STOIC REACNO = 1 STOIC-CID = WATER STOIC-SSID = MIXED COEF = -1. <0> <0> 
+\ \ STOIC1 REACNO1 = 1 STOIC-CID1 = ETHANOL STOIC-SSID1 = MIXED COEF1 = 1. 
+<0> <0> \ \ CONVEX EXT-REACNO = 1 KEY-SSID = MIXED KEY-CID = ETHYLENE CONV = 
+0.7 <0> <0> \ \ PRODUCTS SID = RO \ \ FORCONTROL FCVAR1 = ETHANOL \ ? 
+"EO-CONV-OPTI" ? \ DMO-PARAMS MODE = DEFAULT \ \ DMO-PARAMS MODE = SIMULATION 
+\ \ DMO-PARAMS MODE = "PARAMETER-ESTIMATION" \ \ DMO-PARAMS MODE = 
+RECONCILIATION \ \ DMO-PARAMS MODE = OPTIMIZATION \ \ LSSQP-PARAMS MODE-L = 
+DEFAULT \ \ LSSQP-PARAMS MODE-L = SIMULATION \ \ LSSQP-PARAMS MODE-L = 
+"PARAMETER-ESTIMATION" \ \ LSSQP-PARAMS MODE-L = RECONCILIATION \ \ 
+LSSQP-PARAMS MODE-L = OPTIMIZATION \ \ NSOLVE-PARAM NSOLVE-MODE = DEFAULT \ 
+\ NSOLVE-PARAM NSOLVE-MODE = SIMULATION \ \ NSOLVE-PARAM NSOLVE-MODE = 
+"PARAMETER-ESTIMATION" \ \ XSLP-PARAMS XSLP-MODE = DEFAULT \ \ XSLP-PARAMS 
+XSLP-MODE = SIMULATION \ \ XSLP-PARAMS XSLP-MODE = "PARAMETER-ESTIMATION" \ 
+\ XSLP-PARAMS XSLP-MODE = RECONCILIATION \ \ XSLP-PARAMS XSLP-MODE = 
+OPTIMIZATION \ ? REPORT "BLOCK-REPORT" ? ? REPORT "STREAM-REPOR" ? \ OPTIONS 
+MOLEFLOW = MOLEFLOW \ ? REPORT "BATCH-OPERAT" ? ; "ENG_MOLE" ; 
+
+ GRAPHICS_BACKUP
+PFS V 5.00
+$CONFIG
+paramdata APV140 ENRTL-RK
+paramdata APV140 VLE-IG
+paramdata APV140 VLE-RK
+paramdata APV140 VLE-HOC
+paramdata APV140 LLE-LIT
+paramdata APV140 LLE-ASPEN
+paramdata APV140 VLE-LIT
+paramdata APV140 BINARY
+paramdata APV140 HENRY-AP
+paramdata APV140 PITZER
+paramdata APV140 EOS-LIT
+paramdata APV140 SRK-ASPEN
+paramdata APV140 PC-SAFT
+paramdata APV140 POLYPCSF
+paramdata APV140 HYSYS
+paramdata APESV140 AP-EOS
+paramdata NISTV140 NIST-HOC
+paramdata NISTV140 NIST-IG
+paramdata NISTV140 NIST-RK
+paramdata NISTV140 NIST-EOS
+purebank APV140 PURE40
+purebank APV140 AQUEOUS
+purebank APV140 SOLIDS
+purebank APV140 INORGANIC
+purebank APESV140 AP-EOS
+purebank NISTV140 NIST-TRC
+regdbank 0
+ftn_check 1
+autoblockid 1
+autostreamid 1
+showblockid 1
+showstreamid 1
+autoplacement 1
+grid 2
+gridresolution 0.100000
+scale 0
+blockprefix B
+labelscale 1.000000
+3DOn 1
+qwformat %.0f
+wformat %.0f
+tempformat %.0f
+presformat %.0f
+flowformat %.0f
+strmqwformat %.0f
+strmwformat %.0f
+vflowformat %.0f
+mflowformat %.0f
+vfracformat %.2f
+pseudobatch 0
+partial 1
+animation 1
+runanyway 0
+globalqw 0
+globalw 0
+globaltemp 0
+globalpres 0
+globalflow 0
+globalstrmqw 0
+globalstrmw 0
+globalvflow 0
+globalmflow 0
+globalvfrac 0
+globalshowcalcerror 1
+globalshowcalcwarning 1
+globalshowdisabled 1
+tooldrawvisible 0
+browserheight 7530
+browserwidth 10725
+browsertreewidth 2450
+polyplusenabled 1
+dynaplusenabled 1
+bfracenabled 1
+rtfenabled 1
+rspenabled 1
+initializeicarus 17
+pinchenabled 0
+linklimit 5000
+material_color 0
+material_style 0
+material_width 1
+heat_color 0
+heat_style 1
+heat_width 1
+heat_termid Q
+work_color 0
+work_style 2
+work_width 1
+work_termid W
+connections_color 9
+connections_style 3
+connections_width 1
+measurements_color 4
+measurements_style 4
+measurements_width 1
+power_color 10
+power_style 5
+power_width 1
+power_termid I
+displayeoconn 0
+displaycalcs 0
+displaytransfers 0
+displaymeas 0
+displaydesignspecs 0
+displaycalccons 0
+displaymeascons 0
+displayothercons 0
+displayeomeas 1
+displayeomeastype 2
+displayothermanipconn 0
+showeoviews 0
+eoautosave 1
+allow_system_userprops 0
+copy_estimation 1
+copy_retrieved 1
+purge_incomp_params 0
+set_default_biparams 0
+set_default_dataset1 0
+set_default_dataset0 1
+bestinput 0
+autosmrun 0
+genallpropset 0
+strmresformdefault 0
+roottype 0
+exchangerfile 1
+streamformat 1
+runsettingfile 1
+usermodelfile 1
+fortranfile 0
+timeout 1000
+auto_evaluate 0
+customglobaldatapropset1 0 | Custom1 | * | %.2f | 0 | 6
+customglobaldatapropset2 0 | Custom2 | * | %.2f | 1 | 7
+customglobaldatapropset3 0 | Custom3 | * | %.2f | 2 | 8
+customglobaldatapropset4 0 | Custom4 | * | %.2f | 4 | 9
+customglobaldatapropset5 0 | Custom5 | * | %.2f | 5 | 10
+customglobaldatapropset6 0 | Custom6 | * | %.2f | 6 | 11
+customglobaldatapropset7 0 | Custom7 | * | %.2f | 7 | 12
+economics_active 0
+ignoreEOVarNameFixupsOnImport 1
+tpsaupgrade 1
+#
+$_APWNSHELL_SETTINGS
+<FileRootSettings><CaseFileSettings>&lt;CaseFileSettings StreamSummaryFormSettings="&amp;lt;src&amp;gt;&amp;lt;ReferencedPaths&amp;gt;&amp;lt;Path&amp;gt;Top.appModelV8.Results Summary&amp;lt;/Path&amp;gt;&amp;lt;Path&amp;gt;Top.appModelV8.Blocks.COLUMN&amp;lt;/Path&amp;gt;&amp;lt;Path&amp;gt;Top.appModelV8.Streams.FLO&amp;lt;/Path&amp;gt;&amp;lt;Path&amp;gt;Top.appModelV8.Streams.TOPP&amp;lt;/Path&amp;gt;&amp;lt;Path&amp;gt;Top.appModelV8.Streams.HO&amp;lt;/Path&amp;gt;&amp;lt;/ReferencedPaths&amp;gt;&amp;lt;ReferencedTemplates /&amp;gt;&amp;lt;/src&amp;gt;" xmlns="clr-namespace:AspenTech.AspenPlus.Infrastructure;assembly=AspenTech.AspenPlus.Infrastructure" /&gt;</CaseFileSettings><CommonShellSettings>&lt;CommonShellSettings xmlns="http://schemas.aspentech.com/xaml/presentation/visualisation/commonshell" xmlns:atapi="clr-namespace:AspenTech.AspenPlus.Infrastructure;assembly=AspenTech.AspenPlus.Infrastructure" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:atapmaa="clr-namespace:AspenTech.AspenPlus.Modules.ApwnApplication;assembly=ApwnShell" xmlns:atapie="clr-namespace:AspenTech.AspenPlus.Infrastructure.Events;assembly=AspenTech.AspenPlus.Infrastructure" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:apmab="clr-namespace:AspenPlus.Modules.ApwnBrowser;assembly=ApwnShell" xmlns:cxv="http://schemas.aspentech.com/xaml/presentation/cxsviewmodel"&gt;&lt;CommonShellSettings.CurrentWorkspace&gt;&lt;ShellWorkspace ActivationBarState="&amp;lt;DashboardPanel IsExpanded=&amp;quot;false&amp;quot; IsTurnedOff=&amp;quot;false&amp;quot; Version=&amp;quot;40&amp;quot;&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;Item Type=&amp;quot;AspenTech.ActivationDashboard.EconomicAnalysis.DashboardItem&amp;quot;&amp;gt;&amp;amp;lt;!--This is the current state of Economics Analysis Dashboard--&amp;amp;gt;&amp;#xD;&amp;#xA;&amp;amp;lt;Root&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;OnOffState Value=&amp;quot;Off&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;CapitalCost Value=&amp;quot;&amp;quot; Units=&amp;quot;USD&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;UtilityCost Value=&amp;quot;&amp;quot; Units=&amp;quot;USD/Year&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;HasError&amp;amp;gt;false&amp;amp;lt;/HasError&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;_statusCode Value=&amp;quot;-1&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;Flags&amp;amp;gt;&amp;#xD;&amp;#xA;    &amp;amp;lt;_isRunCompleted Value=&amp;quot;false&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;    &amp;amp;lt;_isRunning Value=&amp;quot;false&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;    &amp;amp;lt;_incompleteButActivated Value=&amp;quot;false&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;    &amp;amp;lt;_incompleteButLoaded Value=&amp;quot;false&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;    &amp;amp;lt;_incompleteButSized Value=&amp;quot;false&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;    &amp;amp;lt;_incompleteButMapped Value=&amp;quot;false&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;    &amp;amp;lt;_completeEvaluatedNotAutoRun Value=&amp;quot;false&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;    &amp;amp;lt;_isSimulationChanged Value=&amp;quot;false&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;    &amp;amp;lt;_isInStopping Value=&amp;quot;false&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;    &amp;amp;lt;_isOnOffButtonCanBeUsed Value=&amp;quot;true&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;    &amp;amp;lt;_isResetDashboardButLeaveItOn Value=&amp;quot;true&amp;quot; /&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;/Flags&amp;amp;gt;&amp;#xD;&amp;#xA;&amp;amp;lt;/Root&amp;amp;gt;&amp;lt;/Item&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;Item Type=&amp;quot;AspenTech.ActivationDashboard.EnergyAnalysis.DashboardItem&amp;quot;&amp;gt;&amp;amp;lt;!--This is the current state of Energy Analysis Dashboard--&amp;amp;gt;&amp;#xD;&amp;#xA;&amp;amp;lt;Root&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;IsExpanded&amp;amp;gt;false&amp;amp;lt;/IsExpanded&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;OnOff&amp;amp;gt;Off&amp;amp;lt;/OnOff&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;Status&amp;amp;gt;None&amp;amp;lt;/Status&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;PUS&amp;amp;gt;&amp;amp;lt;/PUS&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;Percent&amp;amp;gt;&amp;amp;lt;/Percent&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;Units&amp;amp;gt;MW&amp;amp;lt;/Units&amp;amp;gt;&amp;#xD;&amp;#xA;&amp;amp;lt;/Root&amp;amp;gt;&amp;lt;/Item&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;Item Type=&amp;quot;AspenTech.ActivationDashboard.EdrActivation.DashboardItem&amp;quot;&amp;gt;&amp;amp;lt;EDR&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;IsShowModelStatus&amp;amp;gt;false&amp;amp;lt;/IsShowModelStatus&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;IsShowRiskStatus&amp;amp;gt;false&amp;amp;lt;/IsShowRiskStatus&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;IsShowLegend&amp;amp;gt;false&amp;amp;lt;/IsShowLegend&amp;amp;gt;&amp;#xD;&amp;#xA;  &amp;amp;lt;DetailCount&amp;amp;gt;0&amp;amp;lt;/DetailCount&amp;amp;gt;&amp;#xD;&amp;#xA;&amp;amp;lt;/EDR&amp;amp;gt;&amp;lt;/Item&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;Item Type=&amp;quot;AspenTech.ActivationDashboard.GHGEmission.DashboardItem&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;&amp;lt;/DashboardPanel&amp;gt;" Layout="&amp;lt;?xml version=&amp;quot;1.0&amp;quot; encoding=&amp;quot;utf-8&amp;quot;?&amp;gt;&amp;#xD;&amp;#xA;&amp;lt;xamDockManager version=&amp;quot;21.1.20211.27&amp;quot;&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;contentPanes&amp;gt;&amp;#xD;&amp;#xA;    &amp;lt;contentPane name=&amp;quot;FlowsheetScreenFactory&amp;quot; location=&amp;quot;Document&amp;quot; lastActivatedTime=&amp;quot;2025-08-02T14:10:40.8485868Z&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;    &amp;lt;contentPane name=&amp;quot;ModelLibraryScreenFactoryKey&amp;quot; location=&amp;quot;DockedBottom&amp;quot; lastActivatedTime=&amp;quot;2025-08-02T12:34:47.3707148Z&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;/contentPanes&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;panes&amp;gt;&amp;#xD;&amp;#xA;    &amp;lt;splitPane name=&amp;quot;Zb88be955adb54a95b7070faf136f9a16&amp;quot; splitterOrientation=&amp;quot;Vertical&amp;quot; location=&amp;quot;DockedBottom&amp;quot;&amp;gt;&amp;#xD;&amp;#xA;      &amp;lt;contentPane name=&amp;quot;ModelLibraryScreenFactoryKey&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;    &amp;lt;/splitPane&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;/panes&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;documents splitterOrientation=&amp;quot;Vertical&amp;quot;&amp;gt;&amp;#xD;&amp;#xA;    &amp;lt;splitPane name=&amp;quot;Zf319a7cf2b6a4cc09c4433a6b76c33d5&amp;quot; splitterOrientation=&amp;quot;Vertical&amp;quot;&amp;gt;&amp;#xD;&amp;#xA;      &amp;lt;tabGroup name=&amp;quot;Z814032ca65204f1a94542b008430dca5&amp;quot; selectedIndex=&amp;quot;0&amp;quot;&amp;gt;&amp;#xD;&amp;#xA;        &amp;lt;contentPane name=&amp;quot;FlowsheetScreenFactory&amp;quot; /&amp;gt;&amp;#xD;&amp;#xA;      &amp;lt;/tabGroup&amp;gt;&amp;#xD;&amp;#xA;    &amp;lt;/splitPane&amp;gt;&amp;#xD;&amp;#xA;  &amp;lt;/documents&amp;gt;&amp;#xD;&amp;#xA;&amp;lt;/xamDockManager&amp;gt;" NavigationGroupToSelect="Simulation" IsNavigationPaneMinimized="False" IsRibbonMinimized="False"&gt;&lt;ShellWorkspace.Screens&gt;&lt;WorkspaceScreenData PaneName="FlowsheetScreenFactory" ScreenFactoryKey="FlowsheetScreenFactory"&gt;&lt;WorkspaceScreenData.ScreenSubject&gt;&lt;atapi:StringScreenSubject subject="{assembly:Null}" fatherNodePath="{assembly:Null}" NavigationGroupKey="Simulation" /&gt;&lt;/WorkspaceScreenData.ScreenSubject&gt;&lt;WorkspaceScreenData.ScreenState&gt;&lt;ScreenState Zoom="1.840001" /&gt;&lt;/WorkspaceScreenData.ScreenState&gt;&lt;/WorkspaceScreenData&gt;&lt;WorkspaceScreenData PaneName="ModelLibraryScreenFactoryKey" ScreenFactoryKey="ModelLibraryScreenFactoryKey"&gt;&lt;WorkspaceScreenData.ScreenState&gt;&lt;ScreenState /&gt;&lt;/WorkspaceScreenData.ScreenState&gt;&lt;/WorkspaceScreenData&gt;&lt;/ShellWorkspace.Screens&gt;&lt;/ShellWorkspace&gt;&lt;/CommonShellSettings.CurrentWorkspace&gt;&lt;CommonShellSettings.SavedWorkspaces&gt;&lt;ShellWorkspaceFolder /&gt;&lt;/CommonShellSettings.SavedWorkspaces&gt;&lt;CommonShellSettings.NavigatorGroupWorkspaces&gt;&lt;ShellWorkspace Name="Properties" Layout="&amp;lt;?xml version=&amp;quot;1.0&amp;quot; encoding=&amp;quot;utf-8&amp;quot;?&amp;gt;&amp;#xA;&amp;lt;xamDockManager version=&amp;quot;21.1.20211.27&amp;quot;&amp;gt;&amp;#xA;  &amp;lt;contentPanes&amp;gt;&amp;#xA;    &amp;lt;contentPane name=&amp;quot;_AnonymousScreen1&amp;quot; location=&amp;quot;Document&amp;quot; lastActivatedTime=&amp;quot;2025-08-02T12:58:34.6546491Z&amp;quot; /&amp;gt;&amp;#xA;  &amp;lt;/contentPanes&amp;gt;&amp;#xA;  &amp;lt;documents splitterOrientation=&amp;quot;Vertical&amp;quot;&amp;gt;&amp;#xA;    &amp;lt;splitPane name=&amp;quot;Zdb14abb2491b43a58884a8c76ed86aed&amp;quot; splitterOrientation=&amp;quot;Vertical&amp;quot;&amp;gt;&amp;#xA;      &amp;lt;tabGroup name=&amp;quot;Zb71ba6ab897e4b7fa5e10a2d74968516&amp;quot; selectedIndex=&amp;quot;0&amp;quot;&amp;gt;&amp;#xA;        &amp;lt;contentPane name=&amp;quot;_AnonymousScreen1&amp;quot; /&amp;gt;&amp;#xA;      &amp;lt;/tabGroup&amp;gt;&amp;#xA;    &amp;lt;/splitPane&amp;gt;&amp;#xA;  &amp;lt;/documents&amp;gt;&amp;#xA;&amp;lt;/xamDockManager&amp;gt;" NavigationGroupToSelect="Properties" IsNavigationPaneMinimized="False" IsRibbonMinimized="False"&gt;&lt;ShellWorkspace.Screens&gt;&lt;WorkspaceScreenData PaneName="_AnonymousScreen1" ScreenFactoryKey="ApwnFormContentFactory"&gt;&lt;WorkspaceScreenData.ScreenSubject&gt;&lt;atapmaa:ApwnFormScreenSubject Key="Components" NavigationGroupKey="Properties"&gt;&lt;atapmaa:ApwnFormScreenSubject.ShowFormArgs&gt;&lt;atapie:ShowFormEventArgs FormProgId="MMCOMP_SPEC.MMCOMP_SPEC_INPUT" FormKey="Components" Header="Components" ResultsOnly="False" PathKey="Top.appModelV8.Components"&gt;&lt;atapie:ShowFormEventArgs.Parameters&gt;&lt;s:String assembly:Key="id"&gt;Specifications&lt;/s:String&gt;&lt;s:String assembly:Key="main"&gt;Top.appModelV8.Components.Specifications&lt;/s:String&gt;&lt;/atapie:ShowFormEventArgs.Parameters&gt;&lt;/atapie:ShowFormEventArgs&gt;&lt;/atapmaa:ApwnFormScreenSubject.ShowFormArgs&gt;&lt;atapmaa:ApwnFormScreenSubject.PlotwizardRule&gt;&lt;apmab:ApwnPlotwizardRule ContextPath="Top.appModelV8.Components" /&gt;&lt;/atapmaa:ApwnFormScreenSubject.PlotwizardRule&gt;&lt;/atapmaa:ApwnFormScreenSubject&gt;&lt;/WorkspaceScreenData.ScreenSubject&gt;&lt;WorkspaceScreenData.ScreenState&gt;&lt;atapmaa:ApwnFormScreenState&gt;&lt;atapmaa:ApwnFormScreenState.Parameters&gt;&lt;cxv:CxvParameter Name="main" Value="Top.appModelV8.Components.Specifications" /&gt;&lt;cxv:CxvParameter Name="id" Value="Specifications" /&gt;&lt;cxv:CxvParameter Name="extraComments_path" Value="Comments" /&gt;&lt;cxv:CxvParameter Name="extraDescription_path" Value="Input.DESCRIPTION" /&gt;&lt;cxv:CxvParameter Name="extraUnits_path" Value="Input.Unit Set" /&gt;&lt;cxv:CxvParameter Name="NotNeedName" Value="NotNull" /&gt;&lt;cxv:CxvParameter Name="NotNeedType" Value="NotNull" /&gt;&lt;cxv:CxvParameter Name="selected_tab" Value="tab0" /&gt;&lt;/atapmaa:ApwnFormScreenState.Parameters&gt;&lt;/atapmaa:ApwnFormScreenState&gt;&lt;/WorkspaceScreenData.ScreenState&gt;&lt;/WorkspaceScreenData&gt;&lt;/ShellWorkspace.Screens&gt;&lt;/ShellWorkspace&gt;&lt;/CommonShellSettings.NavigatorGroupWorkspaces&gt;&lt;/CommonShellSettings&gt;</CommonShellSettings></FileRootSettings>
+$_END_APWNSHELL_SETTINGS
+#
+$_GRID_TEMPLATES
+$_START_TEMPLATE_Model
+<?xml version="1.0" encoding="utf-8"?>
+<TabbedSummaryGridTemplateCol>
+  <TabbedSummaryGridTemplates />
+</TabbedSummaryGridTemplateCol>
+
+$_END_TEMPLATE_Model
+$_END_GRID_TEMPLATES
+PFSVData
+# of PFS Objects = 17
+SIZE -6.74936 6.18547 0.599548 2.6
+BLOCK
+ID: MIXER
+Version: 1
+ICON: "TRIANGLE"
+Flag 0
+Section GLOBAL
+At -4.400000 1.200000
+Label At 0.325000 0.375000
+Scale 1.000000 Modifier 0
+BLOCK
+ID: HEATER
+Version: 1
+ICON: "HEATER"
+Flag 0
+Section GLOBAL
+At -2.700000 1.400000
+Label At 0.297879 0.603112
+Scale 1.000000 Modifier 0
+BLOCK
+ID: COOLER
+Version: 1
+ICON: "HEATER"
+Flag 0
+Section GLOBAL
+At 0.997740 1.303669
+Label At 0.002260 0.296331
+Annotation At -0.225000 -0.325000
+Scale 1.000000 Modifier 0
+BLOCK
+ID: COLUMN
+Version: 1
+ICON: "FRACT1"
+Flag 0
+Section GLOBAL
+At 3.995973 1.599548
+Label At -0.195973 1.000452
+Annotation At -0.202441 -1.102559
+Scale 1.000000 Modifier 0
+BLOCK
+ID: REACTOR
+Version: 1
+ICON: "ICON1"
+Flag 0
+Section GLOBAL
+At -0.598952 1.395518
+Label At -0.001048 0.604482
+Scale 1.000000 Modifier 0
+BLOCK
+ID: FLASH
+Version: 1
+ICON: "V-DRUM1"
+Flag 0
+Section GLOBAL
+At 2.703971 1.500922
+Label At 0.396029 0.399078
+Scale 1.000000 Modifier 0
+STREAM
+ID: ETHYLENE
+Version: 2
+Flag 0
+GLOBAL 117
+TYPE 0 TERMINAL 1
+At -6.749364 1.302263
+Label At 0.509480 0.000000
+ROUTE 0 0
+$ $ 0.0 0.0
+ROUTE 1 0
+r r -6.749364 1.302263 0
+x x -5.750000 1.302263 0
+y y -5.750000 1.298880 0
+x x -4.950306 1.298880 0
+t l -4.750306 1.298880 0
+$ C 3.000000 0.0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+STREAM
+ID: WATER
+Version: 2
+Flag 0
+GLOBAL 117
+TYPE 0 TERMINAL 1
+At -6.198586 0.947525
+Label At 0.364443 0.000000
+ROUTE 0 0
+$ $ 0.0 0.0
+ROUTE 1 0
+r r -6.198586 0.947525 0
+x x -5.450000 0.947525 0
+y y -5.450000 1.198879 0
+x x -4.900306 1.198879 0
+t l -4.700306 1.198879 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+STREAM
+ID: FO
+Version: 2
+Flag 0
+GLOBAL 117
+TYPE 0 TERMINAL 0
+At -3.262908 1.303669
+Label At -0.294522 0.000000
+ROUTE 0 0
+r r -3.262908 1.303669 0
+x x -4.072843 1.303669 0
+y x -4.072843 1.124894 0
+t r -4.172843 1.124894 0
+$ D -0.073149 -0.073985
+$ C 0.000000 0.0
+$ $ 0.0 0.0
+ROUTE 1 0
+r r -3.262908 1.303669 0
+x x -3.011867 1.303669 0
+y x -3.011867 1.399267 0
+t l -2.924156 1.399267 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+STREAM
+ID: HO
+Version: 2
+Flag 0
+GLOBAL 117
+TYPE 0 TERMINAL 0
+At -1.537499 1.625656
+Label At 0.075694 0.000000
+ROUTE 0 0
+r r -1.537499 1.625656 0
+x y -1.774999 1.625656 0
+y x -1.774999 1.620934 0
+x 0 -2.364498 1.620934 0
+t r -2.464498 1.620934 0
+$ D 0.012579 0.221667
+$ C 0.000000 0.0
+$ $ 0.0 0.0
+ROUTE 1 0
+r r -1.537499 1.625656 0
+x x -1.148610 1.625656 0
+y x -1.148610 1.621174 0
+t l -1.048610 1.621174 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+STREAM
+ID: RO
+Version: 2
+Flag 0
+GLOBAL 117
+TYPE 0 TERMINAL 0
+At 0.475001 1.299267
+Label At 0.036791 0.000000
+ROUTE 0 0
+r r 0.475001 1.299267 0
+x y 0.300000 1.299267 0
+y x 0.300000 1.169862 0
+x 0 -0.098241 1.169862 0
+t r -0.148241 1.169862 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+ROUTE 1 0
+r r 0.475001 1.299267 0
+x x 0.723584 1.299267 0
+y x 0.723584 1.302937 0
+t l 0.773584 1.302937 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+STREAM
+ID: CO
+Version: 2
+Flag 0
+GLOBAL 117
+TYPE 0 TERMINAL 0
+At 1.697985 1.303669
+Label At 0.353206 0.000366
+ROUTE 0 0
+r r 1.697985 1.303669 0
+y 0 1.697985 1.302937 0
+x x 1.270663 1.302937 0
+t r 1.220663 1.302937 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+ROUTE 1 0
+r r 1.697985 1.303669 0
+y 0 1.697985 1.304036 0
+x x 2.404396 1.304036 0
+y y 2.404396 1.500032 0
+t l 2.454396 1.500032 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+STREAM
+ID: BOTTOM
+Version: 2
+Flag 0
+GLOBAL 117
+TYPE 0 TERMINAL 2
+At 6.185472 0.810539
+Label At -0.405236 0.000000
+ROUTE 0 0
+r l 6.185472 0.810539 0
+x y 5.375000 0.810539 0
+y x 5.375000 0.809731 0
+x 0 4.771787 0.809731 0
+t r 4.571787 0.809731 0
+$ D -0.019763 0.036337
+$ C 0.000000 0.0
+$ $ 0.0 0.0
+ROUTE 1 0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+STREAM
+ID: TOPP
+Version: 2
+Flag 0
+GLOBAL 117
+TYPE 0 TERMINAL 2
+At 5.899457 2.112403
+Label At -0.362228 0.000000
+ROUTE 0 0
+r l 5.899457 2.112403 0
+x y 5.175000 2.112403 0
+y x 5.175000 2.125702 0
+x 0 4.643859 2.125702 0
+t r 4.443859 2.125702 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+ROUTE 1 0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+STREAM
+ID: FLO
+Version: 2
+Flag 0
+GLOBAL 117
+TYPE 0 TERMINAL 0
+At 2.901224 0.800676
+Label At 0.251363 0.000000
+ROUTE 0 0
+r r 2.901224 0.800676 0
+x y 2.703704 0.800676 0
+y 0 2.703704 1.002919 0
+t d 2.703704 1.102919 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+ROUTE 1 0
+r r 2.901224 0.800676 0
+x x 3.601469 0.800676 0
+y x 3.601469 1.599548 0
+x x 3.670011 1.599548 0
+t l 3.770012 1.599548 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+STREAM
+ID: RECYCLE
+Version: 2
+Flag 0
+GLOBAL 117
+TYPE 0 TERMINAL 0
+At -1.448187 2.398419
+Label At 0.256411 0.000000
+ROUTE 0 0
+r r -1.448187 2.398419 0
+x y 2.703704 2.398419 0
+y 0 2.703704 2.100706 0
+t u 2.703704 1.900706 0
+$ C 1.000000 0.0
+$ $ 0.0 0.0
+ROUTE 1 0
+r r -1.448187 2.398419 0
+x x -5.097353 2.398419 0
+y x -5.097353 1.098879 0
+x x -4.950306 1.098879 0
+t l -4.750306 1.098879 0
+$ C 2.000000 0.0
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 1
+$ $ 0.0 0.0
+ROUTE 1 1
+$ $ 0.0 0.0
+At 0.000000 0.000000
+Label At 0.000000 0.000000
+ROUTE 0 2
+$ $ 0.0 0.0
+ROUTE 1 2
+$ $ 0.0 0.0
+LEGEND
+Version: 2
+Dim: -8.47638 0.5 -7.4451 0.297626
+Size: 0.00986261
+Font: 1 0 =
+# of PFS Objects = 0
+VIEWPORT -7.977683 8.098371 3.986242 -1.280391
+LAYOUT
+TableFormat 1
+Pages 1 1 1 1
+PAGESETUP
+PAPERSIZE 
+PAPERSOURCE 
+ORIENTATION -1
+PRINTPAGENO 1 1
+LEFTMARGIN 10mm
+RIGHTMARGIN 10mm
+TOPMARGIN 10mm
+BOTTOMMARGIN 10mm
+VISIBILITY 0.030000
+PFDFLAG 255 255
+PFDMODE 0
+SCALE 0.009863
+
+$_SUMMARY_FILE
+ MMSUMMARY40.0                                                                  
+ IDSET RUNID (PROPERTIES) (114 *5)                                              
+ IDSET IT (PROPERTIES) (117 *6 119 *6 115 *1)                                   
+ LSET RUNID (%RUNID)                                                            
+ LSET IT (%IT)                                                                  
+ IDSET VERS (PROPERTIES) (345 *6 346 *6 347 *6 348 *6 355 *6)                   
+ LSET VERS (%VERS)                                                              
+ DSET RUN-STATUS VERS @VERS ( "40.0" "WIN-X64" "" "jamga" "VIRAJ" )             
+ IDSET STRNAM (PROPERTIES) (1233 *6)                                            
+ LSET STRNAM (%STRNAM)                                                          
+ IDSET ID_STRPR (PROPERTIES) ( 454 *2 <119> 1236 *2 <125> 1237 *2 <29> 1238 *2  
+ <55> 1239 *2 <55> 1083 *6 1084 *6 )                                            
+ LSET L_STRPR (%ID_STRPR)                                                       
+ IDSET ID_GUID (PROPERTIES) ( 1270 *6 )                                         
+ LSET L_GUID (%ID_GUID)                                                         
+ DSET RUN-STATUS IT @IT ( "AUGUST 2, 2025      7:20:07 P.M." "_1744uuz.inm" 4)  
+ DSET RUN-STATUS CURRENCY @CURRENCY ( "$" )                                     
+ IDSET ID_NCC (COMPONENTS) (ETHYLENE WATER ETHANOL)                             
+ IDSET ID_NCCNS (COMPONENTS) (ETHYLENE WATER ETHANOL)                           
+ IDSET ALIAS (COMPONENTS) (1 *6)                                                
+ LSET ALIAS ( %ID_NCC & %ALIAS)                                                 
+ DSET RUN-STATUS RUNID @RUNID ("_1744uuz")                                      
+ DSET RUN-STATUS RUNID @RUNID ("_1744uuz")                                      
+ IDSET STATUS (PROPERTIES) (125 *1 126 *1 127 *1 128 *1 129 *1 130 *1)          
+ LSET STATUS (%STATUS)                                                          
+ IDSET PPSTAT (PROPERTIES) (272 *1)                                             
+ LSET PPSTAT (%PPSTAT)                                                          
+ DSET RUN-STATUS PPSTAT @PPSTAT (2)                                             
+ IDSET IDRXBAL0 (PROPERTIES) ( 73 *2 <11> 74 *2 75 *2 <10> 76 *2 77 *2 <13> 78  
+ *2)                                                                            
+ IDSET ID_RXBAL (PROPERTIES) ( 73 *2 <11> 358 *2 <11> 359 *2 <11> 74 *2 75 *2   
+ <10> 360 *2 <10> 361 *2 <10> 76 *2 362 *2 <10> 363 *2 <10> 364 *2 <10> 365 *2  
+ 366 *2 <11> 367 *2 <11> 368 *2 <11> 369 *2 370 *2 <10> 371 *2 <10> 372 *2 <10> 
+ 373 *2 77 *2 <13> 374 *2 <13> 375 *2 <13> 78 *2 1266 *2 <10> 1267 *2 <10> 1262 
+ *2 <10> 1263 *2 <10> 1264 *2 <10> )                                            
+ IDSET ID_MOLE (PROPERTIES) ( 79 *2 <11> 80 *2)                                 
+ LSET FLWBAL ( %ID_NCCNS & %ID_MOLE %IDRXBAL0)                                  
+ IDSET ID_XY (PROPERTIES) (43 *2 36 *2 39 *2 40 *2)                             
+ IDSET ID_XX (PROPERTIES) (43 *2 37 *2 38 *2 40 *2)                             
+ IDSET ID_XXY (PROPERTIES) (43 *2 37 *2 38 *2 39 *2 41 *2 42 *2)                
+ LSET VLE ( %ID_XY & %ID_NCC)                                                   
+ LSET LLE ( %ID_XX & %ID_NCC)                                                   
+ LSET VLE3 ( %ID_XXY & %ID_NCC)                                                 
+ IDSET ID_KODE (PROPERTIES) (44 *1)                                             
+ IDSET BLKIN (BLKIN) (STREAMID ?)                                               
+ LSET BLKIN (%BLKIN)                                                            
+ IDSET BLKOUT (BLKOUT) (STREAMID ?)                                             
+ LSET BLKOUT (%BLKOUT)                                                          
+ IDSET TYPIN (TYPIN) (STREAMID ?)                                               
+ LSET TYPIN (%TYPIN)                                                            
+ IDSET TYPOUT (TYPOUT) (STREAMID ?)                                             
+ LSET TYPOUT (%TYPOUT)                                                          
+ IDSET PORT_NO (PROPERTIES) (236 *1 237 *1 238 *1)                              
+ IDSET IDS_0 (SUBSTREAM) ($TOTAL)                                               
+ IDSET IDS_1 (SUBSTREAM) (MIXED)                                                
+ IDSET BLKSTAT (PROPERTIES) (120 *1 121 *1)                                     
+ IDSET BLKMSG (PROPERTIES) (122 *6)                                             
+ LSET BLKSTAT (%BLKSTAT)                                                        
+ LSET BLKMSG (%BLKMSG)                                                          
+ IDSET DESC (PROPERTIES) (113 *6)                                               
+ LSET DESC (%DESC)                                                              
+ IDSET IDPH_V (PHASE) (VAPOR)                                                   
+ IDSET IDPH_L (PHASE) (LIQUID)                                                  
+ IDSET IDPH_S (PHASE) (SOLID)                                                   
+ IDSET IDPH_L1 (PHASE) (LIQUID_1)                                               
+ IDSET IDPH_T (PHASE) (TOTAL)                                                   
+ IDSET IDPH_L2 (PHASE) (LIQUID_2)                                               
+ IDSET IDWET (BASIS) (WET)                                                      
+ IDSET IDDRY (BASIS) (DRY)                                                      
+ IDSET SP (PROPERTIES) (118 *6)                                                 
+ LSET SP (%SP)                                                                  
+ IDSET SPSTAT (SPSTAT) (116 *1)                                                 
+ LSET SPSTAT ( %SPSTAT)                                                         
+ IDSET IDERR (PROPERTIES) (131 *1)                                              
+ DSET RUN-STATUS SP @SP ( "AUGUST 2, 2025 7:20:07 P.M." )                       
+ IDSET FOR (PROPERTIES) (737 *1)                                                
+ LSET FOR (%FOR)                                                                
+ IDSET FORSTAT (PROPERTIES) (738 *1)                                            
+ LSET FORSTAT (%FORSTAT)                                                        
+ IDSET MW (PROPERTIES) (269 *2)                                                 
+ LSET MW (%MW & %ID_NCCNS)                                                      
+ DSET MW MW @MW (2.80537600D+01 1.80152800D+01 4.60690400D+01)                  
+ IDSET VST (PROPERTIES) (270 *2 <43> )                                          
+ LSET VST (%VST & %ID_NCCNS)                                                    
+ DSET VST VST @VST (1.35694966D+00 <2> 2.89133264D-01 <2> 9.31837264D-01 <2> )  
+ IDSET TB (PROPERTIES) (271 *2 <22> )                                           
+ LSET TB (%TB & %ID_NCC)                                                        
+ DSET TB TB @TB (-1.54732000D+02 <2> 2.12000000D+02 <2> 1.72922000D+02 <2> )    
+ IDSET CASN (PROPERTIES) (37100 *6)                                             
+ LSET CASN (%ID_NCC & %CASN)                                                    
+ DSET CASN CASN @CASN ( "74-85-1" "7732-18-5" "64-17-5" )                       
+ IDSET PAMB (PROPERTIES) (32 *2)                                                
+ LSET PAMB (%PAMB)                                                              
+ DSET PAMB PAMB @PAMB (1.01325000D+05)                                          
+ IDSET PAMB2 (PROPERTIES) (32 *2 <20> )                                         
+ LSET PAMB2 (%PAMB2)                                                            
+ DSET RUN-STATUS PAMB @PAMB2 (1.46959488D+01 <2> )                              
+ IDSET ISODES (PROPERTIES) (123 *5 124 *5 132 *5 1269 *5)                       
+ IDSET ISODESHW (PROPERTIES) (123 *5 124 *5 132 *5)                             
+ IDSET ISTRCV (PROPERTIES) (1251 *2)                                            
+ IDSET ID_WORK (PROPERTIES) (112 *2 <19> 195 *2 <28> )                          
+ LSET L_WORK (%ISODESHW %ID_WORK)                                               
+ IDSET ID_POWER (PROPERTIES) (112 *2 <47> 195 *2 <114> )                        
+ LSET L_POWER (%ISODESHW %ID_POWER)                                             
+ IDSET ID_HEAT (PROPERTIES) (1 *2 <13> 815 *2 <22> 816 *2 <22> )                
+ LSET L_HEAT (%ISODESHW %ID_HEAT)                                               
+ IDSET ID_LTVC (PROPERTIES) (817 *2 <22> )                                      
+ IDSET ID_LQVC (PROPERTIES) (818 *2 <13> )                                      
+ IDSET ID_TPQV (PROPERTIES) (1 *2 <13> 31 *2 <22> 32 *2 <20> 2 *2 3 *2)         
+ IDSET ID_QTP (PROPERTIES) (1 *2 <13> 31 *2 <22> 32 *2 <20> 3 *2)               
+ IDSET TOTAL (PROPERTIES) (524 *2 <10> 525 *2 <10> 526 *2 <10> )                
+ IDSET ENERGY (PROPERTIES) (504 *2 <13> 505 *2 <13> 506 *2 <13> 1 *2 <13> )     
+ IDSET TOTAX (PROPERTIES) (524 *2 <18> 525 *2 <18> 526 *2 <18> )                
+ IDSET ENERGX (PROPERTIES) (504 *2 <5> 505 *2 <5> 506 *2 <5> 1 *2 <5> )         
+ LSET BPSBAL3 ( %TOTAL %ENERGY)                                                 
+ LSET BPBATCH ( %TOTAX %ENERGX)                                                 
+ IDSET ID_1 (NPOINT) (#1)                                                       
+ IDSET ID_2 (PROPERTIES) (263 *5 241 *2 41151 *2 256 *2 257 *6 126 *6 258 *5 )  
+ LSET L_1 (%ID_2 & %ID_1)                                                       
+ DSET CONV-SUM TEAR-SUMMARY CNV_TEAR @L_1 ("CO" 1.94550747D-07 1.54108096D-05   
+ 1.54108096D-01 "ETHANOL MOLEFLOW" "#" "$OLVER01" )                             
+ DSET CONV-SUM TEAR-SUMMARY COMPSTAT @L_1 (0)                                   
+ DSET RUN-STATUS FORSTAT @FORSTAT (2)                                           
+ IDSET ID_3 (PROPERTIES) (131 *6 265 *1 266 *1 )                                
+ LSET L_2 (%ID_3)                                                               
+ DSET CONVERGENCE WEGSTEIN $OLVER01 OPT_STAT @L_2 ("OK" 9 * )                   
+ IDSET ID_4 (NPOINT) (#6)                                                       
+ IDSET ID_5 (PROPERTIES) (257 *6 262 *6 260 *2 261 *2 256 *2 126 *6 850 *1 263  
+ *6 133 *5 339 *5 253 *5 347 *5 )                                               
+ LSET L_3 (%ID_5 & %ID_4)                                                       
+ DSET CONVERGENCE WEGSTEIN $OLVER01 CONV_PLT @L_3 ("TOTAL MOLEFLOW" "LBMOL/HR"  
+ 2.36880071D+02 2.36878540D+02 6.46492733D-02 "" 1 "CO" "MIXED" "" "" ""        
+ "MOLE-FLOW" "LBMOL/HR" 2.81200212D+01 2.81200208D+01 1.24817921D-04 "" 2 "CO"  
+ "MIXED" "ETHYLENE" "" "" "MOLE-FLOW" "LBMOL/HR" 1.08563930D+02 1.08563943D+02  
+ -1.20002699D-03 "" 3 "CO" "MIXED" "WATER" "" "" "MOLE-FLOW" "LBMOL/HR"         
+ 1.00196120D+02 1.00194575D+02 1.54108096D-01 "" 4 "CO" "MIXED" "ETHANOL" "" "" 
+ "PRESSURE" "PSIA" 1.45037738D+01 1.45037738D+01 0.D0 "" 5 "CO" "MIXED" "" ""   
+ "" "MASS ENTHALPY" "BTU/LB" -3.16275396D+03 -3.16276532D+03 3.59280348D-02 ""  
+ 6 "CO" "MIXED" "" "" "" )                                                      
+ DSET CONVERGENCE WEGSTEIN $OLVER01 COMPSTAT @L_1 (0)                           
+ DSET CONVERGENCE WEGSTEIN $OLVER01 BLKSTAT @BLKSTAT (0 0)                      
+ IDSET ID_6 (NPOINT) (#9)                                                       
+ IDSET ID_7 (PROPERTIES) (222 *1 256 *2 263 *6 257 *6 850 *1 133 *5 339 *5      
+ 41140 *5 41141 *5 )                                                            
+ LSET L_4 (%ID_7 & %ID_6)                                                       
+ DSET CONVERGENCE WEGSTEIN $OLVER01 CONV_HIS_TS @L_4 (1 1.00000000D+06 "CO"     
+ "MASS ENTHALPY" 6 "MIXED" "" "" "" 2 6.62338716D+03 "CO" "MOLE-FLOW" 4 "MIXED" 
+ "ETHANOL" "" "" 3 -2.30859762D+03 "CO" "MOLE-FLOW" 4 "MIXED" "ETHANOL" "" "" 4 
+ 8.43262912D+02 "CO" "MOLE-FLOW" 4 "MIXED" "ETHANOL" "" "" 5 -6.30043305D+01    
+ "CO" "MOLE-FLOW" 3 "MIXED" "WATER" "" "" 6 -2.82988568D+00 "CO" "MOLE-FLOW" 4  
+ "MIXED" "ETHANOL" "" "" 7 -1.38455748D+00 "CO" "MOLE-FLOW" 4 "MIXED" "ETHANOL" 
+ "" "" 8 1.01735515D+00 "CO" "MOLE-FLOW" 4 "MIXED" "ETHANOL" "" "" 9            
+ 1.54108096D-01 "CO" "MOLE-FLOW" 4 "MIXED" "ETHANOL" "" "" )                    
+ IDSET ID_8 (NPOINT) (#9)                                                       
+ IDSET ID_9 (NCOL) (#1)                                                         
+ IDSET ID_10 (PROPERTIES) (106 *6 107 *6 108 *6 109 *6 110 *6 111 *6 )          
+ IDSET ID_11 (PROPERTIES) (260 *2)                                              
+ IDSET ID_12 (PROPERTIES) (131 *1 )                                             
+ LSET L_5 ((%ID_12 & %ID_8) (%ID_10 & %ID_9) (%ID_11 & %ID_9 & %ID_8) )         
+ DSET CONVERGENCE WEGSTEIN $OLVER01 IHMXET @L_5 ( 1 1 1 1 1 1 1 1 1 "MAXIMUM"   
+ "ERR/TOL" * * * * 1.00000000D+04 6.62338716D+03 -2.30859762D+03 8.43262912D+02 
+ -6.30043305D+01 -2.82988568D+00 -1.38455748D+00 1.01735515D+00 1.54108096D-01  
+ )                                                                              
+ DSET FLWBAL @FLWBAL (6.56133831D+01 <2> 6.56133695D+01 <2> -6.56118385D+01 <2> 
+ 9.92057665D-01 4.25167483D-01 -1.00000000D+00 6.56149141D+01 <2>               
+ 6.94632510D-06 7.09139168D-02 <2> 1.52976082D-05 9.68346742D+05 <2>            
+ 5.25210978D-02)                                                                
+ DSET ALIAS @ALIAS ( "C2H4" "H2O" "C2H6O-2" )                                   
+ IDSET ID_13 (NPOINT) (#3)                                                      
+ IDSET ID_14 (PROPERTIES) (339 *6 132 *5 1196 *6 1197 *6 1198 *6)               
+ LSET L_6 (%ID_14 & %ID_13)                                                     
+ DSET COMPONENTS MAIN COMPS @L_6 ("ETHYLENE" C "C2H4" "C2H4" "ETHYLENE" "WATER" 
+ C "H2O" "H2O" "WATER" "ETHANOL" C "C2H6O-2" "C2H6O-2" "ETHANOL" )              
+ IDSET ID_15 (PROPERTIES) (8 *2 <13> 7 *2 <13> 62 *2 <13> 14 *2 13 *2 <22> 12   
+ *2 <22> 60 *2 54 *2 <11> 55 *2 <11> 56 *2 <11> 57 *2 <11> 149 *2 <13> 150 *2   
+ 1137 *2 <11> 1138 *2 <11> 1139 *2 1140 *2 <11> 1141 *2 1142 *2 <11> 1143 *2    
+ <11> 1144 *2 <10> 1145 *2 <10> 1146 *2 1147 *2 <10> 1148 *2 1149 *2 <10> 1150  
+ *2 <10> 1151 *2 <12> 1152 *2 <12> 1153 *2 1154 *2 <12> 1155 *2 1156 *2 <12>    
+ 1157 *2 <12> 1158 *2 1159 *2 <20> 1160 *2 <20> 1161 *2 <75> 1162 *2 <75> 1163  
+ *2 <75> 1164 *2 <13> 41024 *2 41025 *2 41026 *2 41027 *2 41028 *2 41029 *2 )   
+ LSET L_7 (%ID_RXBAL %ID_15)                                                    
+ IDSET ID_16 (PROPERTIES) (263 *6 313 *1 )                                      
+ IDSET ID_17 (IN_STR) (1)                                                       
+ LSET L_8 ( %ID_16 & %ID_17 )                                                   
+ DSET BLOCK RADFRAC COLUMN INLETS @L_8 ( "FLO" 6 )                              
+ IDSET ID_18 (OUT_STR) (1)                                                      
+ LSET L_9 ( %ID_16 & %ID_18 )                                                   
+ DSET BLOCK RADFRAC COLUMN OUTLETS @L_9 ( "TOPP" 1 )                            
+ IDSET ID_19 (OUT_STR) (2)                                                      
+ LSET L_10 ( %ID_16 & %ID_19 )                                                  
+ DSET BLOCK RADFRAC COLUMN OUTLETS @L_10 ( "BOTTOM" 10 )                        
+ DSET BLOCK RADFRAC COLUMN BLKSTAT @BLKSTAT (0 0)                               
+ DSET BLOCK RADFRAC COLUMN COMPSTAT @L1 (0)                                     
+ DSET BLOCK RADFRAC COLUMN SYNCSTAT @L1 (0)                                     
+ DSET BLOCK RADFRAC COLUMN BLKIN @BLKIN (1 FLO                                  
+ "bd07a51b-bf08-4923-832b-e43e532e2e12" * )                                     
+ DSET BLOCK RADFRAC COLUMN TYPIN @TYPIN (1 MATERIAL)                            
+ DSET BLOCK RADFRAC COLUMN BLKOUT @BLKOUT (2 TOPP BOTTOM                        
+ "bd07a51b-bf08-4923-832b-e43e532e2e12" * * )                                   
+ DSET BLOCK RADFRAC COLUMN TYPOUT @TYPOUT (2 MATERIAL MATERIAL)                 
+ DSET BLOCK RADFRAC COLUMN RES_D @L_7 (1.54847348D+02 <2> 1.54847348D+02 <2>    
+ 0.D0 <2> 0.D0 4.63555028D+03 <2> 4.63555027D+03 <2> * <2> 9.72614916D-10 * <2> 
+ * <2> * <2> * 1.54847348D+02 <2> 1.54847348D+02 <2> 0.D0 <2> 0.D0              
+ 4.63555028D+03 <2> 4.63555027D+03 <2> * <2> 9.72614916D-10 -1.84284432D+07 <2> 
+ -1.84372906D+07 <2> * <2> 4.79862030D-04 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2>   
+ 0.D0 <2> -5.64108212D+06 <2> 5.63223829D+06 <2> * <2> 3.00000000D+00           
+ 1.28149931D+02 <2> 1.92729658D+02 <2> * 2.31485375D+02 <2> 7.76855563D+01 <2>  
+ 0.D0 <2> 3.16107121D+02 <2> * <2> 4.06905912D+00 7.71617918D+01 <2>            
+ 7.76855563D+01 <2> 3.00000000D+00 2.31485375D+02 <2> 4.06905912D+00            
+ 3.16107121D+02 <2> * <2> 3.11355678D+03 <2> 1.52199349D+03 <2> 3.00000000D+00  
+ 9.34067034D+03 <2> 5.78236781D+00 8.80072616D+03 <2> * <2> * <2> * <2> * * <2> 
+ * * <2> * <2> * 1.45037738D+01 <2> 1.45037738D+01 <2> * <2> * <2> * <2> * <2>  
+ * * * * * *)                                                                   
+ IDSET ID_20 (STRSEQ) ( #1)                                                     
+ LSET L_11 (%PORT_NO & %ID_20)                                                  
+ IDSET ID_21 (STRSEQ) ( #2)                                                     
+ LSET L_12 (%PORT_NO & %ID_21)                                                  
+ DSET BLOCK RADFRAC COLUMN IN_PORT @L_11 (0 6 *)                                
+ DSET BLOCK RADFRAC COLUMN OUT_PORT @L_12 (1 1 * 2 10 *)                        
+ IDSET ID_22 (PROPERTIES) (8 *2 <13> 7 *2 <13> 149 *2 <13> 187 *2 <22> )        
+ LSET L_13 ( %ID_22)                                                            
+ DSET BLOCK RADFRAC COLUMN RESD @L_13 ( -5.64108212D+06 <2> 5.63223829D+06 <2>  
+ * <2> * <2> )                                                                  
+ IDSET ID_23 (NSTAGE) ( #10 )                                                   
+ IDSET ID_24 (COMPONENTS) ( ETHYLENE WATER ETHANOL )                            
+ IDSET ID_25 (PROPERTIES) (810 *2)                                              
+ LSET L_14 ( %ID_25 & %ID_24 & %ID_23)                                          
+ DSET BLOCK RADFRAC COLUMN R6_DPLS @L_14 ( 1.00000000D+00 1.00000000D+00        
+ 1.00000000D+00 1.00000000D+00 1.00000000D+00 1.00000000D+00 1.00000000D+00     
+ 1.00000000D+00 1.00000000D+00 1.00000000D+00 1.00000000D+00 1.00000000D+00     
+ 1.00000000D+00 1.00000000D+00 1.00000000D+00 1.00000000D+00 1.00000000D+00     
+ 1.00000000D+00 1.00000000D+00 1.00000000D+00 1.00000000D+00 1.00000000D+00     
+ 1.00000000D+00 1.00000000D+00 1.00000000D+00 1.00000000D+00 1.00000000D+00     
+ 1.00000000D+00 1.00000000D+00 1.00000000D+00 )                                 
+ IDSET ID_26 (PROPERTIES) (36 *2 39 *2)                                         
+ IDSET ID_27 (FLASH-ID) (FLO )                                                  
+ IDSET ID_28 (PROPERTIES) (7003 *2 7001 *2 <22> 61 *2 <39> 88 *2 <39> )         
+ LSET L_15 ( ( %ID_28 ( %ID_26 & %ID_24) ) & %ID_27)                            
+ DSET BLOCK RADFRAC COLUMN R4_DPLS @L_15 ( 0.D0 1.57999934D+02 <2>              
+ -1.19010391D+05 <2> 0.D0 <2> 3.39234468D-03 3.36364381D-01 5.72888170D-01      
+ 2.42039367D-01 4.23719485D-01 4.21596251D-01 )                                 
+ IDSET ID_29 (PROPERTIES) (7001 *2 <22> 11006 *2 <37> 383 *2 <38> )             
+ LSET L_16 ( %ID_29 )                                                           
+ DSET BLOCK RADFRAC COLUMN R8_DPLS @L_16 ( 1.28149931D+02 <2> 1.20288747D+00 <2>
+ 4.85377329D+01 <2> )                                                           
+ IDSET ID_30 (PROPERTIES) (925 *2 <37> 926 *2 <37> 927 *2 928 *2)               
+ LSET L_17 ( %ID_30 & %ID_23)                                                   
+ DSET BLOCK RADFRAC COLUMN R6_DPLS @L_17 ( 1.20288747D+00 <2> 2.29921766D-03 <2>
+ 4.03510171D+01 4.03510171D+01 1.18435905D+00 <2> 2.13924370D-03 <2>            
+ 3.96598040D+01 3.98240314D+01 1.21638107D+00 <2> 2.13782022D-03 <2>            
+ 3.87597010D+01 3.91382973D+01 1.25940275D+00 <2> 2.13685243D-03 <2>            
+ 3.76289933D+01 3.82780130D+01 1.32419425D+00 <2> 2.13524502D-03 <2>            
+ 3.60621462D+01 3.70881116D+01 1.44272786D+00 <2> 2.13211786D-03 <2>            
+ 3.35557864D+01 3.68832701D+01 1.46938142D+00 <2> 2.13116723D-03 <2>            
+ 3.30460290D+01 3.62578429D+01 1.55745525D+00 <2> 2.12893289D-03 <2>            
+ 3.14905883D+01 3.43497175D+01 1.95466690D+00 <2> 2.11888053D-03 <2>            
+ 2.62135895D+01 2.78409614D+01 2.85745330D+00 <2> 2.07162274D-03 <2>            
+ 1.95917177D+01 * )                                                             
+ IDSET ID_31 (STREAM) ( TOPP BOTTOM )                                           
+ IDSET ID_32 (COMPONENTS) ( ETHYLENE WATER ETHANOL )                            
+ IDSET ID_33 (PROPERTIES) (549 *2)                                              
+ LSET L_18 (%ID_33 & %ID_31 & %ID_32)                                           
+ DSET BLOCK RADFRAC COLUMN SPFRC @L_18 ( 1.00000000D+00 1.87737721D-11          
+ 1.73487098D-01 8.26512902D-01 9.33465972D-01 6.65340278D-02 )                  
+ IDSET ID_34 (STREAMS) ( TOPP BOTTOM )                                          
+ IDSET ID_35 (PROPERTIES) ( 1167 *2 <11> 1168 *2 <10> 1169 *2 <12> )            
+ LSET L_19 ( %ID_35 & %ID_34 )                                                  
+ DSET BLOCK RADFRAC COLUMN RD_PROD @L_19 ( 7.71617918D+01 <2> 3.11355678D+03 <2>
+ * <2> 7.76855563D+01 <2> 1.52199349D+03 <2> * <2> )                            
+ IDSET ID_36 (PROPERTIES) (31 *2 <22> 32 *2 <20> 86 *2 <11> 87 *2 <11> )        
+ LSET L_20 ( %ID_36 )                                                           
+ DSET BLOCK RADFRAC COLUMN REB_INP @L_20 (1.92729658D+02 <2> 1.45037738D+01 <2> 
+ 3.93792678D+02 <2> 7.76855563D+01 <2> )                                        
+ IDSET ID_37 (TRAY_NO) ( #10)                                                   
+ IDSET ID_38 (PROPERTIES) (31 *2 <22> )                                         
+ LSET L_21 ( %ID_38 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_PRO2 @L_21 ( 1.28149931D+02 <2> 1.72107469D+02   
+ <2> 1.72528140D+02 <2> 1.72814466D+02 <2> 1.73290598D+02 <2> 1.74218959D+02 <2>
+ 1.74501711D+02 <2> 1.75167281D+02 <2> 1.78179068D+02 <2> 1.92729658D+02 <2> )  
+ IDSET ID_39 (PROPERTIES) (32 *2 <20> )                                         
+ LSET L_22 ( %ID_39 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_PRO2 @L_22 ( 1.45037738D+01 <2> 1.45037738D+01   
+ <2> 1.45037738D+01 <2> 1.45037738D+01 <2> 1.45037738D+01 <2> 1.45037738D+01 <2>
+ 1.45037738D+01 <2> 1.45037738D+01 <2> 1.45037738D+01 <2> 1.45037738D+01 <2> )  
+ IDSET ID_40 (PROPERTIES) (62 *2 <13> )                                         
+ LSET L_23 ( %ID_40 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_PRO2 @L_23 ( -5.64108212D+06 <2> 0.D0 <2> 0.D0   
+ <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 5.63223829D+06 <2> ) 
+ IDSET ID_41 (PROPERTIES) (63 *2 <11> )                                         
+ LSET L_24 ( %ID_41 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_PRO2 @L_24 ( 2.31485375D+02 <2> 2.47602672D+02   
+ <2> 2.47164482D+02 <2> 2.46457858D+02 <2> 2.45396994D+02 <2> 4.03693029D+02 <2>
+ 4.03105693D+02 <2> 4.00987786D+02 <2> 3.93792678D+02 <2> 7.76855563D+01 <2> )  
+ IDSET ID_42 (PROPERTIES) (64 *2 <11> )                                         
+ LSET L_25 ( %ID_42 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_PRO2 @L_25 ( 0.D0 <2> 3.08647167D+02 <2>         
+ 3.24764464D+02 <2> 3.24326273D+02 <2> 3.23619650D+02 <2> 3.22558785D+02 <2>    
+ 3.26007472D+02 <2> 3.25420137D+02 <2> 3.23302230D+02 <2> 3.16107121D+02 <2> )  
+ IDSET ID_43 (PROPERTIES) (1079 *2 <11> )                                       
+ LSET L_26 ( %ID_43 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_FRM @L_26 ( 3.08647167D+02 <2> 2.47602672D+02 <2>
+ 2.47164482D+02 <2> 2.46457858D+02 <2> 2.45396994D+02 <2> 4.03693029D+02 <2>    
+ 4.03105693D+02 <2> 4.00987786D+02 <2> 3.93792678D+02 <2> 7.76855563D+01 <2> )  
+ IDSET ID_44 (PROPERTIES) (1080 *2 <11> )                                       
+ LSET L_27 ( %ID_44 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_FRM @L_27 ( 0.D0 <2> 3.08647167D+02 <2>          
+ 3.24764464D+02 <2> 3.24326273D+02 <2> 3.23619650D+02 <2> 3.22558785D+02 <2>    
+ 3.26007472D+02 <2> 3.25420137D+02 <2> 3.23302230D+02 <2> 3.16107121D+02 <2> )  
+ IDSET ID_45 (PROPERTIES) (91 *2 <11> )                                         
+ LSET L_28 ( %ID_45 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_PRO2 @L_28 ( 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 
+ 0.D0 <2> 1.54847348D+02 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> )              
+ IDSET ID_46 (PROPERTIES) (92 *2 <11> )                                         
+ LSET L_29 ( %ID_46 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_PRO2 @L_29 ( 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 
+ 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> )                        
+ IDSET ID_47 (PROPERTIES) (65 *2 <11> )                                         
+ LSET L_30 ( %ID_47 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_PRO2 @L_30 ( 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 
+ 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> )                        
+ IDSET ID_48 (PROPERTIES) (66 *2 <11> )                                         
+ LSET L_31 ( %ID_48 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_PRO2 @L_31 ( 7.71617918D+01 <2> 0.D0 <2> 0.D0 <2>
+ 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 7.76855563D+01 <2> )     
+ IDSET ID_49 (PROPERTIES) (93 *2 <11> )                                         
+ LSET L_32 ( %ID_49 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_PRO2 @L_32 ( 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 
+ 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> )                        
+ IDSET ID_50 (PROPERTIES) (31 *2 <22> )                                         
+ LSET L_33 ( %ID_50 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_PR2S @L_33 ( 1.28149931D+02 <2> 1.72107469D+02   
+ <2> 1.72528140D+02 <2> 1.72814466D+02 <2> 1.73290598D+02 <2> 1.74218959D+02 <2>
+ 1.74501711D+02 <2> 1.75167281D+02 <2> 1.78179068D+02 <2> 1.92729658D+02 <2> )  
+ IDSET ID_51 (PROPERTIES) (32 *2 <20> )                                         
+ LSET L_34 ( %ID_51 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_PR2S @L_34 ( 1.45037738D+01 <2> 1.45037738D+01   
+ <2> 1.45037738D+01 <2> 1.45037738D+01 <2> 1.45037738D+01 <2> 1.45037738D+01 <2>
+ 1.45037738D+01 <2> 1.45037738D+01 <2> 1.45037738D+01 <2> 1.45037738D+01 <2> )  
+ IDSET ID_52 (PROPERTIES) (62 *2 <13> )                                         
+ LSET L_35 ( %ID_52 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_PR2S @L_35 ( -5.64108212D+06 <2> 0.D0 <2> 0.D0   
+ <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 5.63223829D+06 <2> ) 
+ IDSET ID_53 (PROPERTIES) (63 *2 <10> )                                         
+ LSET L_36 ( %ID_53 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_PR2S @L_36 ( 9.34067034D+03 <2> 9.81987344D+03   
+ <2> 9.58002141D+03 <2> 9.27396110D+03 <2> 8.84954227D+03 <2> 1.35462370D+04 <2>
+ 1.33210424D+04 <2> 1.26273413D+04 <2> 1.03227196D+04 <2> 1.52199349D+03 <2> )  
+ IDSET ID_54 (PROPERTIES) (64 *2 <10> )                                         
+ LSET L_37 ( %ID_54 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_PR2S @L_37 ( 0.D0 <2> 1.24542271D+04 <2>         
+ 1.29334302D+04 <2> 1.26935781D+04 <2> 1.23875172D+04 <2> 1.19630962D+04 <2>    
+ 1.20242216D+04 <2> 1.17990322D+04 <2> 1.11053403D+04 <2> 8.80072616D+03 <2> )  
+ IDSET ID_55 (PROPERTIES) (91 *2 <10> )                                         
+ LSET L_38 ( %ID_55 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_PR2S @L_38 ( 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 
+ 0.D0 <2> 4.63555028D+03 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> )              
+ IDSET ID_56 (PROPERTIES) (92 *2 <10> )                                         
+ LSET L_39 ( %ID_56 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_PR2S @L_39 ( 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 
+ 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> )                        
+ IDSET ID_57 (PROPERTIES) (65 *2 <10> )                                         
+ LSET L_40 ( %ID_57 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_PR2S @L_40 ( 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 
+ 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> )                        
+ IDSET ID_58 (PROPERTIES) (66 *2 <10> )                                         
+ LSET L_41 ( %ID_58 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_PR2S @L_41 ( 3.11355678D+03 <2> 0.D0 <2> 0.D0 <2>
+ 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 1.52199349D+03 <2> )     
+ IDSET ID_59 (PROPERTIES) (93 *2 <10> )                                         
+ LSET L_42 ( %ID_59 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_PR2S @L_42 ( 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 
+ 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> )                        
+ IDSET ID_60 (PROPERTIES) (1079 *2 <10> )                                       
+ LSET L_43 ( %ID_60 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_PR2S @L_43 ( 1.24542271D+04 <2> 9.81987344D+03   
+ <2> 9.58002141D+03 <2> 9.27396110D+03 <2> 8.84954227D+03 <2> 1.35462370D+04 <2>
+ 1.33210424D+04 <2> 1.26273413D+04 <2> 1.03227196D+04 <2> 1.52199349D+03 <2> )  
+ IDSET ID_61 (PROPERTIES) (1080 *2 <10> )                                       
+ LSET L_44 ( %ID_61 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_PR2S @L_44 ( 0.D0 <2> 1.24542271D+04 <2>         
+ 1.29334302D+04 <2> 1.26935781D+04 <2> 1.23875172D+04 <2> 1.19630962D+04 <2>    
+ 1.20242216D+04 <2> 1.17990322D+04 <2> 1.11053403D+04 <2> 8.80072616D+03 <2> )  
+ IDSET ID_62 (PROPERTIES) (61 *2 <39> )                                         
+ LSET L_45 ( %ID_62 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_PRO2 @L_45 ( -1.17622849D+05 <2> -1.17365138D+05 
+ <2> -1.17515266D+05 <2> -1.17706986D+05 <2> -1.17974046D+05 <2>                
+ -1.18404567D+05 <2> -1.18492522D+05 <2> -1.18762248D+05 <2> -1.19664215D+05 <2>
+ -1.20502462D+05 <2> )                                                          
+ IDSET ID_63 (PROPERTIES) (88 *2 <39> )                                         
+ LSET L_46 ( %ID_63 & %ID_37 )                                                  
+ DSET BLOCK RADFRAC COLUMN RAD_PRO2 @L_46 ( -1.95406153D+04 <2> -9.93460044D+04 
+ <2> -1.00056566D+05 <2> -1.00147637D+05 <2> -1.00255683D+05 <2>                
+ -1.00401559D+05 <2> -1.00628495D+05 <2> -1.00705529D+05 <2> -1.00922316D+05 <2>
+ -1.01641312D+05 <2> )                                                          
+ IDSET ID_64 (PROPERTIES) (36 *2 )                                              
+ LSET L_47 ( %ID_64 & %ID_NCC & %ID_37 )                                        
+ DSET BLOCK RADFRAC COLUMN TRAY_X @L_47 ( 6.80771614D-03 1.99452050D-01         
+ 7.93740233D-01 5.02118253D-05 2.28430394D-01 7.71519394D-01 1.25020706D-05     
+ 2.60539542D-01 7.39447956D-01 1.26752389D-05 3.00844463D-01 6.99142862D-01     
+ 1.31928842D-05 3.56695719D-01 6.43291089D-01 1.39139215D-05 4.46036571D-01     
+ 5.53949515D-01 1.47431756D-07 4.64216144D-01 5.35783708D-01 1.59372562D-09     
+ 5.19661240D-01 4.80338758D-01 1.71344101D-11 7.07764326D-01 2.92235674D-01     
+ 1.26944826D-13 9.43806544D-01 5.61934559D-02 )                                 
+ IDSET ID_65 (PROPERTIES) (36 *2 )                                              
+ LSET L_48 ( %ID_65 & %ID_NCC & %ID_37 )                                        
+ DSET BLOCK RADFRAC COLUMN TRAY_MX @L_48 ( 4.73301662D-03 8.90481775D-02        
+ 9.06218806D-01 3.55178381D-05 1.03763435D-01 8.96201047D-01 9.04883368D-06     
+ 1.21097239D-01 8.78893712D-01 9.44984386D-06 1.44032480D-01 8.55958070D-01     
+ 1.02631165D-05 1.78191647D-01 8.21798090D-01 1.16325039D-05 2.39466112D-01     
+ 7.60522255D-01 1.25159216D-07 2.53070764D-01 7.46929111D-01 1.41978917D-09     
+ 2.97290183D-01 7.02709815D-01 1.83372303D-11 4.86410781D-01 5.13589219D-01     
+ 1.81774754D-13 8.67863625D-01 1.32136375D-01 )                                 
+ IDSET ID_66 (PROPERTIES) (39 *2 )                                              
+ LSET L_49 ( %ID_66 & %ID_NCC & %ID_37 )                                        
+ DSET BLOCK RADFRAC COLUMN TRAY_Y @L_49 ( 6.55684890D-01 6.01521166D-02         
+ 2.84162994D-01 6.80771614D-03 1.99452050D-01 7.93740233D-01 1.65574789D-03     
+ 2.21545341D-01 7.76798911D-01 1.62917819D-03 2.46005976D-01 7.52364846D-01     
+ 1.63283562D-03 2.76669190D-01 7.21697974D-01 1.63854972D-03 3.19080560D-01     
+ 6.79280891D-01 1.72294557D-05 3.27423473D-01 6.72559298D-01 1.82626641D-07     
+ 3.49728301D-01 6.50271516D-01 1.97664470D-09 4.17745160D-01 5.82254838D-01     
+ 2.13141153D-11 6.49755277D-01 3.50244723D-01 )                                 
+ IDSET ID_67 (PROPERTIES) (39 *2 )                                              
+ LSET L_50 ( %ID_67 & %ID_NCC & %ID_37 )                                        
+ DSET BLOCK RADFRAC COLUMN TRAY_MY @L_50 ( 5.64779807D-01 3.32724544D-02        
+ 4.01947739D-01 4.73301662D-03 8.90481775D-02 9.06218806D-01 1.16638001D-03     
+ 1.00220927D-01 8.98612693D-01 1.16777114D-03 1.13236059D-01 8.85596170D-01     
+ 1.19669688D-03 1.30212426D-01 8.68590877D-01 1.23941281D-03 1.54991057D-01     
+ 8.43769530D-01 1.31048850D-05 1.59926859D-01 8.40060036D-01 1.41303606D-07     
+ 1.73768012D-01 8.26231847D-01 1.61434562D-09 2.19093390D-01 7.80906609D-01     
+ 2.14770268D-11 4.20442494D-01 5.79557506D-01 )                                 
+ IDSET ID_68 (PROPERTIES) (40 *2 )                                              
+ LSET L_51 ( %ID_68 & %ID_NCC & %ID_37 )                                        
+ DSET BLOCK RADFRAC COLUMN TRAYB_K @L_51 ( 9.63232008D+01 3.01608607D-01        
+ 3.58011762D-01 1.35585378D+02 8.73185471D-01 1.02878137D+00 1.32443079D+02     
+ 8.50371614D-01 1.05048932D+00 1.28537538D+02 8.17750190D-01 1.07609495D+00     
+ 1.23766502D+02 7.75679218D-01 1.12183098D+00 1.17760787D+02 7.15367742D-01     
+ 1.22616683D+00 1.16862379D+02 7.05256988D-01 1.25519052D+00 1.14514199D+02     
+ 6.72570370D-01 1.35308268D+00 1.15415356D+02 5.90320550D-01 1.99312407D+00     
+ 1.67914455D+02 6.88452623D-01 6.23411995D+00 )                                 
+ IDSET ID_69 (PROPERTIES) (837 *1 182 *2 <22> 183 *2 <20> 184 *2 836 *2 1052 *2 
+ <13> 173 *2 <31> 1165 *2 <31> 1166 *2 <31> )                                   
+ IDSET ID_70 (PROPERTIES) (298 *2 <75> )                                        
+ LSET L_52 (%ID_RXBAL %ID_TPQV %ID_69 %ID_KODE %ID_70)                          
+ DSET BLOCK HEATER COOLER BLKSTAT @BLKSTAT (0 0)                                
+ DSET BLOCK HEATER COOLER COMPSTAT @L1 (0)                                      
+ DSET BLOCK HEATER COOLER SYNCSTAT @L1 (0)                                      
+ DSET BLOCK HEATER COOLER BLKIN @BLKIN (1 RO                                    
+ "312fb5ee-5e69-4bfa-9944-e58d093d2098" * )                                     
+ DSET BLOCK HEATER COOLER TYPIN @TYPIN (1 MATERIAL)                             
+ DSET BLOCK HEATER COOLER BLKOUT @BLKOUT (1 CO                                  
+ "312fb5ee-5e69-4bfa-9944-e58d093d2098" * )                                     
+ DSET BLOCK HEATER COOLER TYPOUT @TYPOUT (1 MATERIAL)                           
+ DSET BLOCK HEATER COOLER RES_Q @L_52 (2.36880071D+02 <2> 2.36878540D+02 <2>    
+ 0.D0 <2> 6.46488554D-06 7.36062097D+03 <2> 7.36055006D+03 <2> * <2>            
+ 9.63361729D-06 * <2> * <2> * <2> * 2.36880071D+02 <2> 2.36878540D+02 <2> 0.D0  
+ <2> 6.46488554D-06 7.36062097D+03 <2> 7.36055006D+03 <2> * <2> 9.63361729D-06  
+ -2.00947148D+07 <2> -2.32796925D+07 <2> * <2> 1.36813564D-01 0.D0 <2> 0.D0 <2> 
+ 0.D0 <2> 0.D0 <2> 0.D0 <2> -3.18511832D+06 <2> 1.58000000D+02 <2>              
+ 1.45037738D+01 <2> 3.46299100D-01 1.00000000D+00 1 * <2> 1.45037738D+01 <2> *  
+ * -3.18511832D+06 <2> * <2> * <2> * <2> 11 0.D0 <2> )                          
+ IDSET ID_71 (PROPERTIES) (1051 *2 )                                            
+ LSET L_53 (%ID_71 )                                                            
+ DSET BLOCK HEATER COOLER HTR_RES @L_53 ( *)                                    
+ DSET BLOCK HEATER COOLER VLE @VLE ( 1.18709949D-01 3.39233324D-03              
+ 3.36392378D-01 9.91625394D+01 4.58307573D-01 5.72883042D-01 2.42026077D-01     
+ 4.22470312D-01 4.22982478D-01 4.23724625D-01 4.21581545D-01 9.94942281D-01 )   
+ IDSET ID_72 (PROPERTIES) (1052 *2 <13> )                                       
+ IDSET ID_73 (PROPERTIES) (298 *2 <75> )                                        
+ IDSET ID_74 (PROPERTIES) (7007 *2 )                                            
+ LSET L_54 (%ID_RXBAL %ID_TPQV %ID_72 %ID_KODE %ID_73 %ID_74)                   
+ DSET BLOCK FLASH2 FLASH BLKSTAT @BLKSTAT (0 0)                                 
+ DSET BLOCK FLASH2 FLASH COMPSTAT @L1 (0)                                       
+ DSET BLOCK FLASH2 FLASH SYNCSTAT @L1 (0)                                       
+ DSET BLOCK FLASH2 FLASH BLKIN @BLKIN (1 CO                                     
+ "72aed207-8509-4f11-b8d3-8f64cb4373ff" * )                                     
+ DSET BLOCK FLASH2 FLASH TYPIN @TYPIN (1 MATERIAL)                              
+ DSET BLOCK FLASH2 FLASH BLKOUT @BLKOUT (2 RECYCLE FLO                          
+ "72aed207-8509-4f11-b8d3-8f64cb4373ff" * * )                                   
+ DSET BLOCK FLASH2 FLASH TYPOUT @TYPOUT (2 MATERIAL MATERIAL)                   
+ DSET BLOCK FLASH2 FLASH RES_Q @L_54 (2.36878540D+02 <2> 2.36878540D+02 <2>     
+ 0.D0 <2> 1.19984315D-16 7.36055006D+03 <2> 7.36055006D+03 <2> * <2>            
+ 3.71678752D-13 * <2> * <2> * <2> * 2.36878540D+02 <2> 2.36878540D+02 <2> 0.D0  
+ <2> 1.19984315D-16 7.36055006D+03 <2> 7.36055006D+03 <2> * <2> 3.71678752D-13  
+ -2.32796925D+07 <2> -2.32796574D+07 <2> * <2> -1.50747014D-06 0.D0 <2> 0.D0 <2>
+ 0.D0 <2> 0.D0 <2> 0.D0 <2> 3.50934413D+01 <2> 1.58000000D+02 <2>               
+ 1.45037738D+01 <2> 3.46300648D-01 1.00000000D+00 3.50934413D+01 <2> 11 0.D0 <2>
+ 3.70216867D-01)                                                                
+ IDSET ID_75 (PROPERTIES) (1 *2 <13> 31 *2 <22> 32 *2 <20> 2 *2 7001 *2 <22>    
+ 7002 *2 <20> 899 *2 )                                                          
+ LSET L_55 ( %ID_75 )                                                           
+ DSET BLOCK FLASH2 FLASH FLS2_INR @L_55 ( * <1> 3.43150000D+02 <1>              
+ 1.00000000D+05 <1> * * <1> * <1> 0.D0 )                                        
+ DSET BLOCK FLASH2 FLASH VLE @VLE ( 1.18710715D-01 3.39234468D-03               
+ 3.36393080D-01 9.91624119D+01 4.58310591D-01 5.72888170D-01 2.42026590D-01     
+ 4.22467425D-01 4.22978694D-01 4.23719485D-01 4.21580330D-01 9.94951481D-01 )   
+ IDSET ID_76 (PROPERTIES) (837 *1 182 *2 <22> 183 *2 <20> 184 *2 836 *2 1052 *2 
+ <13> 173 *2 <31> 1165 *2 <31> 1166 *2 <31> )                                   
+ IDSET ID_77 (PROPERTIES) (298 *2 <75> )                                        
+ LSET L_56 (%ID_RXBAL %ID_TPQV %ID_76 %ID_KODE %ID_77)                          
+ DSET BLOCK HEATER HEATER BLKSTAT @BLKSTAT (0 0)                                
+ DSET BLOCK HEATER HEATER COMPSTAT @L1 (0)                                      
+ DSET BLOCK HEATER HEATER SYNCSTAT @L1 (0)                                      
+ DSET BLOCK HEATER HEATER BLKIN @BLKIN (1 FO                                    
+ "7ea29370-f702-4d36-9b74-43371322e902" * )                                     
+ DSET BLOCK HEATER HEATER TYPIN @TYPIN (1 MATERIAL)                             
+ DSET BLOCK HEATER HEATER BLKOUT @BLKOUT (1 HO                                  
+ "7ea29370-f702-4d36-9b74-43371322e902" * )                                     
+ DSET BLOCK HEATER HEATER TYPOUT @TYPOUT (1 MATERIAL)                           
+ DSET BLOCK HEATER HEATER RES_Q @L_56 (3.02493454D+02 <2> 3.02493454D+02 <2>    
+ 0.D0 <2> 0.D0 7.36062097D+03 <2> 7.36062097D+03 <2> * <2> 0.D0 * <2> * <2> *   
+ <2> * 3.02493454D+02 <2> 3.02493454D+02 <2> 0.D0 <2> 0.D0 7.36062097D+03 <2>   
+ 7.36062097D+03 <2> * <2> 0.D0 -2.23201580D+07 <2> -1.87793901D+07 <2> * <2>    
+ -1.58635431D-01 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 3.54076788D+06 <2>
+ 3.02000000D+02 <2> 1.45037738D+01 <2> 1.00000000D+00 * 1 * <2> 1.45037738D+01  
+ <2> * * 3.54076788D+06 <2> * <2> * <2> * <2> 11 0.D0 <2> )                     
+ IDSET ID_78 (PROPERTIES) (1051 *2 )                                            
+ LSET L_57 (%ID_78 )                                                            
+ DSET BLOCK HEATER HEATER HTR_RES @L_57 ( *)                                    
+ DSET BLOCK HEATER HEATER VLE @VLE ( 3.09869198D-01 6.84707440D-03              
+ 3.09869198D-01 3.64910105D+02 5.75805231D-01 9.75856149D-01 5.75805231D-01     
+ 4.75775773D+00 1.14325571D-01 1.72967765D-02 1.14325571D-01 5.32955250D+01 )   
+ IDSET ID_79 (PROPERTIES) (31 *2 <22> 32 *2 <20> 2 *2 3 *2)                     
+ IDSET ID_80 (PROPERTIES) (298 *2 <75> )                                        
+ LSET L_58 (%ID_RXBAL %ID_79 %ID_KODE %ID_80)                                   
+ DSET BLOCK MIXER MIXER BLKSTAT @BLKSTAT (0 0)                                  
+ DSET BLOCK MIXER MIXER COMPSTAT @L1 (0)                                        
+ DSET BLOCK MIXER MIXER SYNCSTAT @L1 (0)                                        
+ DSET BLOCK MIXER MIXER BLKIN @BLKIN (3 ETHYLENE WATER RECYCLE                  
+ "4b9a401d-e0b0-4b63-a511-436986ac3fe2" * * * )                                 
+ DSET BLOCK MIXER MIXER TYPIN @TYPIN (3 MATERIAL MATERIAL MATERIAL)             
+ DSET BLOCK MIXER MIXER BLKOUT @BLKOUT (1 FO                                    
+ "4b9a401d-e0b0-4b63-a511-436986ac3fe2" * )                                     
+ DSET BLOCK MIXER MIXER TYPOUT @TYPOUT (1 MATERIAL)                             
+ DSET BLOCK MIXER MIXER MIX_RES @L_58 (3.02493454D+02 <2> 3.02493454D+02 <2>    
+ 0.D0 <2> 0.D0 7.36062097D+03 <2> 7.36062097D+03 <2> * <2> 0.D0 * <2> * <2> *   
+ <2> * 3.02493454D+02 <2> 3.02493454D+02 <2> 0.D0 <2> 0.D0 7.36062097D+03 <2>   
+ 7.36062097D+03 <2> * <2> 0.D0 -2.23201580D+07 <2> -2.23201580D+07 <2> * <2>    
+ 3.33805011D-16 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 1.39295701D+02 <2> 
+ 1.45037738D+01 <2> 4.50308050D-01 1.00000000D+00 9 0.D0 <2> )                  
+ IDSET ID_81 (PROPERTIES) (1052 *2 <13> )                                       
+ LSET L_59 (%ID_RXBAL %ID_TPQV %ID_81 %ID_KODE )                                
+ DSET BLOCK RSTOIC REACTOR BLKSTAT @BLKSTAT (0 0)                               
+ DSET BLOCK RSTOIC REACTOR COMPSTAT @L1 (0)                                     
+ DSET BLOCK RSTOIC REACTOR SYNCSTAT @L1 (0)                                     
+ DSET BLOCK RSTOIC REACTOR BLKIN @BLKIN (1 HO                                   
+ "c2216020-09fe-4a1c-8ffe-936bc8d889c2" * )                                     
+ DSET BLOCK RSTOIC REACTOR TYPIN @TYPIN (1 MATERIAL)                            
+ DSET BLOCK RSTOIC REACTOR BLKOUT @BLKOUT (1 RO                                 
+ "c2216020-09fe-4a1c-8ffe-936bc8d889c2" * )                                     
+ DSET BLOCK RSTOIC REACTOR TYPOUT @TYPOUT (1 MATERIAL)                          
+ DSET BLOCK RSTOIC REACTOR RES_Q @L_59 (3.02493454D+02 <2> 2.36880071D+02 <2>   
+ -6.56133827D+01 <2> 9.39580975D-17 7.36062097D+03 <2> 7.36062097D+03 <2> * <2> 
+ 1.23562225D-16 * <2> * <2> * <2> * 3.02493454D+02 <2> 2.36880071D+02 <2>       
+ -6.56133827D+01 <2> 9.39580975D-17 7.36062097D+03 <2> 7.36062097D+03 <2> * <2> 
+ 1.23562225D-16 -1.87793901D+07 <2> -2.00947148D+07 <2> * <2> 6.54562496D-02    
+ 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> -1.31532467D+06 <2>               
+ 3.02000000D+02 <2> 1.45037738D+01 <2> 1.00000000D+00 * -1.31532467D+06 <2> 11) 
+ IDSET ID_82 (NPOINTS) ( #1)                                                    
+ IDSET ID_83 (PROPERTIES) (602 *5)                                              
+ LSET L_60 ( %ID_83 & %ID_82)                                                   
+ DSET BLOCK RSTOIC REACTOR REAC_IDS @L_60 ( 1 )                                 
+ IDSET ID_84 (PROPERTIES) (1060 *2 <11> )                                       
+ LSET L_61 ( %ID_84 & %ID_82)                                                   
+ DSET BLOCK RSTOIC REACTOR REAC_PRF @L_61 ( 6.56133827D+01 <2> )                
+ IDSET ID_85 (PROPERTIES) (131 *6 )                                             
+ LSET L_62 ( %ID_85 & %ID_82)                                                   
+ DSET BLOCK RSTOIC REACTOR RXN_STOI @L_62 (                                     
+ "ETHYLENE + WATER --> ETHANOL"                                                 
+ )                                                                              
+ IDSET ID_86 (CONV_NO) (1 )                                                     
+ IDSET ID_87 (RSUBSTRM) (MIXED )                                                
+ IDSET ID_88 (RXN_NO) (1 )                                                      
+ IDSET ID_89 (PROPERTIES) (7001 *2 <22> 7002 *2 <20> 7003 *2 62 *2 <13> 31 *2   
+ <22> 32 *2 <20> 298 *2 <75> )                                                  
+ IDSET ID_90 (PROPERTIES) (14005 *2 <39> )                                      
+ IDSET ID_91 (PROPERTIES) (537 *2)                                              
+ IDSET ID_92 (PROPERTIES) (549 *2)                                              
+ LSET L_63 ( %ID_89 (%ID_92 & %ID_86) (%ID_91 & %ID_87 & %ID_NCC & %ID_88)      
+ )                                                                              
+ DSET BLOCK RSTOIC REACTOR RST_INPT @L_63 ( 3.02000000D+02 <2> 1.45037738D+01   
+ <2> * * * * 0.D0 <1> 7.00000000D-01 -1.00000000D+00 -1.00000000D+00            
+ 1.00000000D+00 )                                                               
+ IDSET ID_93 (PROPERTIES) (88 *2 <39> 61 *2 <39> 89 *2 <39> 90 *2 <39> 991 *2   
+ <7> 992 *2 <7> 993 *2 <7> 994 *2 <7> 926 *2 <37> 925 *2 <37> 995 *2 <37> 996   
+ *2 <37> 928 *2 927 *2 997 *2 998 *2 2 *2 3 *2 31 *2 <22> )                     
+ IDSET ID_94 (PROPERTIES) (39 *2 36 *2 37 *2 38 *2 )                            
+ LSET L_64 ( %ID_93 %ID_NCCNS & %ID_94 )                                        
+ DSET BLOCK RSTOIC REACTOR R1_DPLS @L_64 ( -6.20819720D+04 <2> * <2> * <2> * <2>
+ -1.07247518D+01 <2> * <2> * <2> * <2> 1.77442458D-03 <2> * <2> * <2> * <2>     
+ 2.43331579D+01 * * * 1.00000000D+00 1.00000000D+00 3.02000000D+02 <2>          
+ 3.09869198D-01 5.75805231D-01 1.14325571D-01 1.77744513D-03 9.80731051D-01     
+ 1.74915039D-02 1.77744513D-03 9.80731051D-01 1.74915039D-02 3.09869198D-01     
+ 5.75805231D-01 1.14325571D-01 )                                                
+ DSET BLOCK RSTOIC REACTOR VLE @VLE ( 1.18709949D-01 4.06489374D-03             
+ 1.18709949D-01 2.73770927D+02 4.58307573D-01 8.49530970D-01 4.58307573D-01     
+ 5.04649746D+00 4.22982478D-01 1.46404136D-01 4.22982478D-01 2.71658720D+01 )   
+ IDSET ID_95 (PROPERTIES) (7001 *2 <22> 7002 *2 <20> 8103 *2 <10> 204 *2 <12>   
+ 8101 *2 <11> 7003 *2 )                                                         
+ LSET L_65 ( %ID_95 )                                                           
+ IDSET ID_96 (PROPERTIES) (253 *2)                                              
+ IDSET ID_97 (PROPERTIES) (253 *2 <11> )                                        
+ IDSET ID_98 (PROPERTIES) (253 *2 <12> )                                        
+ IDSET ID_99 (PROPERTIES) (253 *2 <17> )                                        
+ IDSET ID_100 (PROPERTIES) (253 *2 <27> )                                       
+ IDSET ID_101 (PROPERTIES) (253 *2 <59> )                                       
+ IDSET ID_102 (PROPERTIES) (253 *2 <10> )                                       
+ IDSET ID_103 (PROPERTIES) (8101 *2 <11> 8002 *2 8103 *2 <10> 8004 *2 )         
+ IDSET ID_104 (PROPERTIES) (8001 *2 <11> 8003 *2 <10> 8010 *2 <12> 7001 *2 <22> 
+ 7002 *2 <20> 7003 *2 7004 *2 7006 *2 2002 *2 <39> 41142 *2 <40> 41143 *2 <13>  
+ 2003 *2 <41> 41144 *2 <42> 11006 *2 <37> 41145 *2 <38> 11007 *2 8005 *2 <12> ) 
+ LSET L_66 ( %ISODES (( %ID_NCCNS & %ID_103 %ID_104) & %IDS_1) )                
+ DSET STREAM MATERIAL BOTTOM BLKSTAT @BLKSTAT (0 0)                             
+ DSET STREAM MATERIAL BOTTOM COMPSTAT @L1 (0)                                   
+ DSET STREAM MATERIAL BOTTOM STR_MAIN @L_66 (COLUMN * LIQUID NRTL               
+ 9.86177939D-12 <2> 7.33201364D+01 <2> 4.36541988D+00 <2> 1.26944826D-13        
+ 9.43806544D-01 5.61934559D-02 2.76659992D-10 <2> 1.32088279D+03 <2>            
+ 2.01110703D+02 <2> 1.81774754D-13 8.67863625D-01 1.32136375D-01 7.76855563D+01 
+ <2> 1.52199349D+03 <2> 2.71869907D+01 <2> 1.92729658D+02 <2> 1.45037738D+01 <2>
+ 0.D0 1.00000000D+00 0.D0 -1.20502462D+05 <2> -6.15068384D+03 <2>               
+ -9.36130077D+06 <2> -3.75381156D+01 <2> -1.91601962D+00 <2> 2.85745330D+00 <2> 
+ 5.59824184D+01 <2> 1.95917177D+01 2.52671513D+01 <2> )                         
+ DSET STREAM MATERIAL BOTTOM RES_STR @L_65 (1.92729658D+02 <2> 1.45037738D+01   
+ <2> 1.52199349D+03 <2> 2.71869907D+01 <2> 7.76855563D+01 <2> 0.D0 )            
+ DSET STREAM MATERIAL CO BLKSTAT @BLKSTAT (0 0)                                 
+ DSET STREAM MATERIAL CO COMPSTAT @L1 (0)                                       
+ DSET STREAM MATERIAL CO STR_MAIN @L_66 (COOLER FLASH MIXED NRTL 2.81200208D+01 
+ <2> 1.08563943D+02 <2> 1.00194575D+02 <2> 1.18710715D-01 4.58310591D-01        
+ 4.22978694D-01 7.88872315D+02 <2> 1.95580984D+03 <2> 4.61586791D+03 <2>        
+ 1.07175729D-01 2.65715174D-01 6.27109098D-01 2.36878540D+02 <2> 7.36055006D+03 
+ <2> 3.75816252D+04 <2> 1.58000000D+02 <2> 1.45037738D+01 <2> 3.46299100D-01    
+ 6.53700900D-01 0.D0 -9.82769166D+04 <2> -3.16276532D+03 <2> -2.32796925D+07 <2>
+ -4.38396629D+01 <2> -1.41085588D+00 <2> 6.30304141D-03 <2> 1.95855023D-01 <2>  
+ 3.10730979D+01 1.62911939D+02 <2> )                                            
+ DSET STREAM MATERIAL CO RES_STR @L_65 (1.58000000D+02 <2> 1.45037738D+01 <2>   
+ 7.36055006D+03 <2> 3.75816252D+04 <2> 2.36878540D+02 <2> 3.46299100D-01 )      
+ DSET STREAM MATERIAL ETHYLENE BLKSTAT @BLKSTAT (0 0)                           
+ DSET STREAM MATERIAL ETHYLENE COMPSTAT @L1 (0)                                 
+ DSET STREAM MATERIAL ETHYLENE STR_MAIN @L_66 (* MIXER VAPOR NRTL               
+ 6.61386787D+01 <2> 0.D0 <2> 0.D0 <2> 1.00000000D+00 0.D0 0.D0 1.85543862D+03   
+ <2> 0.D0 <2> 0.D0 <2> 1.00000000D+00 0.D0 0.D0 6.61386787D+01 <2>              
+ 1.85543862D+03 <2> 2.62626435D+04 <2> 7.70000000D+01 <2> 1.45037738D+01 <2>    
+ 1.00000000D+00 0.D0 0.D0 2.25752365D+04 <2> 8.04713395D+02 <2> 1.49309631D+06  
+ <2> -1.27352729D+01 <2> -4.53959571D-01 <2> 2.51835573D-03 <2> 7.06493472D-02  
+ <2> 2.80537600D+01 8.97468576D+01 <2> )                                        
+ DSET STREAM MATERIAL ETHYLENE RES_STR @L_65 (7.70000000D+01 <2> 1.45037738D+01 
+ <2> 1.85543862D+03 <2> 2.62626435D+04 <2> 6.61386787D+01 <2> 1.00000000D+00 )  
+ DSET STREAM MATERIAL FLO BLKSTAT @BLKSTAT (0 0)                                
+ DSET STREAM MATERIAL FLO COMPSTAT @L1 (0)                                      
+ DSET STREAM MATERIAL FLO STR_MAIN @L_66 (FLASH COLUMN LIQUID NRTL              
+ 5.25295577D-01 <2> 8.87102138D+01 <2> 6.56118386D+01 <2> 3.39234468D-03        
+ 5.72888170D-01 4.23719485D-01 1.47365160D+01 <2> 1.59813934D+03 <2>            
+ 3.02267442D+03 <2> 3.17902194D-03 3.44757202D-01 6.52063776D-01 1.54847348D+02 
+ <2> 4.63555028D+03 <2> 9.22827308D+01 <2> 1.58000000D+02 <2> 1.45037738D+01 <2>
+ 0.D0 1.00000000D+00 0.D0 -1.19010390D+05 <2> -3.97545968D+03 <2>               
+ -1.84284432D+07 <2> -5.34982185D+01 <2> -1.78707096D+00 <2> 1.67796669D+00 <2> 
+ 5.02320449D+01 <2> 2.99362587D+01 8.75014296D+01 <2> )                         
+ DSET STREAM MATERIAL FLO RES_STR @L_65 (1.58000000D+02 <2> 1.45037738D+01 <2>  
+ 4.63555028D+03 <2> 9.22827308D+01 <2> 1.54847348D+02 <2> 0.D0 )                
+ DSET STREAM MATERIAL FO BLKSTAT @BLKSTAT (0 0)                                 
+ DSET STREAM MATERIAL FO COMPSTAT @L1 (0)                                       
+ DSET STREAM MATERIAL FO STR_MAIN @L_66 (MIXER HEATER MIXED NRTL 9.37334039D+01 
+ <2> 1.74177313D+02 <2> 3.45827368D+01 <2> 3.09869198D-01 5.75805231D-01        
+ 1.14325571D-01 2.62957442D+03 <2> 3.13785307D+03 <2> 1.59319349D+03 <2>        
+ 3.57248991D-01 4.26302764D-01 2.16448244D-01 3.02493454D+02 <2> 7.36062097D+03 
+ <2> 6.04284787D+04 <2> 1.39295701D+02 <2> 1.45037738D+01 <2> 4.50308050D-01    
+ 5.49691950D-01 0.D0 -7.37872431D+04 <2> -3.03237432D+03 <2> -2.23201580D+07 <2>
+ -2.91308698D+01 <2> -1.19716766D+00 <2> 5.00580952D-03 <2> 1.21807153D-01 <2>  
+ 2.43331579D+01 2.09777449D+02 <2> )                                            
+ DSET STREAM MATERIAL FO RES_STR @L_65 (1.39295701D+02 <2> 1.45037738D+01 <2>   
+ 7.36062097D+03 <2> 6.04284787D+04 <2> 3.02493454D+02 <2> 4.50308050D-01 )      
+ IDSET ID_105 (PROPERTIES) (757 *1)                                             
+ IDSET ID_106 (PROPERTIES) (36 *2 37 *2 38 *2 39 *2 8103 *2 <10> )              
+ LSET L_67 ( %ID_NCCNS & %ID_106 %ID_105)                                       
+ DSET STREAM MATERIAL BOTTOM STRM_XY @L_67 ( 1.26944826D-13 9.43806544D-01      
+ 5.61934559D-02 1.26944826D-13 9.43806544D-01 5.61934559D-02 0.D0 0.D0 0.D0     
+ 0.D0 0.D0 0.D0 2.76659992D-10 <2> 1.32088279D+03 <2> 2.01110703D+02 <2> * )    
+ DSET STREAM MATERIAL CO STRM_XY @L_67 ( 3.39233324D-03 5.72883042D-01          
+ 4.23724625D-01 3.39233324D-03 5.72883042D-01 4.23724625D-01 1.18709949D-01     
+ 4.58307573D-01 4.22982478D-01 3.36392378D-01 2.42026077D-01 4.21581545D-01     
+ 7.88872315D+02 <2> 1.95580984D+03 <2> 4.61586791D+03 <2> * )                   
+ DSET STREAM MATERIAL ETHYLENE STRM_XY @L_67 ( 1.00000000D+00 0.D0 0.D0         
+ 1.00000000D+00 0.D0 0.D0 1.00000000D+00 0.D0 0.D0 1.00000000D+00 0.D0 0.D0     
+ 1.85543862D+03 <2> 0.D0 <2> 0.D0 <2> 0 )                                       
+ DSET STREAM MATERIAL FLO STRM_XY @L_67 ( 3.39234468D-03 5.72888170D-01         
+ 4.23719485D-01 3.39234468D-03 5.72888170D-01 4.23719485D-01 0.D0 0.D0 0.D0     
+ 0.D0 0.D0 0.D0 1.47365160D+01 <2> 1.59813934D+03 <2> 3.02267442D+03 <2> * )    
+ DSET STREAM MATERIAL FO STRM_XY @L_67 ( 6.54657599D-03 8.99843750D-01          
+ 9.36096740D-02 6.54657599D-03 8.99843750D-01 9.36096740D-02 3.09869198D-01     
+ 5.75805231D-01 1.14325571D-01 6.80135737D-01 1.80250755D-01 1.39613509D-01     
+ 2.62957442D+03 <2> 3.13785307D+03 <2> 1.59319349D+03 <2> * )                   
+ IDSET ID_107 (PROPERTIES) (64 *2 <11> 63 *2 <11> 94 *2 <11> 95 *2 <11> 88 *2   
+ <39> 61 *2 <39> 89 *2 <39> 90 *2 <39> 991 *2 <7> 992 *2 <7> 993 *2 <7> 994 *2  
+ <7> 926 *2 <37> 925 *2 <37> 995 *2 <37> 996 *2 <37> 928 *2 927 *2 997 *2 998   
+ *2 2 *2 3 *2 606 *2 <11> 103 *2 <12> 269 *2 1246 *2 <10> 1247 *2 <10> 1248 *2  
+ <12> 1249 *2 <12> 8010 *2 <12> 7007 *2 7008 *2 )                               
+ LSET L_68 ( %ID_107)                                                           
+ DSET STREAM MATERIAL BOTTOM STR_PHAS @L_68 ( 0.D0 <2> 7.76855563D+01 <2>       
+ 7.76855563D+01 <2> 0.D0 <2> * <2> -1.20502462D+05 <2> -1.20502462D+05 <2> * <2>
+ * <2> -3.75381156D+01 <2> -3.75381156D+01 <2> * <2> * <2> 2.85745330D+00 <2>   
+ 2.85745330D+00 <2> * <2> * 1.95917177D+01 1.95917177D+01 * 0.D0 1.00000000D+00 
+ 7.76855563D+01 <2> 2.52671513D+01 <2> 1.95917177D+01 0.D0 <2> 1.52199349D+03   
+ <2> * <2> 2.71869907D+01 <2> 2.71869907D+01 <2> 0.D0 0.D0 )                    
+ DSET STREAM MATERIAL CO STR_PHAS @L_68 ( 8.20308251D+01 <2> 1.54847715D+02 <2> 
+ 1.54847715D+02 <2> 0.D0 <2> -5.91387377D+04 <2> -1.19010366D+05 <2>            
+ -1.19010366D+05 <2> * <2> -2.56074313D+01 <2> -5.34984294D+01 <2>              
+ -5.34984294D+01 <2> * <2> 2.18810363D-03 <2> 1.67795675D+00 <2> 1.67795675D+00 
+ <2> * <2> 3.32190956D+01 2.99364028D+01 2.99364028D+01 * 3.46299100D-01        
+ 1.00000000D+00 2.36878540D+02 <2> 1.62912322D+02 <2> 3.10731964D+01            
+ 2.72498983D+03 <2> 4.63558356D+03 <2> 3.74894608D+04 <2> 9.22834955D+01 <2>    
+ 3.75816252D+04 <2> 3.70215514D-01 0.D0 )                                       
+ DSET STREAM MATERIAL ETHYLENE STR_PHAS @L_68 ( 6.61386787D+01 <2> 0.D0 <2>     
+ 0.D0 <2> 0.D0 <2> 2.25752365D+04 <2> * <2> * <2> * <2> -1.27352729D+01 <2> *   
+ <2> * <2> * <2> 2.51835573D-03 <2> * <2> * <2> * <2> 2.80537600D+01 * * *      
+ 1.00000000D+00 1.00000000D+00 6.61386787D+01 <2> 8.97468576D+01 <2>            
+ 2.80537600D+01 1.85543862D+03 <2> 0.D0 <2> 2.62626435D+04 <2> * <2>            
+ 2.62626435D+04 <2> 1.00000000D+00 0.D0 )                                       
+ DSET STREAM MATERIAL FLO STR_PHAS @L_68 ( 0.D0 <2> 1.54847348D+02 <2>          
+ 1.54847348D+02 <2> 0.D0 <2> * <2> -1.19010390D+05 <2> -1.19010390D+05 <2> * <2>
+ * <2> -5.34982185D+01 <2> -5.34982185D+01 <2> * <2> * <2> 1.67796669D+00 <2>   
+ 1.67796669D+00 <2> * <2> * 2.99362587D+01 2.99362587D+01 * 0.D0 1.00000000D+00 
+ 1.54847348D+02 <2> 8.75014296D+01 <2> 2.99362587D+01 0.D0 <2> 4.63555028D+03   
+ <2> * <2> 9.22827308D+01 <2> 9.22827308D+01 <2> 0.D0 0.D0 )                    
+ DSET STREAM MATERIAL FO STR_PHAS @L_68 ( 1.36215237D+02 <2> 1.66278216D+02 <2> 
+ 1.66278216D+02 <2> 0.D0 <2> -1.68041531D+04 <2> -1.20467830D+05 <2>            
+ -1.20467830D+05 <2> * <2> -1.51868561D+01 <2> -4.05538161D+01 <2>              
+ -4.05538161D+01 <2> * <2> 2.25643299D-03 <2> 2.72719876D+00 <2> 2.72719876D+00 
+ <2> * <2> 2.87594929D+01 2.07071010D+01 2.07071010D+01 * 4.50308050D-01        
+ 1.00000000D+00 3.02493454D+02 <2> 2.09777449D+02 <2> 2.43331579D+01            
+ 3.91748115D+03 <2> 3.44313982D+03 <2> 6.03675083D+04 <2> 6.09703330D+01 <2>    
+ 6.04284787D+04 <2> 5.32221556D-01 0.D0 )                                       
+ DSET STREAM MATERIAL HO BLKSTAT @BLKSTAT (0 0)                                 
+ DSET STREAM MATERIAL HO COMPSTAT @L1 (0)                                       
+ DSET STREAM MATERIAL HO STR_MAIN @L_66 (HEATER REACTOR VAPOR NRTL              
+ 9.37334039D+01 <2> 1.74177313D+02 <2> 3.45827368D+01 <2> 3.09869198D-01        
+ 5.75805231D-01 1.14325571D-01 2.62957442D+03 <2> 3.13785307D+03 <2>            
+ 1.59319349D+03 <2> 3.57248991D-01 4.26302764D-01 2.16448244D-01 3.02493454D+02 
+ <2> 7.36062097D+03 <2> 1.70474112D+05 <2> 3.02000000D+02 <2> 1.45037738D+01 <2>
+ 1.00000000D+00 0.D0 0.D0 -6.20819720D+04 <2> -2.55133231D+03 <2>               
+ -1.87793901D+07 <2> -1.07247518D+01 <2> -4.40746403D-01 <2> 1.77442458D-03 <2> 
+ 4.31773534D-02 <2> 2.43331579D+01 2.09777449D+02 <2> )                         
+ DSET STREAM MATERIAL HO RES_STR @L_65 (3.02000000D+02 <2> 1.45037738D+01 <2>   
+ 7.36062097D+03 <2> 1.70474112D+05 <2> 3.02493454D+02 <2> 1.00000000D+00 )      
+ DSET STREAM MATERIAL RECYCLE BLKSTAT @BLKSTAT (0 0)                            
+ DSET STREAM MATERIAL RECYCLE COMPSTAT @L1 (0)                                  
+ DSET STREAM MATERIAL RECYCLE STR_MAIN @L_66 (FLASH MIXER VAPOR NRTL            
+ 2.75947252D+01 <2> 1.98537296D+01 <2> 3.45827368D+01 <2> 3.36393080D-01        
+ 2.42026590D-01 4.21580330D-01 7.74135799D+02 <2> 3.57670498D+02 <2>            
+ 1.59319349D+03 <2> 2.84086554D-01 1.31255239D-01 5.84658207D-01 8.20311917D+01 
+ <2> 2.72499978D+03 <2> 3.74896283D+04 <2> 1.58000000D+02 <2> 1.45037738D+01 <2>
+ 1.00000000D+00 0.D0 0.D0 -5.91386531D+04 <2> -1.78026223D+03 <2>               
+ -4.85121419D+06 <2> -2.56073806D+01 <2> -7.70863896D-01 <2> 2.18810363D-03 <2> 
+ 7.26867645D-02 <2> 3.32190686D+01 7.54105096D+01 <2> )                         
+ DSET STREAM MATERIAL RECYCLE RES_STR @L_65 (1.58000000D+02 <2> 1.45037738D+01  
+ <2> 2.72499978D+03 <2> 3.74896283D+04 <2> 8.20311917D+01 <2> 1.00000000D+00 )  
+ DSET STREAM MATERIAL RO BLKSTAT @BLKSTAT (0 0)                                 
+ DSET STREAM MATERIAL RO COMPSTAT @L1 (0)                                       
+ DSET STREAM MATERIAL RO STR_MAIN @L_66 (REACTOR COOLER VAPOR NRTL              
+ 2.81200212D+01 <2> 1.08563930D+02 <2> 1.00196120D+02 <2> 1.18709949D-01        
+ 4.58307573D-01 4.22982478D-01 7.88872325D+02 <2> 1.95580960D+03 <2>            
+ 4.61593904D+03 <2> 1.07174697D-01 2.65712582D-01 6.27112720D-01 2.36880071D+02 
+ <2> 7.36062097D+03 <2> 1.33496838D+05 <2> 3.02000000D+02 <2> 1.45037738D+01 <2>
+ 1.00000000D+00 0.D0 0.D0 -8.48307530D+04 <2> -2.73002983D+03 <2>               
+ -2.00947148D+07 <2> -2.27253087D+01 <2> -7.31347634D-01 <2> 1.77442458D-03 <2> 
+ 5.51370434D-02 <2> 3.10731964D+01 1.62913375D+02 <2> )                         
+ DSET STREAM MATERIAL RO RES_STR @L_65 (3.02000000D+02 <2> 1.45037738D+01 <2>   
+ 7.36062097D+03 <2> 1.33496838D+05 <2> 2.36880071D+02 <2> 1.00000000D+00 )      
+ DSET STREAM MATERIAL TOPP BLKSTAT @BLKSTAT (0 0)                               
+ DSET STREAM MATERIAL TOPP COMPSTAT @L1 (0)                                     
+ DSET STREAM MATERIAL TOPP STR_MAIN @L_66 (COLUMN * LIQUID NRTL 5.25295575D-01  
+ <2> 1.53900776D+01 <2> 6.12464186D+01 <2> 6.80771614D-03 1.99452050D-01        
+ 7.93740233D-01 1.47365160D+01 <2> 2.77256557D+02 <2> 2.82156371D+03 <2>        
+ 4.73301662D-03 8.90481775D-02 9.06218806D-01 7.71617918D+01 <2> 3.11355678D+03 
+ <2> 6.41471406D+01 <2> 1.28149931D+02 <2> 1.45037738D+01 <2> 0.D0              
+ 1.00000000D+00 0.D0 -1.17622849D+05 <2> -2.91499094D+03 <2> -9.07598980D+06 <2>
+ -7.03742910D+01 <2> -1.74405247D+00 <2> 1.20288747D+00 <2> 4.85377329D+01 <2>  
+ 4.03510171D+01 6.22342782D+01 <2> )                                            
+ DSET STREAM MATERIAL TOPP RES_STR @L_65 (1.28149931D+02 <2> 1.45037738D+01 <2> 
+ 3.11355678D+03 <2> 6.41471406D+01 <2> 7.71617918D+01 <2> 0.D0 )                
+ DSET STREAM MATERIAL WATER BLKSTAT @BLKSTAT (0 0)                              
+ DSET STREAM MATERIAL WATER COMPSTAT @L1 (0)                                    
+ DSET STREAM MATERIAL WATER STR_MAIN @L_66 (* MIXER LIQUID NRTL 0.D0 <2>        
+ 1.54323584D+02 <2> 0.D0 <2> 0.D0 1.00000000D+00 0.D0 0.D0 <2> 2.78018257D+03   
+ <2> 0.D0 <2> 0.D0 1.00000000D+00 0.D0 1.54323584D+02 <2> 2.78018257D+03 <2>    
+ 4.48050093D+01 <2> 7.70000000D+01 <2> 1.45037738D+01 <2> 0.D0 1.00000000D+00   
+ 0.D0 -1.22871953D+05 <2> -6.82042984D+03 <2> -1.89620401D+07 <2>               
+ -3.89651693D+01 <2> -2.16289557D+00 <2> 3.44433772D+00 <2> 6.20507084D+01 <2>  
+ 1.80152800D+01 4.46200814D+01 <2> )                                            
+ DSET STREAM MATERIAL WATER RES_STR @L_65 (7.70000000D+01 <2> 1.45037738D+01 <2>
+ 2.78018257D+03 <2> 4.48050093D+01 <2> 1.54323584D+02 <2> 0.D0 )                
+ DSET STREAM MATERIAL HO STRM_XY @L_67 ( 6.84707440D-03 9.75856149D-01          
+ 1.72967765D-02 6.84707440D-03 9.75856149D-01 1.72967765D-02 3.09869198D-01     
+ 5.75805231D-01 1.14325571D-01 3.09869198D-01 5.75805231D-01 1.14325571D-01     
+ 2.62957442D+03 <2> 3.13785307D+03 <2> 1.59319349D+03 <2> * )                   
+ DSET STREAM MATERIAL RECYCLE STRM_XY @L_67 ( 3.39234468D-03 5.72888170D-01     
+ 4.23719485D-01 3.39234468D-03 5.72888170D-01 4.23719485D-01 3.36393080D-01     
+ 2.42026590D-01 4.21580330D-01 3.36393080D-01 2.42026590D-01 4.21580330D-01     
+ 7.74135799D+02 <2> 3.57670498D+02 <2> 1.59319349D+03 <2> * )                   
+ DSET STREAM MATERIAL RO STRM_XY @L_67 ( 4.06489374D-03 8.49530970D-01          
+ 1.46404136D-01 4.06489374D-03 8.49530970D-01 1.46404136D-01 1.18709949D-01     
+ 4.58307573D-01 4.22982478D-01 1.18709949D-01 4.58307573D-01 4.22982478D-01     
+ 7.88872325D+02 <2> 1.95580960D+03 <2> 4.61593904D+03 <2> * )                   
+ DSET STREAM MATERIAL TOPP STRM_XY @L_67 ( 6.80771614D-03 1.99452050D-01        
+ 7.93740233D-01 6.80771614D-03 1.99452050D-01 7.93740233D-01 0.D0 0.D0 0.D0     
+ 0.D0 0.D0 0.D0 1.47365160D+01 <2> 2.77256557D+02 <2> 2.82156371D+03 <2> * )    
+ DSET STREAM MATERIAL WATER STRM_XY @L_67 ( 0.D0 1.00000000D+00 0.D0 0.D0       
+ 1.00000000D+00 0.D0 0.D0 0.D0 0.D0 0.D0 0.D0 0.D0 0.D0 <2> 2.78018257D+03 <2>  
+ 0.D0 <2> 0 )                                                                   
+ DSET STREAM MATERIAL HO STR_PHAS @L_68 ( 3.02493454D+02 <2> 0.D0 <2> 0.D0 <2>  
+ 0.D0 <2> -6.20819720D+04 <2> * <2> * <2> * <2> -1.07247518D+01 <2> * <2> * <2> 
+ * <2> 1.77442458D-03 <2> * <2> * <2> * <2> 2.43331579D+01 * * * 1.00000000D+00 
+ 1.00000000D+00 3.02493454D+02 <2> 2.09777449D+02 <2> 2.43331579D+01            
+ 7.36062097D+03 <2> 0.D0 <2> 1.70474112D+05 <2> * <2> 1.70474112D+05 <2>        
+ 1.00000000D+00 0.D0 )                                                          
+ DSET STREAM MATERIAL RECYCLE STR_PHAS @L_68 ( 8.20311917D+01 <2> 0.D0 <2> 0.D0 
+ <2> 0.D0 <2> -5.91386531D+04 <2> * <2> * <2> * <2> -2.56073806D+01 <2> * <2> * 
+ <2> * <2> 2.18810363D-03 <2> * <2> * <2> * <2> 3.32190686D+01 * * *            
+ 1.00000000D+00 1.00000000D+00 8.20311917D+01 <2> 7.54105096D+01 <2>            
+ 3.32190686D+01 2.72499978D+03 <2> 0.D0 <2> 3.74896283D+04 <2> * <2>            
+ 3.74896283D+04 <2> 1.00000000D+00 0.D0 )                                       
+ DSET STREAM MATERIAL RO STR_PHAS @L_68 ( 2.36880071D+02 <2> 0.D0 <2> 0.D0 <2>  
+ 0.D0 <2> -8.48307530D+04 <2> * <2> * <2> * <2> -2.27253087D+01 <2> * <2> * <2> 
+ * <2> 1.77442458D-03 <2> * <2> * <2> * <2> 3.10731964D+01 * * * 1.00000000D+00 
+ 1.00000000D+00 2.36880071D+02 <2> 1.62913375D+02 <2> 3.10731964D+01            
+ 7.36062097D+03 <2> 0.D0 <2> 1.33496838D+05 <2> * <2> 1.33496838D+05 <2>        
+ 1.00000000D+00 0.D0 )                                                          
+ DSET STREAM MATERIAL TOPP STR_PHAS @L_68 ( 0.D0 <2> 7.71617918D+01 <2>         
+ 7.71617918D+01 <2> 0.D0 <2> * <2> -1.17622849D+05 <2> -1.17622849D+05 <2> * <2>
+ * <2> -7.03742910D+01 <2> -7.03742910D+01 <2> * <2> * <2> 1.20288747D+00 <2>   
+ 1.20288747D+00 <2> * <2> * 4.03510171D+01 4.03510171D+01 * 0.D0 1.00000000D+00 
+ 7.71617918D+01 <2> 6.22342782D+01 <2> 4.03510171D+01 0.D0 <2> 3.11355678D+03   
+ <2> * <2> 6.41471406D+01 <2> 6.41471406D+01 <2> 0.D0 0.D0 )                    
+ DSET STREAM MATERIAL WATER STR_PHAS @L_68 ( 0.D0 <2> 1.54323584D+02 <2>        
+ 1.54323584D+02 <2> 0.D0 <2> * <2> -1.22871953D+05 <2> -1.22871953D+05 <2> * <2>
+ * <2> -3.89651693D+01 <2> -3.89651693D+01 <2> * <2> * <2> 3.44433772D+00 <2>   
+ 3.44433772D+00 <2> * <2> * 1.80152800D+01 1.80152800D+01 * 0.D0 1.00000000D+00 
+ 1.54323584D+02 <2> 4.46200814D+01 <2> 1.80152800D+01 0.D0 <2> 2.78018257D+03   
+ <2> * <2> 4.48050093D+01 <2> 4.48050093D+01 <2> 0.D0 0.D0 )                    
+ IDSET ID_108 (PROPERTIES) (8103 *2 <10> 1265 *2 <10> )                         
+ IDSET ID_109 (HIER-ID) ( PLANT )                                               
+ IDSET ID_110 (STREAM-ID) ( ETHYLENE WATER )                                    
+ LSET L_69 ( %ID_109 & %ID_108 & %ID_110)                                       
+ DSET UTIL-SUMMARY FEEDSUM @L_69 ( 1.85543862D+03 <2> 0.D0 <2> 2.78018257D+03   
+ <2> 0.D0 <2> )                                                                 
+ IDSET ID_111 (HIER-ID) ( PLANT )                                               
+ IDSET ID_112 (STREAM-ID) ( TOPP BOTTOM )                                       
+ LSET L_70 ( %ID_111 & %ID_108 & %ID_112)                                       
+ DSET UTIL-SUMMARY PRODSUM @L_70 ( 3.11355678D+03 <2> 0.D0 <2> 1.52199349D+03   
+ <2> 0.D0 <2> )                                                                 
+ IDSET ID_113 (PROPERTIES) ( 1266 *2 <10> 1267 *2 <10> 1262 *2 <10> 1263 *2 <10>
+ 1264 *2 <10> 1268 *2 <119> )                                                   
+ LSET L_71 ( %ID_113)                                                           
+ DSET UTIL-SUMMARY PLANTSUM @L_71 ( 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2>
+ 0.D0 <2> )                                                                     
+ IDSET ID_114 (HIER-ID) ( PLANT )                                               
+ LSET L_72 ( %ID_114 & %ID_113)                                                 
+ DSET UTIL-SUMMARY HIERSUM @L_72 ( 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 0.D0 <2> 
+ 0.D0 <2> )                                                                     
+ IDSET RSTAT (PROPERTIES) (739 *1)                                              
+ LSET RSTAT ( %RSTAT)                                                           
+ DSET RUN-STATUS RPTSTAT @RSTAT (0)                                             
+ DSET RUN-STATUS OLDSTAT @STATUS ( 0 0 2 2 0 0 )                                
+ DSET RUN-STATUS STATUS @STATUS ( 8 * * * * * )                                 
+ DSET RUN-STATUS COMPSTAT @L_1 (0)                                              
+ IDSET ID_115 (NPOINT) ( #11)                                                   
+ IDSET ID_116 (PROPERTIES) (747 *6)                                             
+ LSET L_73 ( %ID_115 & %ID_116)                                                 
+ DSET RUN-STATUS ERRTXT @L_73 (                                                 
+ "The following messages were issued during Input Translation:"                 
+ ""                                                                             
+ "*  WARNING IN THE 'STREAM' PARAGRAPH WHICH BEGINS ON LINE 53"                 
+ "   STREAM NAME: ETHYLENE"                                                     
+ "   COMPONENT MOLE FLOWS OF SUBSTREAM: 'MIXED'"                                
+ "   ARE NORMALIZED TO THE TOTAL MOLE FLOW VALUE."                              
+ ""                                                                             
+ "*  WARNING IN THE 'STREAM' PARAGRAPH WHICH BEGINS ON LINE 58"                 
+ "   STREAM NAME: WATER"                                                        
+ "   COMPONENT MOLE FLOWS OF SUBSTREAM: 'MIXED'"                                
+ "   ARE NORMALIZED TO THE TOTAL MOLE FLOW VALUE."                              
+ )                                                                              
+ IDSET TSTAT (PROPERTIES) (741 *1)                                              
+ LSET TSTAT ( %TSTAT)                                                           
+ DSET RUN-STATUS TOTSTAT @TSTAT (0)                                             
+ DSET SPSTAT @SPSTAT (4)                                                        
+$_ADS_FILE
+3L1bz2XJcSX2bsD/gSD8MH7IYmZGXg1OAzJFWgNTakHD0Xge8yoT0EgGRRnQv/da+6uT+6vu2HVpUII19UCwus7Js3dmZMRauSIif/lns//m93+/vvuf/6ef/fL/+Offzz///fjj7//xH9of/uVn4x//+R/++B9/npP/Of/57d9/9v+2v//n9R9/nlbtsYxm+qrVBGne1GGD8c4lsWnLsOPnP/s9B7A//8WPv7+7jSWEZFZxw4RVgmluJBPztE289b2vj9932vddqDbU3s3s1poQZZi6bTNjxV18nbul9vH7Xvt+clJbj9FI6sWE7ZzpNUW+Ttv4txJD+fh9UX/fB9tTy8Zf369DTM+umxFcziPg96t8/H5Qf382vELZJo+STPCrmeJ2NXWJr86V0Pvr96P6/Wajs3ObncPC+5dhenFipMXuEyZ/1Nf3k/Z9SS0kydlY2zD/aXZT8eQm59UrHiJZHz5+P2vfz7OmmgJePa1sgt2Yv86/Lqyly3bNaD9+v2jfjzGFNm0xTTD1obRgCtbTlFJCzs22Pl/2U7Xvr5Cweq0bPzAJYW8xpdVptvghJfaMUV72oxpgj3jdWLzJ4rsJY2zTUpkGizhHTn1Y93oBp1pg9DJ8mAkWkLEDSscOsMPCDMMsFvPQzgw41QRzwydarHiCgSnIvZrmczfZwxpLwQLl1xI61QYt7HS4OI0s7JyAHzTdz2JcTdm2XSXb1xo61Qhn3TnPhEVwDQO4lbCI2EShtZFLG231lxE71QpHy3bU3gyeImAVsB/bhinNLTvW7fB2/TWAaoYVpjrXdCYF8TCj1gx2IV6hlW1Dz7Liaxs71Q7Hxk7a2IfLe9hhX5gDrKjpIxbBbMra7jWAaog55VAd9rBd2INhJyxjzh4beSY/xWJC62sA3RIdJjF7MR5zDjuAE4AniFjLkHfzRUJ+WbLXLbF1qTMXMxMWIAxZptkJp5bjrDJz8Da9BlAtMQwrK0jFJDaBL+Yr7Ir1CNhgs+BN+vGFqiWO2LyPaRiX6uArbFOWs8ZOH0dIdqXxmkSvWiJsJY7V6c0qXiHCHFuGKdsGz4wZ2XbF1wCqJa6ygsWeNrBaOBH4QAMTxHaGG+15lej9y5C8aol2+VJg8UYyt3PZmERsR+OyTBttXKG8TNmrljjn7G5igN3wXVjiMjWmbWbDnHg7k02vzeRVS5x9utTWxOtHGBLikGkRo4TBLZGy9+sso2qJ29uSERZN5w4ItSK4tgiX7oZgkyQ83BlAtcTqfEZMQEybEb9b+8QA2FttSMylIF6E+YppqiVGiX3wG77BmvDg8AzYVwa/v1rMITZ5PYGologljLWVZezGe8DBJ1NDcGYHRHvZISPkvAZQLTGMHLDvh4lRMJMeXrlG2hUcycDSJi+v3SiqJeIBduXuKZ0ujbuiJNiV725lzE2N48R11RJ76pIRAowNmVuoW/jEOU3JsIOZaij+ZcqiWmLziMBlwQXZwsiM8FgRzswsyTuxrdT82kyiWuJeMboq8CA9wKFUPAvsf5rpvQM6WbDrM8BDbJYttgcEAprjgB3Uidg8N6ARvGUW2a8BVEscQGKt4Bs2Y0OEFhimAQ7gaKW6saXG12YS3SfWXlIEMCt2ERMkrAJnMvm6dvc5h/TyiUGHh9g5ucCLIpbBI7kBZAB3btwAtpsFK1JecxBUSxRZNTgAOqw3/AH2M/YCkCYcUhi1hl7aC18G1RJbDGlPj01cpjC04WVSHCYHEZcCNlp4mXJQLbFNoKIKVODbpD/APqp1IsiFukpKobvqXwOologVqA2rZ1Lb/Q0iF/ghQNwJ6Nw61ui1G4NqidvNWvfG7wpQQQiIUa0gumCANrCnxygvUw6qJVqpAMUdoW0xLuSAbUDMZoNvOwD+xHYGUC2x7LKn+IbQRofiVifKC8bWEbCbo1/HIwXdEncbfsP+pDlYYrYJewHr4TLWsIbmJJ5lVC0xYctOv5aRjqgWwoB77bRJ4hbAzoW9+cLZqiXKHA2QBJsJDghPMAn0PVYhtD02pgN84zWAaolFsNDJVkwiQC6i8wZKw8ZurZS8i/TqX3YQVUu0w3ULFGHKBXUFdlBFAvA+qNJeE4b4AppRtcRuPbYDyNmOWEtAXWD16bgbg/cpADLnl1ONqiXKSD0T3IWC94BTtdhHImYk3zfmF5ThtRujbokr7YZAanIdWMaZEZRSRaAC+wBhcu1261G1RJdnjBnLaJd0orRoSkVwKBV8Ae4s5v7CB1G1RLDFOR0g9nQOu7G6imXEdDpbEN33HnCVrwF0nBj2zNg3Btg6v00idiPsCm8GtpeLtecJVEscZazSMnkyo/PGy2Bz4K8dlCXBwnZ5OZSkWqLHJGwJ1ZDffMTKtVgDlOnWgFO6N1NSLRHUcu0EbAZuiO0swLtdEOPtWDCDlHvLr82UdJxYfF/YtYgkfIUE9gTihonA5hpV9rpRWlIt0eeBBQQ8isK9EAuMeieL0IaQhYkAgDqsVbXE3eGR5rYgHAGm3DoYC/aH8blsGEiN5aD1pFpiX3C8BCfY/5gDfAnwCAw6u722NMSmeeZA94kuwwRzMrFcu9GKqQXOzZWGYNdz9O6sgmqJPqQ48TGz9mRog3cEYtpm4TFGRnwT/3LrSbVEMBoYY95mwHixJfEYpXhQKAl9hmoBms4k6jjRWxiLdcC2tvPsAf4gJsSFHhFZI8ikfTmUrFriiH3Cjorp4XIKhWAHjnFmEFLELNvHC2BknTuD1UygO54eNJ4eRFM9Qhu9cqhw13u8AEbWfaJLaRTMPVAxIE6zeALAJTNXLDvP0BH8XwPo0VlmA+0GX1gR5NvCJosHVBMsQvLel3zPgWqJLpQMfMEDGJIuwFMEFriHtpYgqlS/D1/IqiXm7pybcGSzFWBlgDoE1xXMgDPsxUZw39dmyvoRDhygZCBL0L9C0oXIVLkvC7Cf9xiwvxxKVi1R8JQIgfCJnmdQBRQUwSobW2pCXC09HIeSVUvEdxMgHSgKPBt8IuhrqwhUtcbZVrQdQPo1gI4TERtzRCzbDRMBwOVIuuCadyqxJESbcwpYVEtswAUdXomBhYcwFZQHSB/A1TI6g3yEV3gvOnfObawFdA36S4iTGd4B3vHfLDjxWuNA3aJaoiAuwhqdiQFGGCI4Z/XNGvwf4OwIc5KXHRTVEnOeufnU4dLokTCLPElbhiwAyKXSUl8DqJYI9g5fVBHLJmIKYDZQmsxsFr4NNrVbrC+HUlRLnCI+MKr1ujCJdgKlAe2AtfUlIaaAHfEaQLXEjN9fYw9wHOArxEZEpoAIm70LWXaSMV8eqeg4MfnVbWp4hU5/AKBZh+VpoLUuFlfSOJOoWiJmHPTYCWwXSxE4kwjxxYCvhYLYCGJ75kC1xBh5kAi27RNPsnig1v2s4D2kjdZvKa85qLol9rVqxhwMD+oWPMJTzUD/O/BApq7R9ssnVtUSh/dDPL6BWUdgQTg2fTXEBemSAH3yqq+9UHXGkkacyZHrbviDDrcENx0MsEme8Ag9H5RWVUsExYAldvJuB7fek5iywBxyXQL6m8F8zxyollgsXDJcikkd8Q28sQKpegxQygrwzLOfvVD16Jz2GhW8G96TwVXoCgaPVCa4jOugHK9lrKolekE8rBOhDfbImcQkJvy/iPgesYYbcO81gB6dW+pbYPyjNBgS16OTfXZaePMB2OO8gn6wDVowFrBt5IHu5Q+KQ1wAvnTRI7x6OZP4cLI9QFBgidUmGkPnAQ4PooDVx47AbvU+2daBYoA35crLBkANCzCjgTuAdXWAPg+fcCCKs6otzrGBSUF5xSZEhgm6UoH1Dcgf8I/1Nt+HolY1Rg9H1lYgZW1kfhgBGwRYc/vYQb2AN+5n0K1xY+MWcNacgBADojNJRwUbXmBSCDhj3iOo5hix64ZgS+YGxBgG0FLH3qDQwdP16uw6J/RWtUcEYQ9+RfJHzhha5kEIITfcEhwG1vR+BtUgwXKARhZ+3hPuWPjlAiM3qZRuAT1svc/orWqRVBIQljB/NoN4uEKRyGE1J4EasBKw3BlBD9O+gngURJgaqbUhvLXlohl75Q3fCH/rzwiqTYbUWnPXuXxu3JfAKqEAcoKS2BjaGvbYgy63LEFIHgnheQSi3slIz3O+6UIbGVw43SPomDHArU/YZPObDG7wXAN/rX1nZ9tod5BxuuCCxQJLceRdCPhhYlX6AILj8RxWaSJin52lKy4bDBKQJZhkgdSCRcRvg+A/lOCSbGKoM4Jqk1bG8AtoEyiFp4MME/gueO3cs7gMrn8UE11zsbumVRJhHwBvcPD1CLYCSoU4UWX6EOMZQbXJkF3fLpIHtshAQSoLFLyXYIIKWMi7mVRtEqvm8yKHaTwQwLqYZoE/gWfXjFKS2LMvHmQXwEYL6ozvATCGzYPe4XnyPFawxeM/nH2h6y4N0M1FrEDaBF54dtMQI7AvBDAwwh7GmQddeGl91xoQnxCxMZPTAwEh/oDKzQLkA1p8701deWnw74nHvHnxGRxCbsWT8OA6prnhYsKtAao2CdYJD4mvIDRgX3S/eazgqaPzDBieup19oWsvIBu5CzbjtMSPES6/jA63CSKWMhh3OfDP6eJLk2KBYpvJgZ4W+9GU7gqYSA87pAQcemRAXX1BzG7WbsRtO6imwzArAQzxLzxHA6E8O0uXXxzQbsAOgFXTWdYIP2npo5pg04ET7n32ha6/CL4oGX6lFLIZ+Hx42o4RIqATWCFg8L2aqk12cJaF3WPABhH7AYkNWEjFW4iP0U4EiXstVJssPoHNAL5ZnlHAG8BX07SBQAtWAmstZ1/oEsz2IrtQinsD8zwdAPyFWSGWe2xNm46eqWswM29gefp44cF1yfh/jokSbYSaAfAAZ84Iqk1GRN7JoFuZ4BCocbcKJOUBp2oo0sFQzwh6dkRsawJHwcdjQcIGs2zgqojdMEpwVAGOOCPoUFIKRY/EAybSKgckwfyEhSkBNwccdfuMoNqkd9IRrgQcoGImW4aH6UByGebQUk4Y554H1Sbj9FYIOSTwGZIFlvbDGcBSCxQzu5f7LXSbDH1HPKkBJETMKuCo3WLAZXOFcWRby20POrHZFSAhA4/uhpiVKNZHHlr1uf222Fv2xG5di5mXMwSzbkyXQMwiuxsAhzI3KU6S2yZ1MQbWP4cFn4M3CLQo+IdJXWLHBZ5D0fOsha7GuLgQ5PHYK1AfhhUi/hUMg+92BAws4fFRuhyD6IK1LIXYh3sTkaMu/NVKa9nhIeY57HC6HpMY5QUrECnWYwBqUhOwivryTs0C754R9COftUPjWV/uPIAFnaBUi5lMMY8plTkTZwQdT0pdCaZt4iDPnRa7e2CEbsP2wBTTrRN5dUlGgARzqkRPtCiwKjJly9Xk6R+IQ7nXQrVJR9xqQROZo4R9sYgngYJkgOLNVFx0Z1/ooozvtYGMIc4kx32B3d0lJ6BBYA8BPwDlPSOoNpmludARsWNIiyeQ2N0UqgDXBdisyLj9gy7LwBU5OAHP80+iQTjL2py90rngZ3Mv/cyDrsv0hDCfMw9aZmf0j6Y3BI3ZR4vJN2LFM4IuViO+J4Yr0FKmTTRwRUpNibJdLR3WdVZTV2ZaBXbpllkzidsLXruUkYmr60asbfn21bo0M8DQBxNeNg8zA0+easWrgPM7ZoJFIpfXCHrsTh4RB/7BOnr7DjBaJ10doFAp2PGjnLipizPWWbxD7QakHaSbtPVSNhD9iyQETUTVM4KexQNaA+xLg75QEGayeRh5Xw5jFuzbkwLjHuQZmxCqsZBgM+S8TOUrke62BuzO2MKNJ3V9BmA0A48TEAN3BNgyDzMLYhb4dLjS/Y6H0QWaWm3H9qSXG4j+8NzYWdhj4Fp5bLuxM+5sKJ3jSE119ASLmhSZuBZgDHA4wde4PWj3OCOoNgm4vUAys5HJc6wUwJonplMCSYIHprq5nq7RrN2HgFWaiMdmJo2YglgKSJjthrcGVjxroYs0tgDTWmBhER5HR2zQPicgzd6ki6W3dyPoORT4/cofdYRQsAemgWBn+TAjaGR0pR1Pq8s0YfmJgMEMhEiGkuFhJneIazMwQcnfMUvXaSLAElYgIlp6ejnmtrVCYOZqT9tjGs7O0oWaHnMZkcexs4QrqQ5jwTCxM0sfiOr5pJI4XakJVEk3oCTiN5EYZgR7k3pPQcgIwFQ319OlmrVnHgB+WM23LASwpBiYUdLADu1siEdnBNUmKxBGJDcC4+fJKHBA62MYAQGbGSa/1vGTulgDnILJwvytRYeN4fAMtZpZYhLQhDVOZpTT1ZqdYfseYQ74gXlFPAMhx8G4fgt2GyjCGUG1SV8BJzN4N2adB5zwVjCPCJ6VQC7gpsZJqnG6XpMKPAmGYU6aZzIERS+MlVcPtk4/2u0fdMEm2zW2B7VIQzbVzwUf1RJVmx3Gyn7UE/V0xQaQtixsanyPiTkTPAvsroNuZPCkPVasx6p1ycbVWuHVgWnr5smem4aSKkfIKQRqRvczqDbpwJoXV9NOqocVEKB6uCw/ii9wYKHKOY/SRRsBYV2xM+lzx4+7ezIPto09savmkGOTumrj4oj9omaLCARQGDsE7wM4vTcVk3jjB122ibvBE1w0zzInAtsLrg0cp6QpHbY2bj+p6zbe+tUmUBCokWPchE1OJkV4GzwMJYDknBH0tApEGhHYkbcxvYHrWrhBgcpnl5VmuUfQ/WTADuaxoM1+vUUcZiFSeQCGQdj0+9ikLt2AoGTQboC3dZ0F0aoTjLwM8a7hCaocD6NrN5unkc6Nj9klxQ7TQ+aRiIO7KXOCAp4RVJtsNgi+S1TMQ/sMhF1zYChf2dq6xd/YXldvhvQrM4F+8pJCmc3O7M9V4WNdBXO+k3gfkiuwfxGbzGoUQCa2RAebN0zZaF1s8ze21/WbkJkuDUqymXAHV41n2GS/YAfZ7QD6f1ZTF3Biz9g9VAKFFiXEhdivmIxVdy2AmvfO0hUc+CFYKwJ/JeMH3edJL52ELTXWtnY88ofTJRxWTrgO6DUj0SATXjo3aACLBe7PBFNnBNUmQZj9BmwzQiUyeKbQMXOswrgASCdA+/HVuojT6x4NEdL4TJa0gIIaNwe4NBBojH3Eex70bJ+WxPIoilo8Y/56YZhZfYOrx1/OCHrsppManqIqIw5em+eTHmEUgCjHNDATZwT9LAhRyjKtezQi0koNaGM1164gWXi/3F682+s6Tp3Ze9uYt8UcRk8sQjTIzL0B8uil3Jnlqk1yZ1fQIZ4mMUmBjBVRxuCJAPnXXPNge6/rOAU7x/HUASyK9oDA37ikAOxMDQwznfw5r+s4OdjmyK6AZWAPJQLW81wJ0+aneI/FXGeEh1qZwIw50KIlVxIgfG6qYO6VJTihW3t2t9d1HNs3+BBCrZV0nWBgNZm5sxNZEvbMPEjM6zoOUO/ekT6qkOMQR/XEVP+YZwDojqPc86DH7oWfaRFY7qoXSTDt6rGascKY4PeBSW97UG0SkTKEMJfBpFNLIoZJFq+yAZeth4uw+4ygn5n7lRbzqZNjyghoEthipl4LVBBryO6gYv9UNoPnBA4yzPbCW1RgGObw5LgRC30d1h+b1HUcx4QN+HSDoBc/ZuYOx/KT1HgMDZddzgi6TWLRgMQHVrOw9ihGkpNkIo+qmca2732h6ziVJ8MTQdf6sD4mult47SEAy4tnAS2fEfSChR6YBYW32MHyVO3SpaIZjgrygrfNx6J0HWdiG7uxrMH24FnQZNIEQp9NCd4dMbjeFqXrOBk4Eg+6sJWYVckzkM5CsrnnqlLXcPvUPOg6TipktYj+NtAmR9icSTxIAyIVm1lSd0bQY/dacYLbUqdn5kaml8NMIvIhCADRuaMM+icdJ0hB1OJZGqyaqYk8ejAgJ/BRZcH9n+ITXceBe2KQb5gH1gBZt4kDQDcQiLr46eLh3V7XcbadUYij8MOcSetNEYDK7d1a8OHRnRMMr+s4tYSNJRSQO+ZOOECHBmM0rmMCVsvdy1kLXcfZYCH4IYb7wuQJ1sbtDocDF1mkw7+c4guv6zi2AYcJKMnIPKxdVNc2EbZvk2enuTR/RlBtEt4Rrq1xIQGh3krSJgKQBxLtQMTgnsdX6zrOam5NIpcAx8xfTkygBzhkrjLLQrHNzwg6746eOGVTOSF6Cjx/ILq1nINh1xz2jKAnjYPy2x43iTYBPuhaB9vCX7G1ehyAgGd36zqOGzBeJoAgRtEz7Q4OPzEg+O7wBeHbn32h6zgTVGACvhoe42FnJcSsgvdZra6Afyn94Aev6zgeeCuSIGHOWQzG3IMKZ5kB+ZPLzPm6n0FPTcOeDDkGgy1WmLruMJNw/q02HxA44l1I4nUdJ0Vw/iF8bCIQJrN0TKCZgteaPOwMZ3frOs7qK9k6IgtjeWYON1PIeWEkw7a+wX2Pt9d1nLUswsyEf51X7jhmEu4iGNqpEM/tww68ruPAl7oQZzWxUX1g1TKrCijKjIzJhJ2fqKfrOAi8YllGNAZZUmbmQNoWawHPIMFlW+630HMwcquAXqwrjNSHqdJOoOI8paQEfFJPqqTXdRw3LCtLMfk9M/kak1FnzWbmUNq2doJOvkbQdZxOSujgq8H1meso1HlTY/7yBG+K2HbnGXQdp2FvOkGkyqVeOWqRGgCTtIoM8N3Yz5mY13WcCVY5B5MLSZ1DKVQRgLBdApocc+OVjn/QdRznwEpWaMYut3gOw5NeAFTxgIe1t+LvnaXrONK7AD6LcY7zYAv2ee/kF4iFbiWZ8Xh7XcdpM8a0dzHAfsC0lueMoNpw3RtbZhA/nL2p6zhZNnwImM2wLDPjeUrJiDjigIn7hKeWeyZ1jgNQnYkGRyU/w2Y0JcJEwXsxxavv4O+30HUccFJvmUwzr6LLRF0PIQzvZpnoxgSTM4LOu1O1WLIJDIMpCA14shCO8UhuD5BNOVnUXtdx4EcyPpuIaXkmxmyWhi0Ouh1dgLuq4TyDruO0LclhCyLelvF2LleyANimYZlIDRRxrFrXceDEBBhkGe4knh4w261jLRYeoGLb3tluXtdxBB7Bkdm45Hny3zEPhbnhiIIWVBxh8ER/XcfJcOhgmXjxyuJPJttVdwmmbmSgZY+tcUbQ8aQrae3AygYRZnEUwy0Nd9GwKyO93Induo4jqV0lggSxkxblsRZw3QA/fQAlrnkSSL2u47QGEsPMw00QFlgRDJwMDJNH6CXaVt89g85x1rRjYjf0Dkj48bwavDHi0eAQ2trpngdd7w6g9AwQY1NbdKuws4MwjzZ2J/BgJ8PK6zpOBsXLAg/T81XBOQK9XDIec7N8mt3GE3F0HQf0CjE6AYLCW8Em4WSbgLsOcATB9/1uZ1/oOg6oTcXX4JlGvaIeT5slmDiAQxLmSOaZB13HqXCPPRA4zXb1ZYCPGiBNwFK5hdp6OMm4XtdxpszgeU6LLUp9k7X1LLYZLrP+I6xxTji9ruPE7GtjBgq83ZWTA9YslgkVrmF6Rmsns9w/lNtI6S7BMS5hnwpaRsUKYiYrOBeWufl7BP18EsCnSswG0ZcaK+h7g7MBO2gWAQMrsu4RHpLL8RplM/mEinlKsMlgExhKGzwUaLWeiKPrOEPWaN07I4NvEdkmImMeSpvw8/BS4bYoXccBZl3XGdJsNvAkB/7OAphJmtkzEOR53uJBxyl4WDZb8ZZcz7LQfPhmsEnhITvzKw4Keii6iQBLPmNPD54uAk6Yym3SWEsJZAQ0dr+FrnfH3jKCgpHCitTIEiIQKpN7krDEbub6vUbQbdICKyVG/8xCQCvetAxEWsBVwAwAMtvZ3bqOU4D+I8FoYu0bWS6Py6vZwwMYAKGOo2d5XcepnXsbG6EJI47vzYD9WYIBQNK9gGxPxNF1nByBn2hMmTCE2BIgbM8rQwgGYNOs90zq55O+g98x6y9GnpmDcdUYKgJxBXwB5dp3zwddx2GixyZ8yUIsx7F6aSxWZ4UdSH2VM4Ku42wWOZHx20IMsyOewa4FypPimr0AoZ+10HUckLvteADlHct3Its+MEdZwPsj7BTk6tjDU/nNgCMAFgY1ZeT1wA+58oRTJCSWk/SzL3QdpyfEFgrVWNHITkD4f40GNsBuqDWnG5nrOk6Lm8UFzWA2qKGwgqeCRHs8VwQm9va2B13HGZ1iD0haFXbTCdWyXiCYhFnYnfW/N8/SdRzLumBbEnP9GC/clTeI2N0QaiSyLcOxal3HySvPyAzM7hl5Oxk4iAVAMuZ4ulnW6VvgH4pwXA1tI+ZTkOV5dWPsxuLO1ANTdYENzwh6ZSIQOHwqYA+4GeuA4tvOAtPYTZi2dOMHXceJWE2SABMrsb1UFksnEN8aKfSGfWsoXtdx6rZglYAvrjNzADTJ1A2Xhdi5k5Ai3H5S13FGYG8jR8Z/dcWhxhoTc87AtLxjX5tzPvmg46wKXDCvmnHuC1oUtggYygwN1unHPvhB13EaLDqDFwH+MU9MsEF773iLHpoF0rT71LX5h1oc27LrzhvAUHimDADUKTAGwA/2icnhRqS6jjMm+wixFc7OzLBC1GsgRuAXVA6WuDSPPeg6zt7BzkJRdTEXhecInVLC9na67d1Mp7uP13UcRJR5GfS6VPuRiR8GHLYF90wE1v7sTV3HiQsxpW6gIAa8UBwzjDczzveAoedW+mlJous4ZWGqdsdmhM+Hp62DdQfOrJjcApwL9pxgiK7jwG1U7B82yoKbCcnCohYAiZXWHVhcCi6cEXSOs1q3bKTgOrG9Jyq+ku77BSuYb3P3hnno8QNmVxmkXL7yBifzq8FxNkjW2naXcy4nuo4DJ7nGqqRmmVFvYh54vIf4vRxMElumnxH0nF5LBcoz9xMhM2A7AdPyEIIlsKMF+P/T2UTXcWaFMwssORjMCvasZJlvfLMWPsc8iFR0HWdi0eti0Wthzt6kWu37Begyp0LGOfkXXceJ2fm9K5ttMa/YBtahjEtgHMSUbt9tdnQdZwN9wxEwG4inSfBp8DBsONRAT7aAJvWXh5EHHacw140n3sBub2fmdbF8IS7+Ux3r4AfRdRx2fxsYnQnVtAfy7sTCV9CbGWFX9kR/0XWcFhePOgBi/ZXVA6LYHahzngvsaQMa+3VG0P3ktqMkuOnYWblggYrBtTdQsd/ZIfjueb/FQ+yGMa4hhlSHJ3vw2jkNHkIg7gIN+n2/xUPNIlgdM6xqYbedBgzDlhLGzinE1iP703FI13ESHl58ZIkffVRgzeHmIfzAo22sBSztjPCQPwl2FHdjTg59dWXcpPKdl/M+xNLunaXrONMWcCTPM0U2YhsTpsC2Pd7hFQDyVzsIRHQdB24QgINVJFdziLwX+0J4A4LCynAHanTaFuk6TklklgAM48IPlp0lpgMyzxb2bBHVT16x6DpOYmYawJTZPFJi4zQAQVeYZJ3qYruYw/VE13GEPefy1d7h6lyE9+k8AGhFLIbKcBLHT+o6jg2jYPLhEBzPQEBfmZPDarEGTCXw13cLK13HQbygOrnYFsMyP6rCPywmM3hvYZV5v3sG1SYrIvUc8I6RaSjYWfAPDnBiMb9EMEY+2F50HScCP/Dc3UhnN7PNc1pfOiZ2dplEee14GF3HwSZIHrHT5Cs3KbDDZAaSQCCunfVj+Y4Xuo6TPLPdhPXDrIj2VO27sMdoDENCsXbfFqXnmdsITM5DsKszXmPAqxF802FyikcovPuR6TqO76OV1oIZliXNnRmYCZFXErysX7OG0zNFdB2nAXZlrAMwLdWHOcHcOxnXgOtF1J31MHfRdRyec/jtmMTL02bQAeysBQJbgcwtu76dzCLRdRys9/TMVAejSjxVg5+koFTcVUVisTuORek6jrOtWR7+9MrcRXqKDtgCmyzWkWvldc+DbpMegK3FaPwlMHZ2HWGhNbZUK7V5JqKdEXSOs4Ql4cFgygpr7Dx97oBNWjjcOJq77UHXcerM07EsCtyfuWppw0/C5Tcva9DV5RtH6TpOhvVPnhVjCuKlSfKUkJAmsakLwt45XRRdxwmpuRx4nreZkdvZ0mqWakZrCDzMFD/sQB6ao/Udc6BLmTx1R/DGPDB7obPnRrW1l7vH3UNPKulyAad+ZQWzT5+FdQ47awFVcvHem7qOswC/hSU8LtJPsiS3XtX2HSyUCc4x3CPoZ0F79djnFbHJKgaCLqgyxRzvF9xkedepTz8zByetV0JPvM7MB2aSeYMDmH41+Mpyxyxdx2HSY+AyADixizA7pFm2aFpYUwSceXfRFV3H2VKwmohUmEPCcytUWxGzNghG3xY44sTuh3qcMSS61o1j/5SQsEFbY1emLaAubKfg75nUc3p7GQNcythKLJfhJ4uwmQZlLiaJ5NPnTXQdZxZAEIpHqcz4ZpMsYTGrLGmuOOv72Vm6juMLj6URKuDy2XyCHX3YTmOnlS0wUZunTk10HcfDBXR2dM6Dde78+VoHpgX7AQRDZj917vLQKA27O1nH3mJsjDQbrJq1D6Dw8BDAx+VU64uu42Aecmc5kOO5ZvBhmlaBbqXlMRCNV7rxg67jcM47C3HnZFefLuxRxi0eMrhqXWUcfVN0HUcyNnfHMgCQEZH2q2Z+GpsiQBh7S5zmSqLrOGBz0UY4Jb9oD531es6zMhociUmJ/qiTous4PERZ2cNHVWb1eBDf4phxx8aWADO9yW0Pqk2C4ePDfhvbmIGSqUZVZv0BkCDapNrOCafoOk4Ev/AZ/tWmdGU/wtPa3Q3IBZg424qezGTRdRww/sEpN7OxJQsBMSjWBfUFWEqWPT0oRNdxNpu2Yj1MzNsxdrO1zjUtbsBvkCKct9B1nAS4sTxePDKbOGQWb2DD46+dSZEw81MjJrqO09sq2ERgaqTv8C1kfWDNY1oEbsCWWe630P2kuDEzgnWZzMmJiz0HWDjYPOsOEkvNzgi63k2hg52mMZtEYpiCBoJkYBgwp8Zi9fst9Dzzwq7eAKOdB8ZwS+xVvQlLU0McLn0chVR0HWfU3MGHWMicebrorgZ8jMEgF7GzHeCJ3U86TtuIb2zSzjrWCNZcPYu1k1uAZHRyJ17oOg5lzF6JGjxZUoePws7aV2rPRKT07pzLyVM9DvsprWzGZrV+oyJWSZVS7pZ+Vk5WsOg6DlvDg7knY9m/8Oqtyg7SZne7ak2TYOyMoOdg4INs68ycR+7NyU5DbCBPwL7BWle6n0H3k6sIW8kYt65qfSBSTr/ZzDuQnGtzZ2/qOs7agb1EOjsQkuPYgH3BUM7TsLSTl3a/hZ7Tm+bGuy6zLpY0BNaZ4HNTTojCmUfgB0c96Tjl6mdr4rj6HVF1jolXGizMb1orn7NieajH+dgR6K19G/wDDJpbnE0L/ILH3nf013UcoL2ND0eWA5W3bNhaeC0CbBihPwHIHG+v6zgA9ghsvpmyOJMlibnKEMBYW/BpV3u/ha7jjLT3YLCe+DD3hbDJamLr3L32mnvcHEfXcQY74U+4VvDy8Mbc62BVbaHAM9NY9u44rJ8FIfA6XsDg2TkrLEp6Hu7CM10LwYsixBlB7xfETLNxddHjCWdg1yNWB7UF9lNq8O0+p9V1HOD/4DJrRyo7q1hmzl3aIjBtgOuJ8dRGia7jOPLSDSNcFzJ3wHJdeAoQPVBiwSZb9wg6x+leMl+gNHbAmpEeE562BjsHaDdo270Weg7GZk9YkH14VvKLQUWMaWOxp7LjAI0+MUvXcRBfgX89HQI9bWdh1cK6Su61BbCcdqMgXcdZrskC0wLPokUlNoSDEfBULceegcRuP6nrOM4BN0zYEaITMW0j86SAHmtv+G+tn9bD8lCPg0BXWNlkEzMorvNq3lLgq5/YmwFg7jA1XccprrGheWaRYH7rIAF+UYxH0GPdZHiHgnQdZ7N2aUa+BVFx6swK3hihwlZBMNJw9wiqTZLlXj1qUuVZMS87ubKbZvF9iIwG6ntG0PtM+uAsTMeMzKqixn7kvC4F3s12y3Ice8+D3psFzypxA7yVS0MZGfsCD4KoB7dhK97o4Eldx0kpiOXx0WKTv8DsnMLmr27C42GGqsR7BNUm7ZXBhK+MSE+bJWBLsHMC6PiKiH+x3G+hx27ELGD5wVZLzH+o1HGwIPgy689yXKcHRdB1nNRAAmuhc2bmAOcBGJ3Ra4H/ZvZrOx29dR1HrOuVMLix7UKolb3dAIUyOBEw7QYbvUfQew70jdAw8BWGKwRx4SkrzGN50PhOunnakus6DnBHzp0ZzezYGPae1NTWRVhiYbbafXONruPYIjy/C+zrx54kCPzAhSxsaXAxiW32T1vwh3qcGcsGqfpYx8qGR5VXCKXgHF4Mof2cTwZdxwHlhafG5NewHCu8WMGBnWVdW1vGkn1OvIOu41gLSlE93qLz/GEASnYeeC4LkNlbC/H0lwu6jjOdbWmxSt1SMR+lkS0OsxcT0EE257hnUo/d2L8N6BVMLaePPaFbApDpwFCD6CKfEXQdp4jdeWZQkrzZALWwbnE6swChwJntguc8I6g2iR+CS+Sh6NWZrTNzgD4XrFt2BEDN9n4GvecAsbfwCprObBa/WcGBBckj9dnYsGWcbv+6juOYH8CiBdDT8rHJOtuFAxG2VvEmoM1nBL1GrFSXemDRB/tF7qt+gCl8DOhzMBnuHuGhh1XwtcEmYdXsWTQs4p9dsCjBfCRwb392lq7jgFDkwb50si41avCMD2+BZ+u+9+Ly8XLhQcexabEOi/qFe8sDwY5iyx82JhPxt7cPuo6TQmXTkAmWxMsjAGmAo3i4JExAtzvNcduDapMIsy00rEDsVOU6qyfyaiziTODTu7dzRhp0HacGgWMHeIuB0HgBw1wdLAd2SAIUwf44M/lQj9MRodkXuHFTwU9eziUgAKXUcl99nU5c4aGvWrJts4eHv05yOut5KSB06fj1lgCFj3/QdRxhA2LeyDNdJoaJPMGYzSBAhWUL4te5oSroOg5bw3deezHZIzAUMPfOXIqUhwsNK9rP6WLQdRwQul1Z0ryYwBHKZqYZFiSzZc7Gph3vZlI/C6LkFXgwy5PyEK5m4RtmNeGa1wZG7Pc9GDqezOI6hbx9xTp8Dz7Xs33CinsDKo96z6TOcTKRObxcBQTlwTkizrYJu7sUX7KP6d1q6rE7D+sbG2963jbHixSa5U0WIrvGEHiQ8hpB13HsHrBpCtzkyqHzLKiyFJXdK8EYQbzPM+g6jsCJgJIlNleOXE14uTHYuienLgi74TC1oOs4WIs+eeBeAiu8mOdUUmRbDOyINPzo9n4LPQcjCIIeAr/rrClG6MU8gDWPmeFu4DHD0XGCruMEMIC8/HXRl3tTYVrEWCMOTFDBmp7uT0HXcUIdAF7Ak4j7PJdjNQ07wFseAAOT+vuipKDrOEBAddMAMO/syJKYrgeAby08B6uC7NF5w0M9DpsmjhWucmzYJLO8eCGFAzKzs22Q/4PldB3HFmrclJGY5h7C1YEqLvZ+BJZbbMtwj6DH7hRG3oCg8epVzJ6HnYxrleaL9ROM6fgHXcehnuwJHVZmP7FOXJgr2w756DL2Vs9nJnUdx24rjn1R/Ay87YgHSRZjRXj5NdviIeMZQefdhK2Bde4XCmrsP9ko2sruNUw2dzv+QddxZmvsfzao0lLfHMw9AFOb7O/Kuql57wtdx5kRvB2fZGLYdbqIeeCtipbHB6sDpp061qDrOC7kZFmdJtc5TGffwJVJolkJsPyQc1YcdB2njupCZxZoZpVZ4+miA1XaPAgqgCah3Guha4t+9wUeaKal+iCs5GRTkOFA4AZM7e6cEHQdh83w/NV5vCx2b7CYh0DZl62jdkMkuDGMruNsWwDbWDZy3UHmmFTEfHGfYBuwCSCUsxYP9TiF3XixAuvqkdvIcdjMO4G4xA5yUMaxh4d6nDlnYDn28jwBcoXZWuA4ltxvNVvqyQMJuo6TbU7ASstgCxDDwNd0Ae0qNQMPl421ODhK13EAXZl8zGzYqz8M1WreMDCBHXZixtW+30I/n2wW+B/cn9QXa7FZaw/8MEdiX5MBBn2PoNfjsExUEGq9JRIDySFDcUzxTTyPzzsfT6vrOIuNIgLvX6vMHGgOxCDyEixio4LXWKf+Iug6Tg5Yr04UtETe1MnewbgshuDygI+efaHrOBEWHdgm2BYC/AvDNJZjLMwlC9hDvJ9Bz+kFQxt009nn6168yQuULngJuB03pvl1FhR0HQemB5MSInrWd7PgsBZ4Wl4vwLORWm+epes42eVZx2IyEjMo2KOtCu+5827AxeUZzolW0HWcySOnEoIRQmoEW97SIFiaBIg6EW/k3FwTdB0nStt2hQm2yI4BufDEFg7bI1phjiKs6/iHBx0n4sk3DyQb9W7WLfKqXJPtrqtNJkndb6HbpGWxSCee7NcZKWuCKC01RJ85i+tHEQu6jpM6r829GD/v7eXFdm93T8Da4Tuab/fO0nWcAl9qC6Kl+OtGrnnlBzMfJottUWI+qn3QdRxrBzOQHUgN6y8uq2bTYjesYy4tzORei4ezoNY6m7KNNV63vyRWJQOXZMAaN/PxMLqOs3kZQWIjFN8+3h9cWRHs2V0zxQZDPDap6zh47mzZTAQInZmokzcgU9aZqYJNg2acngNB13FWtLDKOuFaqZhXprkXj83B5O+a+p73WjzoOCCWrKEybLzFfQGLYo82v7mzIlXPe4QHHceztQovz+W+uBpHUhjyi4l0CMfp3RVx+llQsA7Ql0GXVWZgh8ByLJDCfLYEgPXuqr+Hi3DYAIalbX1SMWcdK1ALZbHtBm+ymft+Bv0syLM1HdyTtFbf+k92WyZdvsO+rGucyzuCruMg4pXO5BNYzlWFyiYavIZjb57idLYyOiOoNgk3yx7gDLWs6Jm8qAAQjAVzMwtmIa7jHx50nLbFZmY/zs1uP0TmHpMB3r12SR0847DFh75qICLs+mEcy7yuvVkLsxdyEt5LHf3t5R7qcdqMgKFExdRxeH1hhWPCzopEUYhbNwLRdRyEbEsR06S37QUYh0ATTeTNULw0PJ3sx/DQV022bLIDN1lFwi6x7JbAex82QikW9eQ/BF3HieDWlIzwFfqHtgklwbunn0D7UqI9l3gEXcdpvAOcbXUzb5288sx7Bn8Gt1ij2Q4Xda+mznEQK4QHs0s4AutYsZrscjMisPrM7nQLDLqOUwJ7WME9yb4Ucx6XX5X/AZAOdtrqyeoJD33VFluQsH8Um7sH3jLW+nXeOqNjM/Nynx7oOo7FPgJF5zWazERl5iGIG+v9l51zAGmeK+OCruMAw3vexGTYXJV9tOCrc+Gd82Bqfnh/3/QddB1n8v5ivLCJTMTA9rPgWRym2JpbYcrQ4Xq6jgPKHK/6tsLiA2DyK6PGGpbysLYGbPT4al3HSasDavD8hjfqBF6q2fD2bPebmJYR7ytVg67jVEqg8DEG/pa54ZudVWCYEY/m2Rv7zn8Iuo4D6NASb+ra11WWV7ab2xS1mLAPjjLOnfNB13EGliJHLAMIiafuD0/bd2ZbkcHGEC6farug6zhAWs5SjnyrtQ+ch4hn6NhScUwYaj17U9dxEq+iDbyqrfI0yb31tx8snAecHb4C0XwcIeo6Dq+K9gMxf1rq/mw5XNhgJAIkM5Fk3fddRV3HWZGNcipGECIxJubwzglMRinwXcWlk7EfdR0HTqTCHBa8HKvU59WbhXnFLoOSN85OPCPo/SdDZCsvWhQ7J1AOamJZvG9zdgGh4CjmUddxKFD4FjJ8FHMXE6svF2C2ANr36au16Vwsqus4m4VJ8MeGzcfIN3mLXkYQHDm1WdoM5X6GBz85xspYzcwmc4FNB3lZlAHFsRa+x5V3a6Fri2KvEk42neDp4ma/G8yDcx3MUVzpp7tL1HUcWezfzkJFNhULm52fmUHIXJy8ma58KlmiruPIsnXx0uiWeKcj4hSVDLZ3rZNZLpiZ8wwPOg5cgJPOki5qKJUwLvDUHQ4UK8kmW+eKVV3HYbVrYLsBuAJWmfHK5I3/8YtnRK37Fe+LalWb7LFz+si7eV6Nd3q7zi+Nyv0C/3X4RdR1nAkKkJi2CEpFnkXS3hA+crG85TRgQc9MPtyPE0F5w+DN79ybbV2ZRbyDrEYyA0DSY5O6jlPt7Lmnalgwj2cITHRbvEZquVqBlMe5uDnqOo4kptaxtnpV6hdSmL0ADOOxjovxX+630O99gCfpTAzzrbLuIAzm7HXYZOlsdMNM0jPCg7aIeQu8UcULIy+bV85i2egVPriOdHccirqOAzwJ4BuIO/LVu4nXQ4Jk5Gmxbadl96bXCA991RZPpDJhMHMwWK1fFhCVFVDwWAZgx7FqXcfxiLh9sK+MJTtgJ+vOe1cj7aGutfxRBqOu49jEbBgEaxuuHoEdq8l+pKyd7BkOtI77LfT+k054B07EdqbezVSOPjdbOGBNhTfArmMPuo7DJj+AbeESl1k46IhANpDYRCDZCEin61HUdRzHZs88smjJk7mz11/tPAWYIzDxOZ6bRKKu43QYw4i18xL3wAJrS2KArToS8GFYZZ1uP1HXcQIoQOVqjsEbNNibrHkylLYQtoddKd8j6OeTA+Gx8dZgRsuQMJ3stWhGy3HWxC16bnHWdRwBHO28NTld9f5YAmoH1kj3QxYTWm7/oOs4y4LwDgIGS5bUeLMMG5u5MN1yA4T25C5GXceBRdfIM5AWEcBDZp75BCazvEISDyF3t8Co6zh17SXhSoC56qGZxcjoFeH7xC3EjIOC4sP9ODt0ILFqHBPdwgisjGa2G7DosPQXh7lHXccZTEVNRcyMPHUvzb7d2YTYCXqAGJzPqXt8uB+HKW28jgX8mBorXP6VQTiB1sF4Y/b3jdi6jsOyYW5k41hyACLEzKILlnamRcoo7n6Lh3qcFK/CdsoNrGxqbCUGi5LF237gfk9+VNR1HNYFgHF2M9gWFpyAdxVVFoR6u8qQOU4GZtR1HPZOc8yrYjM5drnZbI7PPFIQ/zQBi06WV9R1HOd4wgATYpTl7pa3bqJ2YilY1VFPVk986KsGtGw9qNki1QyLoBzxEoF4MjMXbPzUsUZdx+FhCfgQtQP2HGAxD/YFAKpjMGQV4m0Puo5j/RqTZQLCQ0rQuUGuAmjnSoSzHcBZ9zM83Nlky/SjYDMS0wLQ8LbEBvwQQ8NaJHd6w8aHvmoVtn8VQ7ElCgyclzUCEu5qHY/b8l0ZHXUdx7GxMeXINlgpz14zzcG0fQi5gziUfE7do67j2M2OX6zSQzjA7mbctJPd4bJgLa3kda/mQ/7kZsNtHg7HqxdHNFcKHw8WlwWSsul+Br3XX5zsmRDxlavzJU/d2ePVru0Q87qjf/04gq7jCJs88ixosIlUmJE5OZaamvcus5doPm+h6zjgcx0wuLEl/lWNS5UWz+B6zRdnvnPVoq7jjMKcXu6GyO5PLV34OJmZWZmF/zhPt+Go6zg8UvX8ynW7IHvVm06bjI3FMQAw72ZS13EQLFLdQJHFElcvFrHYOonExuhtYvATeXUdhyVyk3e6YRfWt1tx2V0USzp5K0cGQDtW/XA/jnfOM2WQl1SxBoS9LGGYqYUwERJlH84bdR0nLvY5lEgNhSyJ9x0Et2DaLQGCsqjxXgsdTxaPsImp4xE31oJZCOwvBy4OYwL/kXrPg163WGytzCMFPmcvE2ZHb/wVSH9gLp2dJy8o6joOQCu2Fvt3Rt4qG6/br3gdJ69jQdxy6WZqDzpO5YXO9nWrbHXc3fBWSVKPTLYZt4/SdZw9fHY8nfVtyNupe+FtHITboG0W0fzELF3HsROhkq0G3aKul9kFKyNeRKbsI/60uw9G1HUcB5tmvYlhf0Iqg7wCpDKbJa6WWOL6bgS9bnGymw07SPDyLRgnW4kxpxfuZYZc8CJnX+g6zgQzwad4uMnbEtsiQ+GZ2Mylur5Xu1mSruPYPT3MlReu8zSO11dWXtztmt2BCb13j5qo6zi8y3DxNA6g8KpL4jktM1F56xTeCfDr7Cxdx8FbuOnJlX28LqCPvCQgXar9Bojw6WZquo4zre+bF5mIc6wiYfGngGk05vqwpUkLxyZ1HccHcYDmrPff+a2Co/GKvG2j9dglQGnHoh7ux2EOKGsmNjMOYJMTMwlfA/zD1vkJUezsbl3H8ayoy7x0KjLzMLsAm+RV9uyBARSCtT5sUddxEi+KTMx5vBI52cqiUAspYM2Aqgl886AgXcfxHaGlNuYT9Qs/XKsCxxs6aIdU5n2dEfQe+46HX3BP9rrbbrfxFjmASwCKN8L/utdC59281cYze7Tbq18Qo5449m7K2DLAq/P4KF3HgXPGe8OgsQsiM4t40x4bKWTWvOfmS79H0M8nayZGAGhhWlKYrBZj+lz32C6x4j/210lvfNBxwIvLWLxK/lIGAV/AsMQMgLDiLK8BOTOp6zjCzHYmFW3qPyFsnvTiQWxOvbAHUzr3BEVdx9mIjp3X0sR93WXG7nBso7TXRLhy0a5Txxp1HcdNbIvr4ICNDwOvvgDN3cbPlYVFJOn0dou6jrN7jpHX2Kd23bmwEfB44zNvOYm9LMEOOyPo2uKVHghfDUhbmL2AeEEdx2PUVZ3Ha5x48VCPA3Lted5vKc1hNcHc49VezIa1apWe73nQdRxXO+/YMyuTX8COWNfMK6QB6xpb7757Br3XX888umJ1mrtuz0zED5X9H2BTlu3Ozt7UdZwIclwX4uZu/urrbnmFmEfM4msJL5U4IzzcjwNvnyZCTGK8DYmpk6WygiNPkEBw+nyPoPcLqqsvYa+eSl+dCjtxwdVtx65Hnc0h7hH0XDV2JONNptlePe5AVluAo8IwQwacv9zntLqOw55JiTWDWDgqxcK7JyqrJ2Lb8J2z31FP13F83cxNY2d95vxfd3GxJUWahVcuzeju8yhdx5nNb8eDJN8Kr4Wn3g0j48VDC84WgPk+VdN1nFx2nmFsxKyrnpelF5vZj67yOlaX18lMjg/34xREfW5G7DwytcJbAuFhmPAMyr0HmNcZ4aFuUeqMWIZx9Y9ibXXnnQtkeh1EuvpTUxx1HWeycXnykdfAXdkfmEkeSjHe1NLjiKcfSNJ1HLeilQCLco0327JOm7fZGjgX0AX4h7uCI+k6Dgs4OmvMvbDGPPM+d8v+k8sHb3nYe5BY0nWcDUZZC3akZ0vWULsYXlphsB5U9oAHT517etBxqitpYCM0mlWQAobSmIqwwb9ANEAe7md4qBGD2S0HGHydmQur1GnVEe6ed0+FGu950M/My2xL2KfQ8/yhMV4gBmEmucaY5mzvEfTYvXihTgkEb6yIYndUuASDqCOYCuCJ4+WSruNstsDcrC0TeMfAK9kbYh0clasl0M2c7Mek6zhMpLJN2GSA/YIIHXq+Otwi2AMX1rlvi9LzJyXn696H6zqWwCLvzv8nZBeUddap1k+6jgNzYnB0vKiaHep4kgOqbKybkWXRK52+KEnXcVIGgln2uiM4vHWQYLtmuIucAgDd9CcvKOk6TmSBA6/9GmS68PadlbDT5M2+i9hzqd7PoN/70DsANYHghYo9b3St8PbAT3W4ynP3dEbQdZwUd8cHuRn7x1vIKxsxzeThInK4tcWk6zgFYGvwsktnr+5w7JEbr5QtZh4Ione9n+Ghx37Dt9idHozr7f6sXhHKY18hFFemxGMPuo7j+uA1oMlIS9f93Z65zcWs6bCTtsUDnt2t6zgwJhCSzaaXV07OvPJIvRlAID3Pkvu7edDzJ/n+luX5FBDY+pPaosfEil97w1bCK24mXcdZiPqlMkG88wSjYE4rZtZgGnl/cZ/7nA0mXccZ5Ur/YekK7wHhYW1fLI2ZIGweLG4fHSfpOo73YPeNPQfWtG/VuL0E4b0wadcNknO6uyRdx+kL9CK4algywp5FvB0PFCHayGqaHO5st6TrOBU/ciUKSubJXnnTcXiZGPys54n6ySNND/U4vMbD82ocS+beWE1jSzbe+8JbG9c6N+wkXccBJJbNE8FieX/WYodbZuS61XlXYsMOv0fQc3obJWLEzdHYUYRki9fdGb834kXFbpr3aurnk9M6z9pJO3hPUGIvUMQP6rywd/btPacHSddxtmUtM2W4C+DXxXthMALYF15BVir7xIuHehx29a8I1jayjxaMGMtweQpi7DxYknNGeKh9SFiMcZGa+qZ3V9i22UzW7mUC2p+30HWcXqRcSd356g/jwVj79NYA3MoAFkDkiWeEh/u7AbgWIlXlxU2AIqzf5CVxCJ7L8V7bO/LqOg4ClAPSYY4We0ezgXRlBcdINQDE5DwOU0u6jgP8YUHBEG+ZeRHSddvywjx4XsLgJaaTs5d0HafAnSOoJB4f8UCItbTsN8iWTrk1J/cJRtJ1nALn0NkX37G0KKS3xrKIF7x4IoNG9jt2P9yP08AqO7tfhKvrUaSGkhaC4GqJyW4Ae2cEPVctYzGTG6AD9JOJGbmgiQBFoAVwoYAVx0fpOg4AccyLVyx1ZtSwIuXqvSCjAdwVl+6eJEnXcYaDj5sbcSZ22kNn1AOW28PRzq3DWp8RHu4ABfKVzsuR53UbO69rYqm1b6P0q57lzOSDjgPbv9Kad2du0mA/kM4rQadz1Gx9kPsZdB0HZnOlsfbAZ5jkmw5QCLF7BuwtsSdjP+k6ztiNWQe89vLS3Dsjr7irj7cDjWO+2RnhqV9Qq8DccGv9qpTPPNljv8GdXeExz+GbSddxvO9X21D2A2GDFth35TUxwc7p7G71zqdNuo6zO9OiHbtPX7fSA5b2Gq46Ct/iZPeFEy90HUeKB+JzH3PkAb0i14JtcwpbgWJ5D1NLuo6zBjYE07vbsO2twqsB1RhB5MrSd177+Eldx4ltOh5xGkohvE8tmxIRvQBkomu5jH6y/pKu41REmwR/ZFYO7mPPgY51rWXQuTAn8CAxXcdp8OmJV6lNly/V3mEesLNgktbuDZ8fz2rqOk6PEcGpXH7SMXcR3n4uMhSwZu+FCTtnhIf67jE6yyXC1Tsa8w2eJeyL4sGg1+jxRsUP9+Pg9+cgWU3saeYa754YQCCx8bKDzPSxM4J+Plkb2CIT7N28MC3vhYnYqix9EAuo5w5LeuirZl3cFbC+5nJViLPpsx3G8srpClgn5Z4H1SYR+31m7+3FrCjgqMGMO143tKSDSQMGHS+n6zhdMOn0CvbqsT+oro153UDJhoM8UTpRT9dxeiEexAuA9V8jgPPyLjPmLmS7c839+ChdxxlwZA5eygy2Vg1ANLyXFhZV/SweQUPumKXrOGDXjh19gAG5Fj5Q8YWzHKF5G+Ae5NzJknQdJ6zFO9cX3oJr4ZhizosXgI8LT5HZHOuM8NDrDz/WOg+o+8cKr0KFb4Jwgsxii59q/aTrOK0LO3Ymk65a2sWihetcLhYQML9XkHsedD+J4FoanCzijv+YmcxyFtcnEMxkIuo9gh67hwybyfgD76W9MjCFSAy4tAiAxT4dbpOu4/CmAUBA3phNTY0PAt7ETGsbsJSg7vXEC13Hga+/LjQ227LOnWG7E0kg9JertGOfquSk6zhkAJspVYPdDkIQ3lXkmF7LSjl2+T4d6tJDPc7IcWem2m/WmOdLoAXRsaEC7C6Y26nOTrqOYxdz6liVFXluz9u8qhRmkuQgRDfxdNFMuo4TR4J3z6znZW2U8JZhLItxiBdp8zrUU4eSdB2njVrAyGCEbFUcwpVBiMjh8QgIA7mt0w0s6ToOMGgBmAa/6G/3ylEhBYdf+O5ynmXmZ1/oOg5whg1sVRxLm289ScqAbY1QOzs3sXLxjKDnBVlha6PIKnXKYpVVc6yijDN0doFc91nQQz3ODAI4C2IV+2XVm51+g5EEtkndsd08S9dxAjB/YpO+bZlXzJu0GnA9r2AAO2QzgJPFkXQdp2xWgQBIpynXPYPsP8m1aCvCpLcbp1dP0nUcuE9Xr1ZB4VKC2DN5IACx56Kvnckkx9PqOk7aq7AG2rjhrqpD4IdNx+tmvq6k7Of2iqTrOB0k0SW8RY/zqmTxvLJ6AlYhDPWYpjvqZHq4H6d52aA52E+8i4SqXMNmNVmksoQ+353Ak67jIF44v9jjh2cGQZjjXTr7YACWOFsm68JfI+g6jh2zdLajn8wCxXY2hVmMPD5JFVgotXs1H3h35AW7lJkv3X9MNp7eLFK2hPe15Hse9B77K/sltYIO8Jx2v9WrLzbWYN+k0hF6XiPoOg6m7e3UfV+dwGHKQMVMiinsyzJ7uW/gSrqOkyvYBfYPDJp5pOxBUSgMga5Z2+aFT84Iel+1MZnvANTQmAO7eINGEfavBk6VKG7cJ1oP9+PUOAtLDuJk9iOriwttCzDTF3a2SKcuKT30VeONtvO6E0+uzCLmBYG2Mp8QgyOI3LFb13F4b+Xk+Q1w6aU1k7H6DGRORY8TedukruMgGNbusS/gaK+7ijCJAEYmhoXoH1mlc+LFw/041z2flBsmfVRi/wee2DIpGM9WgaSOf9B1nOqAJkH0geV4giGeKaTbMsWJIVDaOy/3UI+TZcXEJP+rjjWwqGnx/u7mLCAm+PSxyfxQjxMcGEQV4wKzxDu5CqAsMw9nbyPOeTLusq7jjOpcAtwwo0z2t0eoqEnYnLwHX3yzpdgzwsOdTWC3vPmzbXbJk8wro1jDMAob/9V934+TdR2HNTsOaMywHovxgv1pEfVAmPGHfPpw3qzrOB5gCbiJV4cQibEZRuXFQyKriAj7SKwzgn4XiQexFHjHOPyV4w2LwgsZGKB0AUSbJ786P9TjrLp8Z99Ktr8MDjiAnQawsyZvLYgjnC55WddxMjV6St2bbbwCsJ9pV9Mg1p4lC4AyyxlBz1WrA5uHDcyvRvshFXan34ZXmFdvWfAnZwQ9f3IzLy9HbCV6uatWrjpvBlsmhVxXO73ls67j+C14XOaisDV7aIu3ysZ0tUHAphvw9sceHnSc2UC1bDaRtgy+STVKrPGwxVgj0O5RgrKu45Tsc6+J90WQthLGlX4VN2OL8EJ3K/cIeq+/FkFkKncDFRCmvDUPYJaZnbUTjxbaGeGh15+NDhEaRnh1E3WZJ73B2LQd+ONKcs5Is67jgKPCC4EwYxezmwd2Fnv0mJW6h4fwAMf3M+g6zvCASiWZ7OZ1uRyVIPZeALimmoRYcq+FXrcIktTYZ2hvnvSCVLCnOsKH69itdhR7akjzQz3Ospl9qgxb+1CdZC8vqpOjRgDIALu+50HHkwKw1FjZ5K/7eQHP2dDFDDiGVTAJ9txFkh/ux+HxOn7f8HYlMNZKegMk4YoTYvYCkH9GUG2Sl2ct/rz31DdnLDwDoZthwj5mN5/spqzrOIAorjFTPUbOg92sU6udSV8ABqWFfPLlsq7jAEZW4ZVbLjKjhnStcl3ZnW4hFgXv72fQ67uHBxrHV1IavHsCBKnTRAGNKzAJ4s450coP9+PAbGpjJw22mA3ZXndxidlSYZaJgxwvp+s4Dau/I9tns6UaEAj8JJnGrNYieHUQ+BOzdB3HTbaZjGxIy6oBmCeWgXoWm5v6zlT3+y30ehzMsATAv+tSNZggnOy+QtiCoTBLNd328BC7gdqYGMZGz7QHPIPPgBOL9xQCIYaTLZ91HadtHzfQlnGeeWJXhzXAfAzocgNI3fBTZwSdd7MSDZzbpOueoOu0dFPfbG0MXlor434GvV+QtAgUTBGIZwZYP0Dq0dlnL1GQauyt+xpB781SN2VUdhq4bipEAG8ePEs6U2FXnv6wpKzrODXvNTarLwfjxcVQprDLjeUtg3BUB9NmXccZMUQgByJS6ln+6rZP5dtlgIk82DTljKDXPjQHvBDb29nq1eH26ra/mRPsY6zl9DTLuo4TtyDABOZd8kTLz8WsVlg1m6qWNa2cc5is6zjggwMBm1cszasehxe6AKPvkYMM5sGfrJ78oOOUWJdjOTF784OsdGI5HiGwtyWMfJ7bjrKu4zBN3TE7DJu5vN3gCWqEeFF4veru5ORnBJ3jDAGR4ClKZOdnFvMAPlnKQcn3OkB07mfQc9UQ9q4cTiAAVpldpbxvNw7KLIAf+fYwuo7DetfrisYQqXezuBleGmuRR99soZduX63rOAk0ZBcECH/dLAOjNAXbGrCKoAZ7pZ+eA1nXcVh/lHgXyQrcWWx8WNmlpYAnNGDa5E5Ob9Z1HCDaPDG6mXFcOf/sRwpQyfuiG7u09HC/hY4nS2QzDaYlsaJn8p6gWa4mqxPP5yyw4hlB7xfUZvM0Be89eRar9YECzSos+PNYCXtwlK7jjIxXLcI75XlKHYGCqofbzHZaGFWD8zn7QtdxHFt3w3g+ouLMuw4XwIBPIMJ2gWPeHkbXcQQhovDWhoEZxWpe107grwmIP+I9JljDGUG3SVAktmBhJRBPeiN1yoHFXR2eh8Lr6auWH+7HQWT0rLqYm+kkgx1mKEkx84o7PMi5ByTrOo4MLEZnUtZgZfTmNSTlOpGJiEUOdK+euKnrOCCsTjy4Xum8a2BkXrcgTL/3QEQd+/ZGg7qOg4cvV+kK/BHzYYQKCE/HKLgD07ad77fQYzeAT7vSkphUG1jCiqjD1D/sK6yHq/u2B9UmeexvKVTPRI5DbbGOxH6DddkOStHnvRZ6XtBMIzNVAHbBk3Jm1DTea+I3DzBG6Tfv1nUc9jQp8+oeed0TxK5eDU8DUMfi0g7cf97ipeP88hcc4c9/P/74+3/8h/aHf7n+29+s8Y9/mP/09gtvf/nZH//l/1n8KCbr5z/7u+v/YJON/7v9w99dYDhYEPHvfvm3fJSP/86F/6e/+/id76L/5S+uf/30Q/L+Qz/7x+ujydvz2T/7wx/av7wGxJbCu54hf/nrv1//ff3DH7/75f+5/uW7/+X73/7tr//Gul/+gn/jj3wXP/7od7/8/mf//fqBX3z3y1+cb/3iGvwHv5G+YtzfrfaH//zHP6z23//pf/vZr77/5t/I/wa/Ub9xriR/1Vy9XzsEme+suqpw/d/t9vf/tPR/LT/811+8WdmDxTGsvX2TIPzYHNzGZXPvX5sa3/Nr/+V/+r9+/Tfv3jnlj698v+cnn/+LX//Z7z75grPp89/41fff//bTb0j40jd++1/+8q8++Ub8/Df+5td/9qvfff/Jj7j6+a/85rd/9p//4v3GcD/+Dc2K4met6Ne/+4v/9ttf/9Wv3w3sv/S6//UHMyruCzP6m+/ff9p/Yfi/+PTTX1jfv/nk02K/tFLvP52+8Nz/+/e/+933f/nJN8rnv/G77//6rz/ZkF94nt/89vtPllS+ZDa/+m+/+u37xQIFebSCz+9IUtk3oyAlPTsyOV5a8ulmT/Vy69ioIv4Dwmdm4VTIJam+gVLi28ftBzY54YGVZca5VP3z7vV5p/87PNEf//DPuiMCLvjMP9bP+bBiP/uv7rP/Ws4zW/5RPwSO+/JX2r+mp+D6fvvWx+37tvU+sz3e9s9nTOqyufzj7ai5EUdA/pkH8c/e6PN26Ngv//Ub6RNL5OUWn86Zs8cUQds+fHSBP5xZx4Tdz1mUYyfQ1/JJTjV9SGJrcSk8fD4fk/4fz0RfIfKbbPSTT+UvzuY3mLT/sVf+SQb5Ux2j4+Wur3WvnxqkzT80SH+cl5ESwVw+JFuER/QPpsej1C9bMHHyDy34k7cX/8NQ/h4J2g/WFp+yC9nFmsOJWxcw9F8BDP9dW/SBV38Ck35e1m+x6R+Du59i0+L+BE6Wd1G+t2kY5KOTlfA1TtZ+ELYqrDxmz1GiDgveOV1TwTZT+gBUcLU01HHB1QP08278f2S3/OIhfwobfpzvr7fhmJ8d6rfYsELYvtKG2WjoZcPxvQ17dnv7gWmEY2yi2044fhgR50NMKXlK+vjz8PnjkY1LEbgqf6hZCq9WffjCsd7wwaZqY3X6OrlwTCJ+yAVvk8uDwYezM90HZwuAeAkSEWsfcEs8UByz9CG8Xctz/Xn4vPvUOBFGrGNroafP30ArRZtCwlOJw3/OD58Pt8+wtoJHXH8w+fUjkfnxV+KnXynFYxgeTlZ5mM+Y3n3FV5euP76yY4b+jWS/zRiS+7Z5Tf6L8/rJHsqfPSZ7H+mTfVFMNbR/8j3//nuHWH/5e/L+e/Xrvxfef+/Eri9/L74nuO7rv5c+eU7/1d/Lnzxn/OrvlU/OKT8LsT75Xn3/vfD1v+fs+wcN4XNf1DCdfxdQPzgAdYugEAt2hW623pXPO1Hv32EAVzFkrlFqrBIfRvTvHIBUz9tOYvSpStHpr//8Iein5ydZvmpKPhlfHqOVcp6TpX71Yv3o8CiHz+7UfzcgPHwec5X4hX9PX/j3L2C66n8oN+CjOeiO/Q1HvZ3OfhOO+npcFNyPz/h+Ei76zPnvm6P48UnO1wEnT7T0MvfwieLDoqgf7FBJLw3nV9//1d/+Wp84LzC+++xY/UR9gu3+yrL7Inz14VP16XXW9WNJ6bNbmAdwf/7eb5ZPnMTXiCQ+5tec+FqeCJGP5fWpzyB7H+vrU/aDFxaxysc/Dy7zIzZxbwCoyPs/D0+S5N1vWCxyCjGHWJ5/4yz6w5Kl/KUPnJd/eO9Uv/CBbL/0AfelD4QvPGQ5P+HLBxsl60zVl/NLiJPiEJ5qwdRnp0N9X/z5PD6Uk3wAPPXOPUTNcpbHOPCxD0mAZV0tzj09T35856v2+Efqq30YqFrt0w+E3V+3wv1Y2X2woR87Zn46PWzuqqrGJepb/MoWmw87PKb3gMp9bnd/ChfjewBnv/57Rb72e1ogAOb59/0yXx1txL0/zxeeDP30aPNfHw+p/xVCjRfdDr811HyzHv+vFmokggln9/HPwzR8EmpcDe/+fEWkwXNIxFTitVOw/qUsfSbYPIWK/KUPlC9Fo/qFD/ybBhuHYOOi1w843gWbWuVDjZkLGot7Cu53sGFJceK1ph+KdaRyXww31cb4IcEAMjtYpz9RuIn1KSRo4SbYhwlTw03MD2+lh5unCKqHm6dt/g3h5hs87Sce+hs8+79duPn/5ct8Ptxc6Y2vcPMukSH/MNRgm/z8u9/8h//0V/+raiHiP40UST/BFP+JkZ5kGX7u6x/Uy/2g5Yca97/Og8q7nfH1Adx/ShdZL/CTA/hvvv9Xi94/eFX/4DJ+FOWTvv2/Mcr7+DVm/BDlvyqj5ifE+4oA5RGHHcYsRbeRT+O9gH8AowXL9pRPsP19vGdLKJdzSqw4q0+ROL37wlckA70P/h+ieO9djElAwJ7eobz7PB68ArfUhBiXvogN8ES8UqQENkSwT2zt35aXhg+sK435ut/za/gp66uSBBaThIf0lfeQIYP2ivUfUrYJqOEJk9yQIVrnP/CclldMhMcn+laGGh4+rTPUByf3wFDjw0rqkMF+E0O1fwLIcJ0OBN66LmxEIp9zH58jeR+AtbGWOWGn2xx/chT+4F0KoXjAfDiNmr7Gnf1kiPGBqUHcpbmwdumzh3GffXkgQ/gSL47So/+GcX7w8s4F4bUJzvLJvoqxfUOkfydUVxWS/PV/+P6//O5PG+r9T8Ik77i6+1EhwDeCEvdwAPXTH/UTVJI/OVbwTEb/qajkL/7tUMmDr/0RKtGzM74Rlfx/7V3tjuw4bn2i64iSqI8/C2w2E8yPRRbIAnmAfABZINgACRAgefoc+t7uktSmLcmunqrb1bsYbDJVZcuWyEPy8JDzGVSyQ017RCxCi5PeShcSsAgHDVl8uST3IJgwC+wysERil23y2gYo0ARn5wHNFtHxlervcb47eV6AGmV2JJyftoRBNOFVH76FJjhpKYXNBISWVtlEE6xBsG00EV5o4oUmBnx0Knz0B3L8KJzod9K3cz1wrwV12sIouZZmOgoplOLb/N2WkMKZGlLkE4mOf/w0SOG0n2v6NmPaNjODiQ4fe7bzg0IKm5MPTmwFRa8lrEtIIePOORGuxKor/HKQwuG5RJxcPEkZYtIBKVIS4ZIIYyijDTSEcIMUAHAGfmxxSSYpaZWqAlI4E+xi8I/ocBWtQj+cnxhCFNptbiIKb4byE9ru3kYU8XwFHU7MyETGkKPL5NOuB991qjbAEeJ0i7Kw2+fd7DpVvFu4u2iN94Z2Ac55QEGUZBv5bHDJXf+9D6Y4OaCoKKqifh8E7S5dJvgBS8UkA9r6qEv9PlrGKJc+Gm7oJKToddLudhgPbte52+3aqhrh1ib8H4/ib5oLunebNpNhCKGmyX0AL71w4Gb+F3gRI/KDScadul++GcWnCIT4w6dBCC1mayFEUPi5gxAipp4drECInW6kSQhBcBkRcE/pQNpAELSOmhXl5eMCiYWDFBHP5GW8rgZSigJJTxtVVSDB7Ut9hDzMtBpNlxWSwPiKyXhA1gelW6GqkOCGZHit9wEeVguFbxCEFgqI/GRsr8nR//JNK8jfQIn0T5D1sMNYvrf4jsZeG8YpuIVMyapMivd7wL5yEbEqHLnJvoN5gU0TONuFRF/HsHY/RRklm7DkSE7m8DktXzHMvNCY+9tlFKVhRmNeKIdiE6Y49be3iX6KPMw4TIGLTeyxq3fznccwhWGUEwI/s2uhDmEKzlaOQSqcXcHSOZxCa340mabZZRiokMH2hGUg3r3pQ6CCYCxL6of6RHv6gUopUSGdeydRikKD/oBSwgxnIqQKO8jk1OlUwlsTySdhgWsqD2k3dXjk49/76ZxgcOXOx739rTspBauFoTXV/r3X0AKEqkWFmgAJ2548rFL2CXhdwwhfjgCZF8bzpxjx5qLRWArvV0w5LPL4CFFjwvcO3THcsAnYLkvANaJGLSncccKbWgRqebGeGiNxOGvglBrfdtaANQ7EpjvOWh5gm9UwlDVwSmvNCO9+wZuKPrIH9iMfAP3mSxEJgUKAKYBzAnwbcG5tNh4m3WF1iL2EK3tPj0yAEavzY4QH+F+n1g8Min0J02MQaoT57IFhCVg8r6fPxC7DPOCVa3UUmMstx/y3I455G3l/dMzb58zd+lFvJ7rfc8e6COA+KGMMeO7vnaOf4rfZX9KtgFj1jN9+75vHnvVZ8XwTfQtvTcLYxMb29C3cZAXWv8NM/+q32XgRjU8OERXH41D9a/htL8VlMrAdzrImjlX4bfjexeecsgze8EkLcotkf4QjDmlBTMyirnTotxHTi99OUvXxRm2pGPTbAIUjYXTSAuPtbP9IGI04bMRva4h9KIyGv44OzxWHF0Egu/lA2qRs/AoDsiRG5v1WNsGSTOVIMlLjzhl/I0zYGEn0vXDbboD50KyfcvZsV2MC9z0PW2J2EbtbJHkllLjAaxdZ9EhNqdv0ZNG3bYW7Jbj7CnfOF6a6p4jrfGGo61qiwl74IdTTW6x0vsjRKzXfam+JV/1C1aR67UMZqqevIh4cqlgcqqo0JUne6lBVD1EcsA7LSnGfN4/Ys9pS3Mfl3P298hm5/dRN9b1S3MfFfp9RivuwHzgSFVTt302xWl9/h1uqvte/6ypxH+4i4R5ts3DbZlxvs1X3TLHd8R1rJu9wiABPLGVfkob6L5xMfWHRlzm+8DeCNwBwBxzEf8om4oErU31l5q4rI2pIC+cYiGPIyfVeOd3OdLJVePtdK+WHdk9z5b2gjt8127SgwBx8oIazA4/O148udT06eEGKToqKMswodb+zVFy43aZev3CKZ7dpgW1yU7e3Oxe+YRsFqhTYJlsfUrRLAixzLmxHt87dth92vIUDtKK+mlkptFZgiBHPCIMJOw1xjQK3bmAoGb8EoWmbkIPVJjPcsJDNS3bSlp9MCqzE5wUWWqNiSdcmhL0WKCrwNolwDA8ZkaCUfLqVCSnezqfIpO6XhEIeZMzWfNEO9xDxdhHfWkC+LnrCPCTC8gF2c2YEvJTT/ryG3eU77wHhPAf8Dz5RtguIV0JiGeDorb+YX5SLsh1euAxH3EgQ/lN/gpAV+kebIPSFmuSA9agqd9gQYSwy6rfMOdcG0ne5UxxEB4cahWJh+w3zbYXeNBlO37XCY/vYJURR2scuIYrKPvYImBT2sUtLo7CPuxodrV3UZE6m7eKkGfg8EYkRK/eIixk4ItQckR2I/cWPyGu7P+piBra7bXpp7TXZwK7OwHK7d3UGnksf9nQ3lpBZa5+ch78/QbfaPPj9CfoUB86Vq86VSV1c9f40RbhdqYny/U6Ufwu2v9dfJ1j4iLbqlQXXs7KJNIKvxgFJ6if1rGw69ROLK8f6yq4Ln48904J5gHCltsIhn2g/fBsStvmBy0mDGi3pQw/iNkweJSn4rnNa3cm9Ggjwawi+YczXyFkr6FeSigYvN3Kw2UVKXR0EPiXYZ4OoWuVjf70mRAfbnSVtkVPKWjddJeIL6C0+Q8Z503EPoiecyJSXDCzCQVMgLHsQrY2LZws4nXBfF9ESgqa6qcj4jogksSqptC1roLUsbtESynznPC1hZRIFeWMJeGkgw9UW5R0B4th18g3Z+UwZJ4+ftiYAopr7cglhW1yA1zGIFXG9EYDX1k69NTZwNmTxPAeYHR+ypIhfjUN4idXvEzInsFKuQ27a8bZbWEmLQbrYRVXWvoddVIfcHfS0IgbpIkgVIYhKwDqTgf8J2C5nMvB3IjvNn60JslN3Ct6TaTi67cCHURmOToouK3KKBUW3t7lGxoC+L6fMzuEVZqfWZD05dbY1+d3h1sT7//p9hAn23oIgchXBDFqLp7+NqeuaquVtMUBXAnPKbIicdE5sP3x/m0KJb8DSRRZ3B3/nlLFavmBKL0SwXaKbJZhK+fhtYOrCAX4Jd2XF6G1aJG/VGd6yt0PuGkdZ/+LuEJbAw8OQvPsAomSQjKKI6d0HECWf1p6u2xpSE5S2M+8+gCj5bcX9ePGAHz/N2+kpv0ruV+ZnY+R3/4itdvZ3/zdx2d//w5/+2PvdZxmHdBuy2J1LuVFMuLHOIRjVnD0QxeTmXri0x1Lhpc3ezD9eX+Et/Us30mSyTVZukB/SndFhcjUTJZ3I6KxTzjb/5eWtJMrU4jab8zb06mQ2J/CplpNLsznCvwmZ5eMIvHpmMZF82jv4fvhB7usPXRsg8YUIEEFa8/6X6zP5Tk6SR+PgyDS9z6I/VMhPEi2Ql9mvh1OZVv4WYNRiyYcItHSY0PnB30oBSCqW+mk7VrP+V9uDMobmMjnlt7dVrzVFku3+UG2/Kv2hV+hUruSnbITdRxTDCGdri/wULQLvRDRSRtsiPzmgd0Hwd+8yWZlvHhuQ/XvWcpr5lggo2ubs+pneW8w3PL3EHnH8PhVtOKfD1AwaNF31r+O68pqazXbBPRO2tkKsLHI6P1KzIZL1URNTq3M6ktfH1rY+S0b3KKfzI7tM1uIfSekNK7tSvmevMwchM2+Pkx+sKkuy0Mokamm/PtFosSYLJTmEA2rObCw5mOx9RtTaV7CZT+isaWKOThQALc8vfk0Tr+QAvM2B/onNNDE2J+co6h/nTxVTuJ2qau45XlOLKvmWa1jlpOSxYFNQ0qoYXMz41fEU023w+PrIUwQyzSEp+QK+pTC2jzQXGQvlA7eMQ0/ShG+ThXfW8YgRZEr1QrfDTC9hwO///Ov2v1Xn2FafiofvsH/sLb8nfPcP88HYW34f771xvOT/797njZ/om2HftGeFHW9UNJEEJ/li5wyLvPzEVAX2rkm/tgf2e3z8d3fQSIjbO6nUSJigf8Cq1yG03yFljNM/ilwve25yvXr/zefkev3iguH8Y/buHXK9PgchwElTh4jR9eV6nUxcj1I88NvYo8r1rg7BRHjmoDSBVLle6WT0GfAoeGVC+0GuN5oKWF6R681X5XqVep2S61UItdu5XlZqe0quVxHPU3K9YTv58sr13tlTj+d6WRoH3sxZPQxX0h+a4Xw6yhKNXuI9NaMlsIZJUH70Cy/W1Obnn4o1VSjbShdDdhScBaCV7jptgduJuRG596CN0tlOzGlDHRXhNm067lZizpvtAuyXZlphPw0sHphLJB4tA2K6kWxaSweJWDOJAhaxM3QmeyKJAzIJN+V493dePLPjKDAVUWBqRAx2lG9SKWwzFQWWMVNFcPM+DDbZ9F+JqwZPkTK7qHutR2CzTLt2CWxWadcehdayAb5HI7TsXtM0SGfzrj+N4ONs7vUJFD+7NLgHThfVRQ3X1fpyTFTtk5d4qUW81CIml/+wahHMxelqNbTqRrbyOQKr9mto9aOaUkOL96FX9T1XXa/felcaWmlWQ2tgN5fcG+r/XqmhNVK3T9X1+rddrr53rYYWcyNOtI76O6wFwLPUA3xmwFmdAcKvXdo5WV6p6l9ERHGpkkmZpOfUJOnDb5ykt0sQGlG6W5KepfFadBmCD0FNuVdJelzFWlhgGTSkMBCqJD3QG+7HSmFbU92tsvQ+hcDSVQ3/rvSpH6bpuzK0I2n6wD2/WK1JSdNvwxstTa99epuSvZ2b0dL02m9vU7K3xXlfafqHS9OXSQJupJl4J1a/JQnmpJnK8kBopJmcTk1+Ztn1o4R2URnovIkZIXee+M5XI+X+jOLvdb3AJ5xukm7I4LUpq9uN2UrErZULRhqzg0bVV8oFY/Pmt+mGX10vfqxiYAhmwq2bB3ZjpM7xoWRAojcuW1CSJ/NJryysESnrhejfeAp3JDL/BA3E/aFUqHN+dk9Ed3zobMkVC7bupTKbvVT9rbq9rVT9Y+6q59IIHO3JDk08l/JKDePMdA0smLpSlRqAM7tWtKlIQoRG2ijuZJJLVeslWRxzxgl0yRXUhoE1xua9ddWiZtId9SBE+ImuHXKcLe9TUnxph+6b35eYYu9iDmI4AeVvO76u85od+XG+QfVb9L+xfTi+A+Y/2F8V7nt837oWW5FLrcJ+9xN96X5yNJtizf3uR9N8vEKqmetBCCx77BNty0ul9WVY7m5Yqu1eVw4M3c1pxwYemC4tpt4O+creFPBAJkatNYoT9qZ7qrObaXuItWkP9iKNqp94ssSr7v+q+/ccrXq2kA97s4VGh7YcNv1vHK39pv8PR+tINKI9Wke6BR+O1oEuwhYNZ0ti4vRxfO7W9ZPH8cl1C/rrUPW8LR+MDjXKOlSwi/fespdhJkZJYY/XoXpIoR/qUClZ6T4XBxK07o+ROlTfTdR1KEsu+SjpyCQs1a46VN93vlodSiXu1p9/v2IXMbisQ3Vxm8s6VBe3eaAOJT7eB0LQLU0PWuFss29F1fzdKkThMY4UojRdHUUheKRvJfjt+HSkEPUE9OO7tq7wYnOQ0pELgvHo3PqlaYdh4iLRW5Vwav1Bpt0aIOUU94eJni1E/TT0+361wHYgZdDFTx9ILbBE+rUoHtsuAmR3Jad8VL56VNHxsz2qthR1qVJh9ahC86jSsz2qJmVF19Jqy0eV6kd1mw32yI+qXEBuFuCfYQHFu841S47c3arOuY6DxPi+Oun6AXmbldBim1f33av7rvdENqPqQped75QUPNIt+KgQeKBx8VEhcF9J4aNC4L5SQ3XANMWLk5qCz90YflJT8LkFEQaOVUPkovu51JrIBX9zZVdSmcTMNT3A7kyOK5KY3l6ptdMznrJOXbpEJBNn4Tl81vJApdZO3yX6tXYIls1kWPCE2JLV3Kkf/PxXU9pRB4fWny9eZM9k0jJl2TVdtUxZdk1X7U9ZythRACY2GcbYj2QsQxxR2lG7MbZnmqm6PJsZS61bZnumWXG85qnzP8EI1HnefDDB4XrE/n3OzByiwNYLZFgUl+exOvEaAMfsUhhf+aDKzvOP/R3w8hVXSbbWvcRucmxC9EG69hcM0V/h9ivc7j1dNX0fBvdeyfrcZCWtLvT7OFnJQgQhmGqMkzUpqwv4FBGE96bgu4kgAIB9H3kH1GAUTqE/0nivh9BFWE6hXCf83qHmgaKAezB3rrY1F4gcIDDv+cVqEcrcOW023KbIgZJ0VUQOjCJSocyd0357W+RAUYV+iRys//ITRA6+AQw66+KSo/SEzTSFBUN1Dijcq8VO6GQVZqOuHNDUlZpiM3Vp4Eyo7QTT5LX4fk+vyWtR15Wm1lSj+NDXYHOYbKcEUBrcGgiTNiK2QNaU4ZiAcLKjnIg62mssrpboh0a/1hJQ5eadSOHnZAzu7ZiS2zZYTSPqWfQ4ixbvio4fcTEDm72Vy7r2AN/UZYCV6r7fvapyIUFLi0tC4PcJ//F+grsQTA2yAz8ZIyZQ3SYgePRKRkx5JWoin3t1W4V6Hql3uetKWldisV9sRITpl5iMCEIo+YWbnUUUHhdHMv3LIWo4LIHaRfqXPX47w9T+8s1ohvmWgbYLIg6JnTlY8gpDvDS0IpwWHecgU9XSts75WE3TGgs8byissn/zo8JijhxNTg4BhRmQl/zMfscFr9FGGWbGNg9Np28XSyHKtmAfpSL9GAabmpplvrZLsbySb6xO15X6DfTNNVCrS7nD+EtF7f+0LmWgRpeyzwrNuD+KjfvboXDc1kiLEQYnk49Ad93qatWFW+n3nWCg8Lvn9TYC1Y2jvCc3en2S+hFyzvXnX7SwV576tC8Iklr8ccBsjQuNq492+SCDJBz/R5WN3shQvZEaelbd5qjCfp/wQZYqpAsa+0pDZF1j5bvy+TO5A9v4zD6d417PVfB8gq1Z8tHr2aSyWdFZWLYULayEj9p4nodk/PgMROxxnGIOgTW6TNG76OEwAQUp52ysonZb9S7CdDhYEEBboEatYayctoWnDg+xTpi1pKp01p2OHm4o5gSzH8S5Kt8JxUXYCBkR/4Qz0lr0is7HhZ21lpiDoAztVRScFsbzz5TxT4R/Wi9bQTNafIDbRTCOIMAoiazHZh3RkpmEdoRTgPeg9VXeSEfRsJBYlyCBgCFNfvMW8olOySIKrjgPeOXaHX0C6SgoF9jW62SFgLXdJqlIgCukI22E3nabpNum8r5IRy/S0Yt0VEGOulzh+lQNe0PYstZvY13rz0bNo37OwAPgjiTKJVH+to3yuVo/3nyOQO4p47+2ZyoxfPSPP4TsCju1Kv6Luk5yOGRwXcoSynkH2Op2VfzFduJtXuYRFSBXdvCKeQc8XFfWqADKI1aoANqnN6kAdowKoP32NhVgO3x/UQG+/8tHmndQWs5UB2uxq9F4pgJl2wqUPirmMStQrhWqGuzJrj/wJYSqXqJTL9GpDlDlqAFV9jcGVVJwNzLPUP4Un3kSVCGaphCxuW1QsibNFCmcdxG1QiCC46/MLaoYlSGJbgRwC3sVhJWoCqdDmj6jDcErtL4jgmW1TS8hWHZRNntQlfIEFFSlfXoTVWVlPyqoSvvtbVS1Xfl+oaqHRlWuJnZIFfAyqPCSi33JxX5duVgZulwFLHwxI6O4km8CFr2t43EClgpWcQOrdM7fZw3nxFaVDp/17w6wik2ULhJAnpi0yt6H4ZwRB9Ww9B15LflUwKoQE443GURsGkqoUBWxscG7gLjLbTfiHc7mrNhTl6CqLpzWgaqshnw2URVpn95GVWOzObXf3kZV2/qTL1T1eKiqNMi1VF0Iepj4OAa58l0t0byr+2WGg+HqtJ6QCO7ThQ3sVxPcXNeVZtbk6/xbNF35t2MBKHKcTZKKGUJrPm73tpbMknJKNjtrFImKClP30DaqphTjsgw6Y2xyUkgYdVNKxO8DhMs8xitmvyxS4Xcc4bYSGT+QNGslkCSNYiJ7NiGYef0ncjnghmQitnX7OlLnEXVYAXDMcknP86VTIptlULgTYQB/omJuETEBPuAfifcf4rCqbPBV7k3mGD2ZUfWNLlzfhMZjsxDWGYx5cUnG02iTmgq74EywMh7TSvicOxi5PYSxwizA6CTYELP2HlBQmy5uQnIwJNFRhjcgn/l805ps6SRr89nQG9lrikvCCLMlLS0nbKQV40OgbXOyPiaHwDV1RZrzZkG4u9GHHF0mvy/Dtk8mCRzJcrKE5ezf9H6YbSNeAjC492af5TseZfs6yg6py9f2zTt61bpeta6vW+vyvknK6Hrbn5KUeZ/c8v3vDkmZ20gWIMrseopd0hmL70hKhknxjEVWpmxuYWDtQ/0QEpOScFi8dI+lybzM1RwiTrnnF6s1KXkZRfRFycton97OyyhyL0peRvvtzbyMMqD+lZf5tLyMsDyDDzgfjoiLWuUAdmhUKsKgzquGHfqEmktAbm1cpAEWuMGE1IEdfitl55dQ8xRy+EpCzTiUTStyl6BNL8e5bKvy9UQN1zcD7reWT0Yk6IMQ62UYc1b6We4rn2x4ndKMH2ZVxreUT+76/FeTT1azFvXnixfZkxYpO5m6MjtlJ1NPZmegkQk3L4ibyLBV+6i2GpmcNs5uu5FJ60tT5r1pv72tnqzc97Z6spJ7Gmtkev78y3wfkwUgETuR11bqeTkP/EaQtAVie4rzeTeOQmA02MI5pDiejh/qZHr+nOOAk2/qdnsKGSeraXXdLrouPaUOYQoABoIrXoByTXYdYsg9PcoF6M6SsDN4kzgN0pV3mLAzS4TlMII8XFTz8rUwhdahfCbJFxjoMMJyAhrH/fb+3Y2cMh4vNp8UCCPNyzLg7QSTQ5TeRunxu3eWLwGbWUeSUPQ+z6P1iN0im8sEZ81IsrQtq5kk3OsQM5k3IdNTB7nE0Nw0i+xIFJXSBP5KDN2TCa8xNMmnsbcCgnhWSuFjw5P77qEenqyNMK+/wxPf+WrDk7smyJfDk3uKISWU7qrnlFC6q54zMDwZkZucYGdhb0gdbLI5PFnt3N8cRZI0DYFNMK0C9S0wHTT1hW1VAIXgMQamf4aiyzycNiIyHiSKgHnydMIZi7qeEEflwDg6wZkW5nYQvk2WlMR9EfVPUXDsp7hwQ3Fxz9Z5yjXFxdmujPoxVg8xGbi0JVti8qomXJkgx7bBSWcGPjAKhbvA6jHGxQOu5vWEpMPuEC9yJST+BwadFLPYYnU2nuECEr7py4lRp7B6MjECScAXIjyZ1jdGvI39bNdbTCbMY3V4OOB0KwJnopZ3b6iOcBCvGYDBCKNwPt1gYFz8qkgH5zwkQ9qsP696DwhSYG2Mu5jswjXZJfZl1q8KhctBQtguIncOh+KM0r7wEKHzKwx+hcF9rtc3rvcZeqgq29BIDNouenvHHPCf1jbsuepXWu1lT8656qYI3jeVbEb5m+siuHGXaoyzpIHerlTn/M1OBw3fkkM/OEwbhw4b4e1Dv9o/KR+5Va3TAkBf5BQGHlFuWnEvZSSUVwpt60/Xy7io9ecROnlUo6rJr75af6bM6c/f+lOeKqpMHPHd2hFDrYfhqQtFTVmKZjSEud+aGpnreO2aChAduGnReoq+13IBdeNutKeHD90SUTZkpySWygWtNPTvugMW95NNV+VhYDfUrb2xb9zcV44TXpj/hfn7rEdqrIfeMfNA5q+0Dbn2s+5upJ7YsA76EPk1Yxt/yymMKjy2OI8R0D4K+0vRX3mNbXykxQxsdmp6VAfnjGgut69H9RFaTtVtv0OIebWpvtpUew5Xo6qA3XVJxoWzzLlMSw4+kCYOf04lAYcXUXxiUSXU2irK09UzOKU4XYT3ZzK5kBBsvg2IOneyfoJZDfPn6ieYTzJwrNopXF0+a0aXKbaTKwc5IwNXqvs94QLvBm/rSZWGBxXYB67UtMDRRVrvfYybUv/CGVoQpYrtE9XUY3v5ougMpmpfFJ3HpOiUdPpY18ikGfbT6fQCRMhFEwGHjMaN/9CRSgC4MpvXK814ZUfq2n5us7dwhDZrDaENu/5IrLli1+NXg0iXJuCjoKCvarwf7gaGx7Jll6zWULjBxU82SLskvU3B3OPiY90BgYDJOUdsZW1KYWFSsGSZ7keebuWVHa6+QGV8xWQZOYvNo7UHFC8bNyTj/RInGZWpvO3foC/W5JgpWWVGe0Hlx853EfiFCZvVq58v5vvhyXO2i1gBnOJjKj/jxC8ZfiDDmzllpPtgW6wTqC9CBto8ws35flF5P5tMfqcIy24z+Vl7ENtMfmUwg8Lkp+167URbrETU7F0cqbNutcUyRZdge06In0tbLE5aRogMINM17fdcXyw2nyAjMjzfE7z2xUaXZWjyW2/zdGMsSU1KhlTeecSfNMbSOjtW1PfPdcbi6WXJqdIJ3XfpjEWQvg7gpquZP7Emm+DsXKgqA7Pnsycc6o4JCT1e+qNIjEyOhGFVpsl8FImBowZwUCkm8dhFnxSVsS4Cxkbe38X7JmUVlRGY7onMmTyfpMrYA6LSzKkaF5XBORa9B3vGpIiozJqGwuvP84tfRWWwOTlH18l/6T9VqS4Y4V7HYnflkFh4E2+EE5HJuV++GU17dOzFOCBKPE2Wpqt5R4egMWJXOsQXIsX0GMWM1HBxfBebpDcxVIZSqWkmCl2hFGKZC0MpmCO4Cvrxt8/eoB+dyb7400Kjkc7kvnuoO5MlEY64QjY3nk1fZ3Lfd75aZ/IH2qkSxuTslsxRthVcQEcYA08Be0t5SYZ8CNoXbmEMYA8vgUQ1SmgcZ8eUG8mAvjGNrCLEqMUxmmDPVhzjtYO2HccE5VFvxzGKWJ4SxxRDaKfjmElzPp3nv2tc8uiLGYozHnEx/ez65Bp2vV5xKdj17zqfG4eg4Nf/wf4a/vRt23cUHHsfFgRoZkaLL9VlHOEZfrq37mHz1N7aJFf+Hbvrzmv0i/Hp1J/6C370C19Njm+Xa1U46i4OV+GoezhlpZtGSGyE15qFDkt02k1Hw9mZt78R4ZAQNce7rcI3JhyiSYFsumk/lm7cZgGNuOmHpIzNuumHX8yIm37IxQzEv9x0iFw7h768Uksi6GI2zRAjUtNCmLsk9ma6XlKq2Vqma01TV6q5zK6vE+9LEyNeJIcXyaGr0SGbqtFBGoOfoNGhXADVCwj+CRZQDmfJZW5UhrPoC/isibkUsPdtlD9lOu3JibkpeISVxmfDSvW6mZhrhItrnZVQiZXxHuXE3GhCzFJaZgPLqHy+HJlrorM+4p5SmT8bGM0S6nLLBaNZGkm2E6NZlMhIGc2i8Iy2R7OwOmB3czSL1X57e2TuNmvvNZrl+7980JG52TW9c08hfVcuoBEQ8u7ZFtA0b7v4bAtopy7TEyygcuqxcer6Aj7HqdNiLQFFrn+KET7l1B2RdEEYYNRAmsNpnHqWiRtYpItBKYZWTh0hJqCwy4gN32rou0492MzJI3xghEfbtLcDp87XO/XMPb/Y49S1WfXbTl379JZT18QNNKeu/fa2U1cm372c+kM79bYh/ilE9coF5MYnPsXM6dsCojHNAp7BJ1YLoGYBTyYpE41tFvBkuDCaBpm707mSriGoHzRxjkezzi+xxu45PpmdiqbG7jk9nZ0KzQKezk7FZgFPZ6dSs4Cns1O5WcB5O/Uul+FTiuqsltJOvc+lEYKGImo1vUIyzQpPq5N98isiahbwZEmeSLZZwJPlSCK5ZgFPVrnBKWwW8GyumhpXnZ/NVVPjqneyVA+6gMZV52dz1dS46vxsrpoaV71TvXzMBdjGE+dn88S28cT52TyxbTxxfjZPbBtPnJ/CE7tiAZUntnbHEwvBSrm8c+8L+ObZM/lICyWFQvBGk1JX4zwdfYDfPnDjQW3mlgfFyJlD8mk387/P/AnSZkQUQv9PtIJQyZPoU/i9XzjPdmKRccvJxPm1Omexf9jv3ul+p6002kkj/GiW3YWynOTCquznUmQf7YQAk0hEV8dgxxV0HgPryESpiIlowH6b93caSsh2ZXsxl+QH7Vhg0entD6dNVbZ7PycuL8nKtIeLmYLT2+eNIzi9ed7Jgfc9KAUtcP6ovBEC51f7RgXcNSwdR8XbIF3NCeffFiNJB45KFTkIx/X8URHpHo52YaWyWZ0Upbarn5SeanN9UsjBoMQrtA0MNg5OtI8nnIqVlDm7fU7Y/lGRRH3K1FXNPHNUxPO59NbgMmUWjLHWZDvgl5rFppzCqoly+qR4zxlowFOiCUJ+tLE5KTq67T8p2UtX4aLr8pY+BU4xOJhJG3Dau06K0DPtOp8mKbX98qSkxUaZ33LRQbGZYqITB8UHYzjHefAVWSagJN9lZU8elAgHesZ/wvq5YHjgcbUHBVgjB9o9aV3nxGYcWIdfo2LPDJyTVJ8T0jMh3efECbCktGiCcA32MrBZWQRUWBMbqY8JPLkTebdAThntUR6TCACQqOwiPHdOnE2OT8ARG2UmychBa4+JpZBjjneOUeSYZNzpmz7A1DFxxpJIYswfE4ClbFI8f07M91YzEfuJM+ckN+fkdKxupacKGHoNUjrOyTZVfu+gHJP3y4MSYJMABs0Vsfx6UESrPc4fFDxiWAae3zuAXTYB/d8feFknimLpBPDCo8pk+ATwEnzdaGrPnBNiaWlLHsAlzATzztTnZGf+U/c5wU6mFPPi9iXkvx8TYhwp70SWTz1W1TEhg5WyYZI5Ssf+BMeVY/JFR8X0gBGYckBKRCi/fBsJxdtzIqL5zsfdV39wUCzAiM27hv70BBIcaGEB8KnFEmC1FZ9w4qAAORjjTsfyiFMNfBsJGpk5KFQflB1eYf9BsdjNQVQeOxyKTyGwCPEnE9RRCM1JQXjoI4smsjqd4XZS/OLgAChuKwaNnRSZOYU4irB55pOmcjtAbyMB8ocxHMZKe9tdQxS8GpI5kCacWq30n8iAzwEP3B4VK0An+dPgi4woYrJFiDvRiC6M1fqoXBDL++ix+REc9GS9RPYYHtGvkXlfjOKEmhmld9hvN2UUJ8VGsUpZE+0YOylZJgF5cSnzsbyX9umDXb67cxgYlWVa7X3PSRAVaQRjpxa7KrC6/TLIfkCWTJa5t2cLKSuIJEHOwUwVUpyrz8lOA133OZEYAuHqEtXcbXFOCKE2LKwXAYzUA75cTjYlK8gLoPP8sAgrykSeAGJ/+bafcN3dEgGOAl5uP+rc3ROiOIlTaO9aHxEB9xhFS+PUahEbe6lHzJcSOWapnJ2uj4izsQQgynAWvaAKpvZ2ApoW0h1eT3TvjTm9ebPqSk1fyw57orhSr4hreSVfM2XSTs2nvFIvIUFGDL9fqua0JNI5LdG74s31kHaj98PfeHeR26Yq+nD7yR6qcfTvDygj+oL/yASUpTTTIxz88PMmW5uiInMX/c10MuIMWEKcDYMoWFEdi2zKL8BiB+DyaCkp6gmRywMj5dGcgjUzFRKuURWFuYxWZc8tHuf6Z3MwypCSe/FHXnXxp6yLy/TNIDrskqXPRikBBHvDJDh92eDoLzHORBNcoyTEp+f3vcOtw3pSyvivcnTrKndgxN3n8T7jzJFYC3cqrWIFtAGNzUOAKGFxPviFsxsf1pQpIqygc0kkA7/jvJvf+CnD6MLTnImMKclEnUDWiH6+0pBXb3wroxMJ567QbB7Y+DXdkHY6xEY2/qH8QF20jpyvqDHQYgGxRZng3MYXyaXMfj5JAiQIoJ/36xRnN35eBNWI/sL7gIWpjY/wMiMoOZE9jSnBxe0nlY4tvk+emYEwOWpJ+triI8xkk5ZSfWFg43Oz8efyR83Gx8YRHgH2TlCZUGUZOtgkPMkrdn4QqkTK58oGAk+9DyfKBrBG3qZ9CHJ+53uf4ZxSOLfzPdC19QOl7HbjM2c+YOwe7Hu75mSloi5iKsposmbfR+EE4Rm4qX1fswVpJxru3/fC52ND5FI0ynCOulwmGNGHbR2YsX3vKFsZf3Ru33NAGBdPEDACnHUms08qPJ/cNDas053PQR3hdFHYByoHRQASqvqZ5KaFySJiRMJCiXM9Gx/HFRANSCdPbfzYbPwLQtse9cRy4wtWZTm+V2x8wD5Ryz21FXDzxsngv/k0H6CSz0xdUkrzG184Voxg5Byww62GQCeqXxHQ0FrLw8JR5c53C8m4Vuek7EwKu6Da+exNNtYuyc+UALim81lzQXDLJmYjY1uxnaOSqqt3Pj5tLiFI+OgdAvRzhVAfvJWs0In8tsPSXTR3LmdZHC0c83OrtVLWhPE8Ecr7kOHg+gjr+sZnJ+QzLzOaYk9WB+GA1LzhsqY2fs3Pg7+5YuMLI1m4ozAlx2Vch/2aRS76CozPwhw/W9pkYXCSPdEjltbBrnznje8px5TpXNHaIrLNsLHzAU00FhAl9fk3beP7JctTyzCV0QRl01QbP1iY/JRg8WeyOsE0G/+C4NYLM90gtjOSyD8E+UJhJccpX8H0iSQ8XUOnSpowgFFg+olO0GwtQoX7sqxpATKAlTTnytUeJlYaHk8gu/X12f2g6GDnu5XhF0W3lDM8bsfOF1yUg19Mb6232vg1gQ6v6/zG7xJJK3Y+ZRhqihTPUxckrbOOU5Z65IANa/ZC9g6n9kxfsIEjzljjPsfygq0vJCPA3VPLTQGIFG9/PpVPDrYruP0q2MHW97zEaM0K9RMrtedq6yf5ZIThLHsii73/9r//e/0//vy/f/2Xf/+v//zrX/7v334ni5XvlP8/3N+//vPf/+U//u13/w8=
+$_END_ADS_FILE
